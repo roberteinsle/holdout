@@ -65,8 +65,9 @@
     <meta property="og:url" content="{{ $canonical }}">
     <meta property="og:image" content="{{ asset('og.png') }}">
     <meta name="twitter:card" content="summary_large_image">
+    {{-- @@ because @context is a Blade directive. --}}
     <script type="application/ld+json">{!! json_encode([
-        '@context' => 'https://schema.org',
+        '@@context' => 'https://schema.org',
         '@graph' => [
             ['@type' => 'WebApplication', 'name' => 'Holdout', 'url' => url('/'), 'description' => $description, 'applicationCategory' => 'LifestyleApplication', 'operatingSystem' => 'Web', 'inLanguage' => Locales::codes(), 'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'EUR']],
             ['@type' => 'FAQPage', 'mainEntity' => array_map(fn (array $q): array => ['@type' => 'Question', 'name' => $q[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $q[1]]], $questions)],

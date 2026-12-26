@@ -7,7 +7,14 @@
 - Privacy policy: {!! route('legal.privacy') !!}
 @if ($source)
 - Source code (AGPL-3.0), can be self-hosted: {!! $source !!}
+- Handbook: {!! $source !!}/tree/main/handbuch
 @endif
+
+## Website by language
+
+@foreach ($languages as $code => $language)
+- [{!! $language !!}]({!! route('landing', $code) !!})
+@endforeach
 
 ## Features
 
@@ -25,8 +32,15 @@
 - Your data: download everything as a file, delete account and household at any time
 - Price: free, no ads
 
-## Daily amounts per adult (BLE)
+## Daily amounts per person
+
+Children up to 12 years count like adults for food and need less to drink. Drinks include 0.5 l per person for cooking.
 
 @foreach ($categories as $category)
-- {!! $category->name !!}: {!! $category->perAdultDay !!} {!! $category->unit !!}
+- {!! $category->name !!}: {!! $category->perAdultDay !!} {!! $category->unit !!} per adult, {!! $category->perChild() !!} {!! $category->unit !!} per child
 @endforeach
+
+## Sources
+
+- [BLE stock calculator, daily amounts](https://www.ernaehrungsvorsorge.de/private-vorsorge/notvorrat/vorratskalkulator/) (German)
+- [BBK, stocking up for emergencies](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/Bevorraten/bevorraten_node.html) (German)

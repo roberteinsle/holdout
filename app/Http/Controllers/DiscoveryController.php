@@ -41,7 +41,8 @@ class DiscoveryController extends Controller
 
         return $this->text(view('landing.llms', [
             'categories' => $categories->all()->filter(fn (CategoryDefinition $category): bool => $category->hasTarget()),
-            'source' => config('holdout.source_url'),
+            'languages' => Locales::SUPPORTED,
+            'source' => rtrim((string) config('holdout.source_url'), '/'),
         ])->render());
     }
 
