@@ -125,7 +125,7 @@
                     <source media="(max-width: 767px), (orientation: portrait)" type="image/{{ $format }}" srcset="{{ asset("landing/shelf-tall-800.{$format}") }} 800w, {{ asset("landing/shelf-tall-1200.{$format}") }} 1200w" sizes="100vw">
                     <source type="image/{{ $format }}" srcset="{{ asset("landing/shelf-wide-1280.{$format}") }} 1280w, {{ asset("landing/shelf-wide-2560.{$format}") }} 2560w" sizes="100vw">
                 @endforeach
-                <img src="{{ asset('landing/shelf-wide-1280.webp') }}" alt="{{ __('Pantry shelf with tins, preserving jars and water bottles, lit by a lantern') }}" width="2560" height="1440" fetchpriority="high" class="absolute inset-0 -z-10 size-full object-cover object-right tall:object-bottom">
+                <img src="{{ asset('landing/shelf-wide-1280.webp') }}" alt="{{ __('Pantry shelf with tins, preserving jars and water bottles, lit by a lantern') }}" width="2560" height="1440" fetchpriority="high" class="absolute inset-0 -z-10 size-full object-cover object-right tall:h-[calc(100%-5rem)] tall:object-bottom">
             </picture>
             {{-- Flickering light, placed on the lantern in the coordinates of the two photos. --}}
             <svg aria-hidden="true" class="hero-glow tall:hidden" viewBox="0 0 2560 1440" preserveAspectRatio="xMaxYMid slice"><circle cx="1952" cy="770" r="620" fill="url(#glow)"/><defs><radialGradient id="glow"><stop stop-color="#ffb35c" stop-opacity=".55"/><stop offset=".35" stop-color="#ff9a3c" stop-opacity=".18"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient></defs></svg>
@@ -146,11 +146,11 @@
                     </div>
                 </div>
             </div>
-            <dl class="hero-facts mx-auto hidden w-full max-w-7xl grid-cols-3 gap-8 px-8 pb-10 md:grid tall:hidden">
+            <dl class="hero-facts mx-auto grid w-full max-w-7xl grid-cols-3 gap-4 px-4 pb-6 md:gap-8 md:px-8 md:pb-10">
                 @foreach ($facts as [$figure, $meaning])
-                    <div class="flex flex-col-reverse justify-end border-t border-white/30 pt-4">
-                        <dt class="body-6 mt-1 max-w-64 text-pretty text-white/80">{{ $meaning }}</dt>
-                        <dd class="heading-5">{{ $figure }}</dd>
+                    <div class="flex flex-col-reverse justify-end border-t border-white/30 pt-3 md:pt-4">
+                        <dt class="mt-1 max-w-64 text-xs hyphens-auto text-pretty [hyphenate-limit-chars:12_4_4] text-white/80 md:text-sm">{{ $meaning }}</dt>
+                        <dd class="text-xl font-semibold md:text-2xl">{{ $figure }}</dd>
                     </div>
                 @endforeach
             </dl>
