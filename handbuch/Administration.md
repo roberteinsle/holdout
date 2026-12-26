@@ -6,6 +6,10 @@ The admin area at `/verwaltung` is for the person who runs an installation with 
 
 Set `HOLDOUT_ADMIN_EMAIL` to the email address of your account (several separated by commas) and deploy. The address must belong to an existing account that has been confirmed with a sign-in link. **Administration** then appears in the user menu at the top right.
 
+Opening the area also needs a **passkey**, even when you are already signed in to the app. There is no second account: you use the app as a family member as usual, and only `/verwaltung` asks for your fingerprint, face or device PIN. After that it stays open for 3 hours in this browser. If you signed in with the passkey just before, it does not ask again. An email link or an authenticator code is not enough. Without a passkey you are sent to your profile to set one up.
+
+Protect the mailbox of this address well: whoever can read your sign-in links can also add a passkey to your account.
+
 This has nothing to do with the owner role: owners manage their own household only, and everyone else gets an error page at `/verwaltung`.
 
 ## Overview

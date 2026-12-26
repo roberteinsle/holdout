@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Support\InitialsAvatarProvider;
+use App\Http\Middleware\RequirePasskey;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\SignOutBlocked;
 use App\Support\Palette;
@@ -58,7 +59,8 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-            ])
+                RequirePasskey::class,
+            ], isPersistent: true)
             ->userMenuItems([
                 Action::make('app')
                     ->label(fn (): string => __('Back to the app'))

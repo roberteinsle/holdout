@@ -26,7 +26,8 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   join by invitation (7 days). Roles owner/member via policies. Mail is queued (worker). Name, language and
   sign-in methods are on one page, `App\Filament\Pages\Profile` (`/profile`, user menu, not in the navigation).
 - Admin area: second Filament panel `admin` at `/verwaltung` (`app/Filament/Admin/`), for accounts named in `HOLDOUT_ADMIN_EMAIL`
-  (`User::isAdmin()`, confirmed address needed; unrelated to the household role). Shows households and accounts across the installation, never
+  (`User::isAdmin()`, confirmed address needed; unrelated to the household role) with a passkey used in this
+  session (`RequirePasskey`, `PasskeyProof`, 3 h; the app itself stays signed in). Shows households and accounts across the installation, never
   their supply: modules must not register anything there. Blocking = `blocked_at` on households/users, enforced on every request by
   `SignOutBlocked` (web group and both panels). Registration can be paused there (`settings` table): `Registration::isPublic()` = public
   installation (landing page, cleanup), `isOpenToEveryone()` = public and not paused.
@@ -73,7 +74,7 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   written out; the menu page "Emergency copy" is `App\Filament\Pages\Printout` (`/print`). Offline copy = `public/sw.js`
   (registered in `partials/head-icons` when signed in, HTTPS/localhost only): caches only `/printout` (header
   `X-Holdout-Printout`), network first for pages, serves the copy with its banner when the server is unreachable.
-- Landing page = the project page: `resources/views/landing/` in the app, only on a public installation. SEO/GEO: JSON-LD (FAQPage comes
+- Landing page: `resources/views/landing/` in the app, only on a public installation. SEO/GEO: JSON-LD (FAQPage comes
   from the visible FAQ), `/robots.txt`, `/sitemap.xml` and `/llms.txt` (`DiscoveryController`).
 - Validate every input server-side, use `$request->validated()`, give every external call a rate limit,
   and never put API keys in the frontend (no secrets in `VITE_*`).

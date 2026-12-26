@@ -2,6 +2,7 @@
 
 namespace App\Http\Responses;
 
+use App\Support\PasskeyProof;
 use Laravel\Passkeys\Http\Responses\PasskeyLoginResponse as BaseResponse;
 
 /**
@@ -13,6 +14,10 @@ class PasskeyLoginResponse extends BaseResponse
     public function toResponse($request)
     {
         $request->session()->passwordConfirmed();
+
+        if ($user = $request->user()) {
+            PasskeyProof::give($user);
+        }
 
         return parent::toResponse($request);
     }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Filament\Pages\Profile;
 use App\Http\Controllers\Auth\CodeLoginController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -57,6 +58,16 @@ Route::middleware(['auth', SetLocale::class])
 
 // Everything stored about the person and their household, as a file.
 Route::middleware(['auth', 'throttle:10,60'])->get('/export', ExportController::class)->name('export');
+
+// Opening the admin area asks for the passkey (RequirePasskey); the app itself stays signed in.
+Route::middleware('auth')->get('/verwaltung/passkey', function (Request $request) {
+    abort_unless($request->user()->isAdmin(), 403);
+
+    return view('auth.admin-passkey', [
+        'hasPasskey' => $request->user()->hasPasskeysEnabled(),
+        'profileUrl' => Profile::getUrl(panel: 'app'),
+    ]);
+})->name('admin.passkey');
 
 // After deleting an account: also clears the offline copy (service worker, cache) on this device.
 Route::middleware('guest')
