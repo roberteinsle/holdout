@@ -25,6 +25,25 @@ class LandingPageTest extends TestCase
         $this->get('/it')->assertNotFound();
     }
 
+    public function test_the_navigation_leads_to_sections_that_exist(): void
+    {
+        $this->openRegistration();
+
+        $html = (string) $this->get('/en')->assertOk()->getContent();
+        preg_match_all('/href="#([a-z]+)"/', $html, $links);
+
+        $this->assertContains('features', $links[1]);
+        foreach (array_unique($links[1]) as $anchor) {
+            $this->assertStringContainsString('id="'.$anchor.'"', $html);
+        }
+
+        preg_match_all('#/(landing/shelf-[a-z0-9-]+\.(?:avif|webp))#', $html, $photos);
+        $this->assertCount(8, array_unique($photos[1]));
+        foreach ($photos[1] as $photo) {
+            $this->assertFileExists(public_path($photo));
+        }
+    }
+
     public function test_signed_in_people_get_their_dashboard(): void
     {
         $this->openRegistration();

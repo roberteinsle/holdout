@@ -3,11 +3,26 @@
     use Illuminate\Support\Number;
 
     $amount = fn (float $value, string $unit): string => Number::format($value, maxPrecision: $value < 0.1 ? 3 : 2, locale: app()->getLocale()).' '.$unit;
-    $button = 'button-md inline-flex min-h-11 items-center justify-center rounded-lg px-3 py-2 transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+    $button = 'button-md inline-flex min-h-11 items-center justify-center rounded-full px-6 py-2 transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
     $primary = $button.' bg-primary text-on-primary hover:bg-primary-hover';
+    // The hero and the navigation lie on a dark photo in both colour schemes, so they use fixed colours.
+    $focusOnPhoto = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand';
+    $primaryOnPhoto = 'button-md inline-flex items-center justify-center gap-2 rounded-full bg-sand text-ink transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white active:scale-[0.98] '.$focusOnPhoto;
     $link = 'text-primary underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
     $source = config('holdout.source_url');
 
+    $sections = [
+        '#features' => __('Features'),
+        '#steps' => __('How it works'),
+        '#amounts' => __('Amounts per person'),
+        '#questions' => __('Questions'),
+    ];
+    $drinks = $categories->first(fn ($category): bool => $category->unit === 'l');
+    $facts = [
+        [trans_choice(':count day|:count days', 10), __('is what the German civil protection office (BBK) recommends')],
+        [$amount($drinks->perAdultDay, $drinks->unit), __('of drinks per adult and day, cooking included')],
+        [Number::currency(0, 'EUR', app()->getLocale(), 0), __('without ads and without payment details')],
+    ];
     $benefits = [
         ['barcode', __('Scan instead of typing'), __('Point your phone at the barcode. Open Food Facts fills in name, package size and photo.')],
         ['scales', __('Amounts that fit your household'), __('Enter adults, children and target days. Holdout works out how much you need per category.')],
@@ -63,66 +78,112 @@
 <body class="bg-page text-fg antialiased">
     <a href="#main" class="button-md sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-20 focus:rounded-lg focus:bg-card focus:px-3 focus:py-2">{{ __('Skip to content') }}</a>
 
-    <header class="sticky top-2 z-10 mx-auto mt-2 w-fit max-w-full px-4">
-        <div class="flex items-center gap-4 rounded-2xl border border-line bg-page/80 p-2 backdrop-blur-lg sm:gap-8">
-            <a href="{{ url('/') }}" aria-label="Holdout" class="pl-2">
-                <picture>
-                    <source srcset="{{ asset('logo-dark.svg') }}" media="(prefers-color-scheme: dark)">
-                    <img src="{{ asset('logo.svg') }}" alt="Holdout" class="h-8 w-auto">
-                </picture>
+    {{-- Marks the top of the page: once it is out of view, the navigation gets a solid background (landing.js). --}}
+    <div data-top class="absolute top-0 h-8 w-px" aria-hidden="true"></div>
+
+    <header class="site-header fixed inset-x-0 top-0 z-10 text-white">
+        <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 md:h-20 md:gap-6 md:px-8">
+            <a href="{{ url('/') }}" aria-label="Holdout" class="shrink-0 rounded-lg {{ $focusOnPhoto }}">
+                <img src="{{ asset('logo-dark.svg') }}" alt="Holdout" class="h-9 w-auto">
             </a>
-            <a href="{{ route('login') }}" class="{{ $button }} text-primary hover:bg-surface/40">{{ __('Sign in') }}</a>
+            <nav class="hidden items-center gap-8 lg:flex" aria-label="{{ __('Main navigation') }}">
+                @foreach ($sections as $anchor => $label)
+                    <a href="{{ $anchor }}" class="nav-link title-3 rounded-sm py-2 text-white/80 transition-colors duration-300 hover:text-white {{ $focusOnPhoto }}">{{ $label }}</a>
+                @endforeach
+            </nav>
+            <div class="flex items-center gap-2 md:gap-4">
+                <a href="{{ route('login') }}" class="button-md inline-flex min-h-11 items-center rounded-full px-3 whitespace-nowrap transition-colors duration-300 hover:text-sand {{ $focusOnPhoto }}">{{ __('Sign in') }}</a>
+                @if ($canRegister)
+                    <a href="{{ route('register') }}" class="{{ $primaryOnPhoto }} min-h-11 px-5 max-md:hidden">{{ __('Get started') }}</a>
+                @endif
+                <button type="button" popovertarget="menu" aria-label="{{ __('Open menu') }}" class="menu-toggle lg:hidden {{ $focusOnPhoto }}"><span></span><span></span></button>
+            </div>
         </div>
     </header>
 
-    <main id="main">
-        <section class="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-16 md:pt-20 md:pb-24 lg:grid-cols-[1fr_20rem]">
-            <div class="max-w-[680px]">
-                <h1 class="heading-1 text-balance">{{ __('Your family emergency supply.') }} <span class="block text-primary">{{ __('Know how many days it lasts.') }}</span></h1>
-                <p class="title-2 mt-6 text-pretty text-fg-muted">{{ __('Scan what is on your shelf, enter the best before date and see what runs out first. For families who want to be prepared without a spreadsheet.') }}</p>
-                <div class="mt-8">
-                    @if ($canRegister)
-                        <a href="{{ route('register') }}" class="{{ $primary }}">{{ __('Create a free account') }}</a>
-                    @else
-                        <p class="body-2">{{ __('New accounts are paused at the moment. Please try again later.') }}</p>
-                    @endif
-                </div>
-                <p class="body-6 mt-4 text-pretty text-fg-muted">{{ __('Calculated with the daily amounts of the German food agency (BLE).') }}</p>
-            </div>
+    {{-- A native popover: opens, closes and reacts to Escape without JavaScript. --}}
+    <div id="menu" popover class="site-menu text-white">
+        <div class="flex h-16 items-center justify-between px-4 md:h-20 md:px-8">
+            <img src="{{ asset('logo-dark.svg') }}" alt="Holdout" class="h-9 w-auto">
+            <button type="button" popovertarget="menu" popovertargetaction="hide" aria-label="{{ __('Close menu') }}" class="menu-toggle is-open {{ $focusOnPhoto }}"><span></span><span></span></button>
+        </div>
+        <nav class="flex flex-col px-4 pt-8 pb-12 md:px-8" aria-label="{{ __('Main navigation') }}">
+            @foreach ($sections as $anchor => $label)
+                <a href="{{ $anchor }}" class="heading-3 border-b border-white/15 py-4 {{ $focusOnPhoto }}">{{ $label }}</a>
+            @endforeach
+            @if ($canRegister)
+                <a href="{{ route('register') }}" class="{{ $primaryOnPhoto }} mt-8 min-h-12 px-6">{{ __('Create a free account') }}</a>
+            @endif
+        </nav>
+    </div>
 
-            <div role="img" aria-label="{{ __('Example: the supply lasts 9 of 14 days, and drinks run out first.') }}" class="mx-auto w-full max-w-xs rounded-3xl border border-line bg-surface/40 p-3">
-                <div aria-hidden="true" class="rounded-xl bg-card p-4">
-                    <p class="caption-4 text-fg-muted">{{ __('Example') }}</p>
-                    <p class="heading-6 mt-2 flex gap-2"><x-landing-icon name="warning" class="mt-1 size-5 shrink-0" /> {{ __('Your supply lasts :days of :target days.', ['days' => 9, 'target' => 14]) }}</p>
-                    <p class="body-6 mt-2 text-fg-muted">{{ __('Runs out first: :category', ['category' => __('Drinks')]) }}</p>
-                    @foreach ($categories->take(5) as $category)
-                        @php($percent = [64, 100, 86, 71, 100][$loop->index])
-                        <div class="body-6 mt-4 flex justify-between gap-4"><span>{{ __($category->name) }}</span><span class="flex shrink-0 items-center gap-1 whitespace-nowrap">@if ($percent < 80)<x-landing-icon name="warning" class="size-4" />@endif{{ $percent }} %</span></div>
-                        <div class="mt-1 h-2 rounded-full bg-surface/60"><div class="h-2 rounded-full {{ $percent < 80 ? 'bg-warn' : 'bg-ok' }}" style="width: {{ $percent }}%"></div></div>
-                    @endforeach
+    <main id="main">
+        <section class="hero relative isolate flex min-h-svh flex-col overflow-hidden bg-ink text-white">
+            <picture>
+                @foreach (['avif', 'webp'] as $format)
+                    <source media="(max-width: 767px), (orientation: portrait)" type="image/{{ $format }}" srcset="{{ asset("landing/shelf-tall-800.{$format}") }} 800w, {{ asset("landing/shelf-tall-1200.{$format}") }} 1200w" sizes="100vw">
+                    <source type="image/{{ $format }}" srcset="{{ asset("landing/shelf-wide-1280.{$format}") }} 1280w, {{ asset("landing/shelf-wide-2560.{$format}") }} 2560w" sizes="100vw">
+                @endforeach
+                <img src="{{ asset('landing/shelf-wide-1280.webp') }}" alt="{{ __('Pantry shelf with tins, preserving jars and water bottles, lit by a lantern') }}" width="2560" height="1440" fetchpriority="high" class="absolute inset-0 -z-10 size-full object-cover object-right tall:object-bottom">
+            </picture>
+            {{-- Flickering light, placed on the lantern in the coordinates of the two photos. --}}
+            <svg aria-hidden="true" class="hero-glow tall:hidden" viewBox="0 0 2560 1440" preserveAspectRatio="xMaxYMid slice"><circle cx="1952" cy="770" r="620" fill="url(#glow)"/><defs><radialGradient id="glow"><stop stop-color="#ffb35c" stop-opacity=".55"/><stop offset=".35" stop-color="#ff9a3c" stop-opacity=".18"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient></defs></svg>
+            <svg aria-hidden="true" class="hero-glow hidden tall:block" viewBox="0 0 1200 2000" preserveAspectRatio="xMidYMax slice"><circle cx="600" cy="1540" r="620" fill="url(#glow)"/></svg>
+            <div class="hero-shade" aria-hidden="true"></div>
+
+            <div class="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pt-24 pb-10 md:px-8 md:pt-28 tall:justify-start tall:md:pt-40">
+                <div class="hero-text max-w-[680px]">
+                    <h1 class="display-1">{{ __('Power out.') }} <span class="block text-sand">{{ __('Pantry full.') }}</span></h1>
+                    <p class="title-2 mt-6 max-w-[34rem] text-pretty text-white/90 md:text-xl">{{ __('Holdout shows your family how many days your emergency supply lasts, what expires soon and what is still missing.') }}</p>
+                    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                        @if ($canRegister)
+                            <a href="{{ route('register') }}" class="{{ $primaryOnPhoto }} min-h-12 px-6 md:min-h-14 md:px-8">{{ __('Create a free account') }} <x-landing-icon name="arrow-right" class="size-5" /></a>
+                        @else
+                            <p class="body-2">{{ __('New accounts are paused at the moment. Please try again later.') }}</p>
+                        @endif
+                        <a href="#features" class="button-md inline-flex min-h-11 items-center gap-2 rounded-full transition-colors duration-300 hover:text-sand {{ $focusOnPhoto }}">{{ __('See what it does') }} <x-landing-icon name="arrow-down" class="size-5" /></a>
+                    </div>
                 </div>
             </div>
+            <dl class="hero-facts mx-auto hidden w-full max-w-7xl grid-cols-3 gap-8 px-8 pb-10 md:grid tall:hidden">
+                @foreach ($facts as [$figure, $meaning])
+                    <div class="flex flex-col-reverse justify-end border-t border-white/30 pt-4">
+                        <dt class="body-6 mt-1 max-w-64 text-pretty text-white/80">{{ $meaning }}</dt>
+                        <dd class="heading-5">{{ $figure }}</dd>
+                    </div>
+                @endforeach
+            </dl>
         </section>
 
-        <section class="bg-surface/30">
-            <div class="mx-auto max-w-6xl px-4 py-16 md:py-24" data-reveal>
-                <h2 class="heading-3 max-w-[680px] text-balance">{{ __('A supply that stays fresh instead of forgotten') }}</h2>
-                <div class="mt-10 grid gap-10 sm:grid-cols-2">
+        <section id="features" class="scroll-mt-16 bg-surface/30">
+            <div class="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24" data-reveal>
+                <h2 class="heading-2 max-w-[680px] text-balance">{{ __('A supply that stays fresh instead of forgotten') }}</h2>
+                <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr]">
+                <div role="img" aria-label="{{ __('Example: the supply lasts 9 of 14 days, and drinks run out first.') }}" class="flex flex-col justify-center rounded-3xl bg-olive p-6 md:p-10 sm:col-span-2 lg:col-span-1 lg:row-span-2 lg:p-6">
+                    <div aria-hidden="true" class="mx-auto w-full max-w-sm rounded-2xl bg-card p-6 text-fg">
+                        <p class="caption-4 text-fg-muted">{{ __('Example') }}</p>
+                        <p class="heading-6 mt-2 flex gap-2"><x-landing-icon name="warning" class="mt-1 size-5 shrink-0" /> {{ __('Your supply lasts :days of :target days.', ['days' => 9, 'target' => 14]) }}</p>
+                        <p class="body-6 mt-2 text-fg-muted">{{ __('Runs out first: :category', ['category' => __('Drinks')]) }}</p>
+                        @foreach ($categories->take(5) as $category)
+                            @php($percent = [64, 100, 86, 71, 100][$loop->index])
+                            <div class="body-6 mt-4 flex justify-between gap-4"><span>{{ __($category->name) }}</span><span class="flex shrink-0 items-center gap-1 whitespace-nowrap">@if ($percent < 80)<x-landing-icon name="warning" class="size-4" />@endif{{ $percent }} %</span></div>
+                            <div class="mt-1 h-2 rounded-full bg-surface/60"><div class="h-2 rounded-full {{ $percent < 80 ? 'bg-warn' : 'bg-ok' }}" style="width: {{ $percent }}%"></div></div>
+                        @endforeach
+                    </div>
+                </div>
                     @foreach ($benefits as [$icon, $heading, $text])
-                        <div class="flex gap-4">
-                            <x-landing-icon :name="$icon" class="size-8 shrink-0 text-primary" />
-                            <div>
-                                <h3 class="title-2">{{ $heading }}</h3>
-                                <p class="body-3 mt-1 max-w-prose text-pretty text-fg-muted">{{ $text }}</p>
-                            </div>
+                        <div class="flex flex-col rounded-3xl border border-line bg-card p-6">
+                            <x-landing-icon :name="$icon" class="size-10 text-primary" />
+                            <h3 class="heading-6 mt-6 lg:mt-12">{{ $heading }}</h3>
+                            <p class="body-3 mt-2 text-pretty text-fg-muted">{{ $text }}</p>
                         </div>
                     @endforeach
                 </div>
             </div>
         </section>
 
-        <section class="mx-auto max-w-6xl px-4 py-16 md:py-24" data-reveal>
-            <h2 class="heading-3 text-balance">{{ __('Ready in three steps') }}</h2>
+        <section id="steps" class="mx-auto max-w-7xl scroll-mt-16 px-4 py-16 md:px-8 md:py-24" data-reveal>
+            <h2 class="heading-2 text-balance">{{ __('Ready in three steps') }}</h2>
             <ol class="mt-10 grid gap-8 md:grid-cols-3">
                 @foreach ($steps as [$heading, $text])
                     <li>
@@ -134,8 +195,8 @@
             </ol>
         </section>
 
-        <section class="bg-primary text-on-primary">
-            <div class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+        <section class="bg-olive text-white">
+            <div class="mx-auto max-w-7xl px-4 md:px-8 py-16 md:py-24">
                 @php($tagline = __('In a power cut, no app will help you. A sheet of paper will.'))
                 <h2 class="heading-1 max-w-[680px] text-balance">@foreach (explode(' ', $tagline) as $word)<span data-word>{{ $word }}</span> @endforeach</h2>
                 <p class="title-2 mt-6 max-w-[680px] text-pretty">{{ __('That is why Holdout keeps two copies that need no server.') }}</p>
@@ -146,8 +207,8 @@
             </div>
         </section>
 
-        <section class="mx-auto max-w-6xl px-4 py-16 md:py-24" data-reveal>
-            <h2 class="heading-3 max-w-[680px] text-balance">{{ __('How much food and water do we need?') }}</h2>
+        <section id="amounts" class="mx-auto max-w-7xl scroll-mt-16 px-4 py-16 md:px-8 md:py-24" data-reveal>
+            <h2 class="heading-2 max-w-[680px] text-balance">{{ __('How much food and water do we need?') }}</h2>
             <div class="mt-10 overflow-x-auto rounded-2xl border border-line">
                 <table class="body-6 w-full md:text-base text-left">
                     <thead>
@@ -176,9 +237,9 @@
             </p>
         </section>
 
-        <section class="bg-surface/30">
+        <section id="questions" class="scroll-mt-16 bg-surface/30">
             <div class="mx-auto max-w-3xl px-4 py-16 md:py-24" data-reveal>
-                <h2 class="heading-3 text-balance">{{ __('Frequently asked questions') }}</h2>
+                <h2 class="heading-2 text-balance">{{ __('Frequently asked questions') }}</h2>
                 <div class="mt-10 space-y-3">
                     @foreach ($questions as [$question, $answer])
                         <details class="rounded-2xl border border-line bg-card p-4" @if ($loop->first) open @endif>
@@ -191,7 +252,7 @@
         </section>
 
         <section class="mx-auto max-w-3xl px-4 py-16 text-center md:py-24" data-reveal>
-            <h2 class="heading-3 text-balance">{{ __('Start with what is already in your kitchen') }}</h2>
+            <h2 class="heading-2 text-balance">{{ __('Start with what is already in your kitchen') }}</h2>
             <p class="title-2 mt-4 text-pretty text-fg-muted">{{ __('Free of charge, and you can delete everything at any time.') }}</p>
             @if ($canRegister)
                 <a href="{{ route('register') }}" class="{{ $primary }} mt-8">{{ __('Create a free account') }}</a>
@@ -200,7 +261,7 @@
     </main>
 
     <footer class="border-t border-line">
-        <div class="body-6 mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 text-fg-muted md:flex-row md:justify-between">
+        <div class="body-6 mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 text-fg-muted md:px-8 md:flex-row md:justify-between">
             <nav class="flex flex-wrap gap-x-6 gap-y-3" aria-label="{{ __('Legal') }}">
                 <a class="underline" href="{{ route('legal.notice') }}">{{ __('Legal notice') }}</a>
                 <a class="underline" href="{{ route('legal.privacy') }}">{{ __('Privacy policy') }}</a>

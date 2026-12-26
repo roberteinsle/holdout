@@ -26,17 +26,60 @@
     --color-danger: #d91e00;
     --color-on-danger: #ffffff;
     --color-line: #bcae8b;
+
+    /* Fixed in both colour schemes: text and buttons on the photo of the landing page. */
+    --color-sand: #cfc4b2;
+    --color-ink: #151619;
+    --color-olive: #4a5342;
+}
+
+/* Phones and upright tablets get the tall photo of the hero. Keep in step with the <picture> in landing/page.blade.php. */
+@custom-variant tall {
+    @media (max-width: 767px), (orientation: portrait) {
+        @slot;
+    }
 }
 
 /* Named text styles for the landing and legal pages, on Tailwind's type scale. */
 @utility heading-1 { @apply text-4xl font-semibold tracking-tight md:text-6xl; }
+/* The hero headline: one line per sentence in every language, also on narrow phones and in landscape. */
+@utility display-1 { @apply text-[min(13vw,4rem)] leading-none font-semibold tracking-tight md:text-8xl; @media (max-height: 40rem) and (orientation: landscape) { @apply text-6xl; } }
+@utility heading-2 { @apply text-3xl font-semibold tracking-tight md:text-5xl; }
 @utility heading-3 { @apply text-3xl font-semibold tracking-tight md:text-4xl; }
+@utility heading-5 { @apply text-2xl font-semibold; }
 @utility heading-6 { @apply text-xl font-semibold; }
 @utility title-2 { @apply text-lg font-medium; }
+@utility title-3 { @apply text-base font-medium; }
 @utility body-3 { @apply text-base font-normal; }
 @utility body-6 { @apply text-sm font-normal; }
 @utility button-md { @apply text-base font-semibold; }
 @utility caption-4 { @apply text-xs font-medium; }
+
+/* Landing page: navigation over the photo, solid once the page is scrolled (data-top in landing.js). */
+.site-header { transition: background-color 500ms cubic-bezier(0.22, 1, 0.36, 1); }
+.site-header.is-solid { background-color: rgb(21 22 25 / 0.92); backdrop-filter: blur(16px); }
+.nav-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 500ms cubic-bezier(0.22, 1, 0.36, 1), color 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+.nav-link:hover, .nav-link[aria-current] { background-size: 100% 2px; color: #fff; }
+
+.menu-toggle { position: relative; width: 2.75rem; height: 2.75rem; border-radius: 9999px; cursor: pointer; }
+@media (min-width: 1024px) { .menu-toggle, .site-menu { display: none; } }
+.menu-toggle span { position: absolute; left: 0.625rem; right: 0.625rem; top: calc(50% - 1px); height: 2px; border-radius: 1px; background: currentColor; transform: translateY(-4px); transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1); }
+.menu-toggle span + span { transform: translateY(4px); }
+.menu-toggle.is-open span { transform: rotate(45deg); }
+.menu-toggle.is-open span + span { transform: rotate(-45deg); }
+
+.site-menu { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; overflow-y: auto; background: rgb(21 22 25 / 0.96); backdrop-filter: blur(16px); }
+html:has(.site-menu:popover-open) { overflow: hidden; }
+
+.hero-glow { position: absolute; inset: 0; z-index: -10; width: 100%; height: 100%; mix-blend-mode: screen; opacity: 0.5; }
+/* Darkens the photo behind the text, so that white text keeps its contrast. */
+.hero-shade { position: absolute; inset: 0; z-index: -10; background: linear-gradient(90deg, rgb(21 22 25 / 0.88) 0%, rgb(21 22 25 / 0.74) 38%, rgb(21 22 25 / 0) 66%), linear-gradient(0deg, rgb(21 22 25 / 0.95) 0%, rgb(21 22 25 / 0.85) 16%, rgb(21 22 25 / 0) 36%), linear-gradient(180deg, rgb(21 22 25 / 0.75) 0%, rgb(21 22 25 / 0) 20%); }
+@media (max-width: 767px), (orientation: portrait) {
+    .hero-shade { background: linear-gradient(180deg, rgb(21 22 25 / 0.85) 0%, rgb(21 22 25 / 0.72) max(28rem, 46%), rgb(21 22 25 / 0) max(40rem, 68%)); }
+}
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+    .hero-shade { background: linear-gradient(90deg, rgb(21 22 25 / 0.88) 0%, rgb(21 22 25 / 0.78) 60%, rgb(21 22 25 / 0.3) 100%); }
+}
 
 /* Landing page motion (resources/js/landing.js). Without JavaScript or with reduced motion everything is simply visible. */
 @media (prefers-reduced-motion: no-preference) {
@@ -44,7 +87,22 @@
     .motion [data-reveal].is-visible { opacity: 1; transform: none; }
     .motion [data-word] { opacity: 0.3; transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1); }
     .motion [data-word].is-visible { opacity: 1; }
+
+    .hero-text > *, .hero-facts > * { animation: rise 800ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+    .hero-text > :nth-child(2) { animation-delay: 80ms; }
+    .hero-text > :nth-child(3) { animation-delay: 160ms; }
+    .hero-facts > * { animation-delay: 240ms; }
+    .hero-glow { animation: flicker 7s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+
+    .site-menu { opacity: 0; transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1), display 300ms allow-discrete, overlay 300ms allow-discrete; }
+    .site-menu:popover-open { opacity: 1; @starting-style { opacity: 0; } }
+    .site-menu:popover-open nav > * { animation: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(60ms * (sibling-index() - 1)); }
+    .site-menu:popover-open .menu-toggle span { @starting-style { transform: translateY(-4px); } }
+    .site-menu:popover-open .menu-toggle span + span { @starting-style { transform: translateY(4px); } }
 }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes flicker { 0%, 100% { opacity: 0.5; } 18% { opacity: 0.8; } 31% { opacity: 0.55; } 47% { opacity: 0.9; } 58% { opacity: 0.65; } 79% { opacity: 0.85; } }
 
 @media (prefers-color-scheme: dark) {
     :root {
