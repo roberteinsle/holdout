@@ -67,7 +67,7 @@ cd ../holdout.wiki && git add -A && git commit -m "Update wiki from handbuch" &&
 
 ## Landing page
 
-On an installation with [open registration](Installation.md#open-registration), visitors see the landing page at `/`. It introduces Holdout to new users and replaces the former static project page.
+On an installation with [open registration](Installation.md#open-registration), visitors see the landing page at `/`. It introduces Holdout to new users.
 
 - **Files:** `resources/views/landing/page.blade.php`, `resources/js/landing.js`, texts in `lang/*.json`.
 - **Content:** benefits, three steps, the daily amounts per person from the `CategoryRegistry` and an FAQ. When a feature changes, update the page and `llms.blade.php` together with the handbook.
