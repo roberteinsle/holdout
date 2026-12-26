@@ -19,7 +19,8 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   answer for unknown addresses), authenticator app (TOTP) as backup with recovery codes. Changing sign-in methods
   needs a recent sign-in (`auth.password_confirmed_at`); passkey, magic-link and code sign-ins all set it.
   One household per installation by default; `HOLDOUT_OPEN_REGISTRATION=true` (`App\Support\Registration`) lets anyone create
-  their own. Households are strictly separated: every new resource, page and query is scoped by `household_id`
+  their own, but only with the operator's details from the environment (`App\Support\Operator`, legal pages in `resources/views/legal/`:
+  keep the privacy policy true when data handling changes). Guests then get the landing page at `/` (`ShowLandingPage`, `landing/page.blade.php`, `/de` etc.). Households are strictly separated: every new resource, page and query is scoped by `household_id`
   (`HouseholdSeparationTest` checks every panel resource; add new models to its `recordsOf()`). Never reveal whether an
   address has an account. Names that go into emails use the `PlainName` rule. The person who registers (with household size) becomes owner; others
   join by invitation (7 days). Roles owner/member via policies. Mail is queued (worker). Name, language and

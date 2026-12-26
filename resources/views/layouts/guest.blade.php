@@ -24,6 +24,8 @@
         <div class="rounded-2xl border border-line bg-card p-6 shadow-sm">
             {{ $slot }}
         </div>
+
+        @include('partials.legal-links')
     </main>
 </body>
 </html>

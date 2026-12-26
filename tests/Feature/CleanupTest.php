@@ -13,7 +13,7 @@ class CleanupTest extends TestCase
 
     public function test_unconfirmed_accounts_go_after_a_week_with_open_registration(): void
     {
-        config(['holdout.open_registration' => true]);
+        $this->openRegistration();
         $old = User::factory()->owner()->unverified()->create(['created_at' => now()->subDays(8)]);
         $new = User::factory()->owner()->unverified()->create();
         $confirmed = User::factory()->owner()->create(['created_at' => now()->subDays(8)]);

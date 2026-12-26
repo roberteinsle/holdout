@@ -32,7 +32,7 @@ Product photos are stored on the `app-storage` volume. The database is not part 
 | `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | yes | PostgreSQL connection. In Coolify, `DB_HOST` is the internal hostname of the database resource. |
 | `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS` | yes | SMTP account. Without working email nobody can sign in for the first time. |
 | `HOLDOUT_OPEN_REGISTRATION` | no | `true` lets anyone register and create their own household (default `false`), see [Open registration](#open-registration) |
-| `HOLDOUT_SOURCE_URL` | no | Link to your copy of the source code; added to the identification Holdout sends to Open Food Facts |
+| `HOLDOUT_SOURCE_URL` | no | Link to your copy of the source code; shown on the landing page and added to the identification Holdout sends to Open Food Facts |
 
 Optional settings for the barcode lookup: `OPENFOODFACTS_ENABLED=false` turns it off; `OPENFOODFACTS_TIMEOUT` (default 5) and `OPENFOODFACTS_IMAGE_TIMEOUT` (default 15) are the waiting times in seconds.
 
@@ -61,7 +61,21 @@ By default, registration closes after the first household. With `HOLDOUT_OPEN_RE
 - Registration is limited to 5 attempts per minute and 20 per day per IP address, 5 per hour per email address and 100 per hour in total. A hidden form field catches simple bots.
 - The limits rely on the visitor's IP address. If another proxy or CDN sits in front of Coolify's proxy, make sure it passes on the real address.
 
-Running a service for others comes with legal duties (in the EU for example a privacy policy). Leave this off until they are met.
+- Visitors see a landing page at `/` instead of the sign-in page. It follows the browser's language; `/de`, `/en`, `/es`, `/pt` and `/fr` are fixed.
+
+Running a service for others comes with legal duties. Holdout therefore only opens registration when these variables are set, too; they fill the legal notice (`/legal-notice`) and the privacy policy (`/privacy`), which are linked on every page:
+
+| Variable | Description |
+|---|---|
+| `HOLDOUT_OPERATOR_NAME` | Your name or organisation |
+| `HOLDOUT_OPERATOR_ADDRESS` | Postal address, lines separated by a vertical bar |
+| `HOLDOUT_OPERATOR_EMAIL` | Contact address |
+| `HOLDOUT_OPERATOR_PHONE` | Optional |
+| `HOLDOUT_HOSTING_PROVIDER` | Name and location of the hosting provider |
+| `HOLDOUT_MAIL_PROVIDER` | Name and location of the provider that sends the emails |
+| `HOLDOUT_BACKUP_DAYS` | How long you keep database backups (default 30); must match your backup settings |
+
+The legal texts (German and English, `resources/views/legal/`) are templates for operators in Germany, not legal advice. Check that they match your setup before you open registration.
 
 ## Scheduled tasks
 

@@ -5,6 +5,7 @@ namespace App\Providers\Filament;
 use App\Filament\Pages\Profile;
 use App\Filament\Support\InitialsAvatarProvider;
 use App\Http\Middleware\SetLocale;
+use App\Http\Middleware\ShowLandingPage;
 use App\Registries\DashboardRegistry;
 use App\Registries\NavigationRegistry;
 use App\Support\Palette;
@@ -39,6 +40,8 @@ class AppPanelProvider extends PanelProvider
             ->brandLogoHeight('2rem')
             // Favicons, the iOS home-screen icon, theme colour and the manifest.
             ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => view('partials.head-icons')->render())
+            // Legal notice and privacy policy must be reachable from everywhere.
+            ->renderHook(PanelsRenderHook::FOOTER, fn (): string => view('partials.legal-links')->render())
             // Passkeys on the profile page.
             ->renderHook(PanelsRenderHook::BODY_END, fn (): string => Blade::render("@vite('resources/js/passkeys.js')"))
             ->viteTheme('resources/css/filament/app/theme.css')
@@ -60,6 +63,7 @@ class AppPanelProvider extends PanelProvider
                 StartSession::class,
                 ShareErrorsFromSession::class,
                 SetLocale::class,
+                ShowLandingPage::class,
                 PreventRequestForgery::class,
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
