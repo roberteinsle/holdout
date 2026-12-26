@@ -10,7 +10,7 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   webhook (POST) when `AUTO_DEPLOY=true`. PostgreSQL is a separate Coolify resource (never in the compose file),
   reached over the external `coolify` network. No secrets in the image; environment comes from Coolify. The
   container runs `migrate --seed` on every start. Product photos live on the `app-storage` volume. Proxies are
-  trusted (`X-Forwarded-*`) for HTTPS behind Coolify's proxy.
+  trusted (`X-Forwarded-*`) for HTTPS behind Coolify's proxy. Behind Cloudflare, `VisitorAddressBehindCloudflare` restores the visitor's IP for the rate limits.
 - Local: `docker compose up -d` (app on :8080 + PostgreSQL), then
   `docker compose exec app composer install` and `docker compose exec app php artisan migrate --seed`.
 - Tests use in-memory SQLite (`phpunit.xml`); CI also runs them against PostgreSQL. Before committing:
