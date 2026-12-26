@@ -12,14 +12,15 @@ Holdout runs as a Docker image on a server. GitHub Actions builds the image and 
 
 ## Services
 
-`deploy/docker-compose.coolify.yml` defines two containers from the same image:
+`deploy/docker-compose.coolify.yml` defines three containers from the same image:
 
 | Service | Purpose |
 |---|---|
 | `app` | Web server (Nginx + PHP-FPM) on port 8080. Runs database migrations and syncs the categories on every start. |
 | `worker` | Queue worker. Sends emails (sign-in links, invitations) in the background. |
+| `scheduler` | Runs the daily [cleanup](Sign-in-and-security.md#automatic-cleanup). |
 
-Product photos are stored on the `app-storage` volume. The database is not part of the compose file; both containers reach it over the external `coolify` network.
+Product photos are stored on the `app-storage` volume. The database is not part of the compose file; all containers reach it over the external `coolify` network.
 
 ## Environment variables
 
@@ -89,6 +90,15 @@ The `scheduler` service in `deploy/docker-compose.coolify.yml` runs the daily [c
 Every push to `main` builds a new `latest` image; a weekly rebuild picks up PHP security patches. With automatic deploys enabled (repository variable `AUTO_DEPLOY=true`, secrets `COOLIFY_WEBHOOK` and `COOLIFY_TOKEN`), GitHub Actions triggers the Coolify deploy webhook (HTTP `POST`) after each build.
 
 To roll back, set `APP_TAG` to an older `sha-…` tag and deploy again. Database migrations are not rolled back automatically; restore a database backup if a rollback crosses a migration.
+
+## Moving to another domain
+
+1. Set up the new installation as described above, with the new address in `APP_URL`. To keep existing data, restore a database backup, copy the `app-storage` volume and use the **same `APP_KEY`**; otherwise authenticator apps have to be set up again.
+2. Point the DNS record of the new domain to the new server. If the domain served something else before (for example GitHub Pages), remove it there first.
+3. For automatic deploys, change the repository secrets `COOLIFY_WEBHOOK` and `COOLIFY_TOKEN` to the new Coolify resource.
+4. Sign in with an email link and add your passkeys again: they are bound to the domain.
+5. On every phone, remove the old app from the home screen and add the new one. The offline copy belongs to the domain, too.
+6. When everything works, delete the old installation.
 
 ## Backups
 

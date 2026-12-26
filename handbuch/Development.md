@@ -65,14 +65,10 @@ python3 scripts/build-wiki.py ../holdout.wiki
 cd ../holdout.wiki && git add -A && git commit -m "Update wiki from handbuch" && git push
 ```
 
-## Project page
+## Landing page
 
-The project page that introduces Holdout to new users lives in `site/` and is published to GitHub Pages by `.github/workflows/pages.yml` on every push to `main` that touches `site/`. It is a single static page (`index.html`, `style.css`) without a build tool, external fonts or trackers. Always English.
+On an installation with [open registration](Installation.md#open-registration), visitors see the landing page at `/`. It introduces Holdout to new users and replaces the former static project page.
 
-- **Placeholders:** `__SITE__` (the URL from `site/CNAME`), `__REPO__` (owner/repository from `github.repository`) and `__DATE__` (build date) are replaced at build time, so neither the domain nor the repository name is written into the pages twice.
-- **Content:** an overview of every feature with links into the wiki, the daily amounts per person, installation in three steps and an FAQ. When a feature, a module or the quick start changes, update the page together with the handbook.
-- **SEO and GEO:** title, description, canonical URL, Open Graph image (`og.png`, the social preview), JSON-LD (`SoftwareApplication`, `WebSite`, `FAQPage`, whose questions must match the visible FAQ), `robots.txt`, `sitemap.xml` and `llms.txt`, a plain-text summary for AI assistants. Keep concrete facts (numbers, sources, requirements) on the page: search engines and AI assistants quote them.
-- **Deploy retries:** GitHub sometimes lists a freshly uploaded artifact only seconds later, and `deploy-pages` fails with *No artifacts named "github-pages"* ([actions/deploy-pages#451](https://github.com/actions/deploy-pages/issues/451)). The workflow therefore waits and tries up to three times without uploading again. If a run fails anyway, start a **new** run (*Actions → Project page → Run workflow*) instead of re-running it: a re-run uploads a second artifact, which can make the lookup ambiguous.
-- **IndexNow:** after each deploy that changed the live page (the build is compared with what is online, so a change whose deploy failed is reported by the next one), the workflow reports the page to [IndexNow](https://www.indexnow.org) (`api.indexnow.org`, shared by Bing, Yandex, Seznam, Naver and Yep; Bing also feeds the search of ChatGPT and Copilot). Google does not take part; there the sitemap in the Search Console does the job. The key is the 32-character hex name of `site/<key>.txt`, which contains exactly that key; it is public by design and proves that we own the domain. The reported URLs are every `<loc>` in `sitemap.xml` plus `llms.txt` and `sitemap.xml`, so **a new page must be added to `sitemap.xml`**. A failed report never fails the deploy. Whether reports arrive is visible in the Bing Webmaster Tools under *IndexNow*; submit the sitemap there and in the Google Search Console once.
-- **Preview locally:** copy `site/` somewhere, replace the placeholders as the workflow does, and serve it with `python3 -m http.server`.
-- **Setup (once):** in the repository settings, *Pages → Source: GitHub Actions* and the custom domain from `site/CNAME` with *Enforce HTTPS*; at the DNS provider a `CNAME` record from that domain to `<github-owner>.github.io`, not proxied.
+- **Files:** `resources/views/landing/page.blade.php`, `resources/js/landing.js`, texts in `lang/*.json`.
+- **Content:** benefits, three steps, the daily amounts per person from the `CategoryRegistry` and an FAQ. When a feature changes, update the page and `llms.blade.php` together with the handbook.
+- **SEO and GEO:** one address per language with `hreflang`, Open Graph image (`public/og.png`), JSON-LD built from the visible FAQ, `/robots.txt`, `/sitemap.xml` and `/llms.txt`, a plain-text summary for AI assistants. Installations without open registration have no sitemap and no `llms.txt`.
