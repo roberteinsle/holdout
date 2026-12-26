@@ -61,7 +61,7 @@ By default, registration closes after the first household. With `HOLDOUT_OPEN_RE
 
 - The address must be confirmed through the emailed link before anyone gets in.
 - Registration is limited to 5 attempts per minute and 20 per day per IP address, 5 per hour per email address and 100 per hour in total. A hidden form field catches simple bots.
-- The limits rely on the visitor's IP address. If another proxy or CDN sits in front of Coolify's proxy, make sure it passes on the real address.
+- The limits rely on the visitor's IP address. Cloudflare's proxy is recognised automatically. If any other proxy or CDN sits in front of Coolify's proxy, make sure it passes on the real address.
 
 - Visitors see a landing page at `/` instead of the sign-in page. It follows the browser's language; `/de`, `/en`, `/es`, `/pt` and `/fr` are fixed.
 

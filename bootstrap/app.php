@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\SignOutBlocked;
+use App\Http\Middleware\VisitorAddressBehindCloudflare;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -19,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Behind a reverse proxy on the home network (e.g. Nginx Proxy Manager),
         // trust its X-Forwarded-* headers so URLs use https.
         $middleware->trustProxies(at: '*');
+        $middleware->append(VisitorAddressBehindCloudflare::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
