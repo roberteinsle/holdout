@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\CodeLoginController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\DiscoveryController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\LegalController;
@@ -64,6 +65,10 @@ Route::middleware('guest')
 
 Route::get('/legal-notice', [LegalController::class, 'notice'])->name('legal.notice');
 Route::get('/privacy', [LegalController::class, 'privacy'])->name('legal.privacy');
+
+Route::get('/robots.txt', [DiscoveryController::class, 'robots']);
+Route::get('/sitemap.xml', [DiscoveryController::class, 'sitemap']);
+Route::get('/llms.txt', [DiscoveryController::class, 'llms']);
 
 // The landing page in a fixed language; "/" itself is handled by the ShowLandingPage middleware.
 Route::get('/{locale}', function (Request $request, string $locale) {

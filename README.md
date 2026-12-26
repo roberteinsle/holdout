@@ -16,9 +16,11 @@
 
 ---
 
-Holdout helps a family build an emergency food and water supply, keep it up to date and eat it before it expires. Scan a barcode, enter the best-before date, and the app shows how many days the supply lasts for your household and which category runs out first. It is mobile first, self-hosted and free; everyone in the family signs in without a password. The interface is available in English, German, Spanish, Portuguese and French.
+Holdout helps a family build an emergency food and water supply, keep it up to date and eat it before it expires. Scan a barcode, enter the best-before date, and the app shows how many days the supply lasts for your household and which category runs out first. It is mobile first and free, to use on the public site or on your own server; everyone in the family signs in without a password. The interface is available in English, German, Spanish, Portuguese and French.
 
 ## Installation & quick start
+
+You can create an account on the [public site](https://holdout.einsle.app) or run Holdout yourself, for one household or for many ([open registration](handbuch/Installation.md#open-registration)).
 
 Holdout ships as a ready-made Docker image, built by GitHub Actions and pushed to the GitHub Container Registry, with a PostgreSQL database. You need a small server, a domain with HTTPS and an SMTP account for sign-in links and invitations. No programming required.
 
@@ -34,7 +36,7 @@ Updates are a new image tag; the database is migrated automatically on start. Ma
 Holdout calculates a **target amount per category** from the size of your household (adults and children) and how many days the supply should last, using the daily amounts per person from the stock calculator of the German Federal Office for Agriculture and Food (BLE). Every package you add counts towards it until its best-before date; expired food is shown but never counted.
 
 - **Made for the phone:** scan barcodes with the camera, product data and photos come from [Open Food Facts](https://world.openfoodfacts.org) (cached locally, works offline), and Holdout can be added to the home screen.
-- **Shared with the family:** one household per installation, everyone with their own account, sign-in with passkeys, email links or an authenticator app. The history shows who took what out.
+- **Shared with the family:** everyone in the household has their own account, sign-in with passkeys, email links or an authenticator app. The history shows who took what out.
 - **Ready when it counts:** in an emergency the live app may be gone. The **paper printout** and the **offline copy** that every phone keeps on its own still show what you have, where it is and what to eat first.
 
 Holdout consists of a **core** and **modules** that plug in through registries, so new parts can be added without touching the rest.
@@ -56,7 +58,7 @@ Everything else — every page, every setting — is in the **[wiki](../../wiki)
 
 ## Privacy & security
 
-Holdout runs on your own server; your data goes to nobody else, and there is no telemetry. The only outside call is the barcode lookup at Open Food Facts, which sends just the barcode with a generic identification and can be turned off. There are no passwords to leak: sign-in uses passkeys, single-use email links and an authenticator app as a backup.
+There is no telemetry and no advertising. On your own server, your data goes to nobody else; on an installation run for others, every household is kept separate and its operator's privacy policy applies. Everyone can download their data and delete their account at any time. The only outside call is the barcode lookup at Open Food Facts, which sends just the barcode with a generic identification and can be turned off. There are no passwords to leak: sign-in uses passkeys, single-use email links and an authenticator app as a backup.
 
 Every change runs through code style checks and the full test suite against SQLite and PostgreSQL before an image is built. Please report security issues privately to the maintainer instead of opening a public issue.
 

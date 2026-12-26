@@ -1,0 +1,32 @@
+{{-- Plain text for AI assistants, always English. No user input in here, so nothing is escaped. --}}
+# Holdout
+
+> Free web app to build and maintain a family emergency food and water supply. Scan barcodes with the phone camera, track best-before dates, and see how many days the supply lasts for the household and which category runs out first. Mobile first, sign-in without passwords, interface in English, German, Spanish, Portuguese and French. In an emergency it works without a server through a paper printout and an offline copy on every phone.
+
+- Website and registration: {!! url('/') !!}
+- Privacy policy: {!! route('legal.privacy') !!}
+@if ($source)
+- Source code (AGPL-3.0), can be self-hosted: {!! $source !!}
+@endif
+
+## Features
+
+- Dashboard: days of supply, the category that runs out first, what to eat soon, recent activity, quick scan
+- Household: number of adults and children, target days (default 14; the German BBK recommends 10), "eat soon" window, stock against target per category
+- Target amounts: (adults × need per adult + children × need per child) × target days, with the daily values per person from the stock calculator of the German Federal Office for Agriculture and Food (BLE)
+- Products and scanning: barcode lookup via Open Food Facts, product photos, package sizes in g/kg/ml/l
+- Batches: number of packages and best-before date; expired food is shown but never counted
+- Storage locations, and a history of what was added, eaten, thrown away or corrected, and by whom
+- Shopping list: what is missing per category to reach the target, to share or copy
+- Equipment: checklists for home pharmacy, power outage, hygiene, documents, cash, grab bag, fire safety and staying informed (BBK guidance), with expiry dates, check intervals and a check log
+- Printout: A4 paper emergency copy in black and white with need per day, what to eat first and stock by location
+- Offline copy: every phone keeps the printout content and opens it automatically when the server cannot be reached
+- Family: invitations by email, owner and member roles; every household is kept separate from all others
+- Your data: download everything as a file, delete account and household at any time
+- Price: free, no ads
+
+## Daily amounts per adult (BLE)
+
+@foreach ($categories as $category)
+- {!! $category->name !!}: {!! $category->perAdultDay !!} {!! $category->unit !!}
+@endforeach
