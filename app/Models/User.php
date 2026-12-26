@@ -43,6 +43,7 @@ class User extends Authenticatable implements FilamentUser, PasskeyUser
     {
         return [
             'email_verified_at' => 'datetime',
+            'blocked_at' => 'datetime',
             'role' => Role::class,
             'totp_secret' => 'encrypted',
             'totp_confirmed_at' => 'datetime',
@@ -72,6 +73,22 @@ class User extends Authenticatable implements FilamentUser, PasskeyUser
         return $this->role === Role::Owner;
     }
 
+    /**
+     * Whoever runs the installation, named by address in the environment (HOLDOUT_ADMIN_EMAIL). Only counts
+     * once the address is confirmed, so nobody gets in by registering with it. Not related to the household role.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->email_verified_at !== null
+            && in_array(mb_strtolower($this->email), config('holdout.admin_emails'), true);
+    }
+
+    /** Blocked in the admin area, alone or with the whole household. */
+    public function isBlocked(): bool
+    {
+        return $this->blocked_at !== null || $this->household?->blocked_at !== null;
+    }
+
     /** The last owner cannot leave other people behind: nobody could manage the household any more. */
     public function isLastOwnerWithOthers(): bool
     {
@@ -95,6 +112,6 @@ class User extends Authenticatable implements FilamentUser, PasskeyUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->household_id !== null;
+        return $panel->getId() === 'admin' ? $this->isAdmin() : $this->household_id !== null;
     }
 }

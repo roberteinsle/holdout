@@ -1,0 +1,30 @@
+# Administration
+
+The admin area at `/verwaltung` is for the person who runs an installation with [open registration](Installation.md#open-registration). It manages households and accounts. It does not show any household's supply, equipment, printout or history.
+
+## Access
+
+Set `HOLDOUT_ADMIN_EMAIL` to the email address of your account (several separated by commas) and deploy. The address must belong to an existing account that has been confirmed with a sign-in link. **Administration** then appears in the user menu at the top right.
+
+This has nothing to do with the owner role: owners manage their own household only, and everyone else gets an error page at `/verwaltung`.
+
+## Overview
+
+- Number of households and accounts, how many are blocked and how many addresses are not confirmed yet.
+- **Pause registration** stops new households right away. Existing households keep working and can still invite people. The landing page stays online and says that new accounts are paused. **Open registration** ends the pause.
+- If registration is shown as **Off**, `HOLDOUT_OPEN_REGISTRATION` is `false` or the operator's details are missing.
+
+## Households and accounts
+
+| Action | Effect |
+|---|---|
+| **Block** | The person, or everyone in the household, is signed out with their next click and cannot sign in. After a sign-in attempt they see that the account is blocked and your contact address. Nothing is deleted. |
+| **Unblock** | They can sign in again. |
+| **Delete account** | Deletes the account. If nobody else is in the household, the household goes with it. The only owner of a household with other people cannot be deleted. |
+| **Delete household** | Deletes the household with its supply, photos and all accounts, after you type its name. |
+
+Deleting needs a sign-in within the last 3 hours. You cannot block or delete your own account or household here; use your [Profile](Sign-in-and-security.md) page for that.
+
+Blocking does not remove an offline copy that is already on someone's phone; it only contains their own supply.
+
+Each action is written to the server log with ids, without names or addresses.

@@ -15,10 +15,11 @@
     <ul>
         <li><strong>Account:</strong> name, email address, language and your sign-in methods (public key of your passkeys, encrypted secret of the authenticator app). We need them so you can sign in.</li>
         <li><strong>Household and supply:</strong> name and size of the household, products, photos, best-before dates, storage locations, equipment, notes and the history with the name of the person who changed something. This is the content of the app. Everyone in your household sees this data and the names and email addresses of the others.</li>
+        <li><strong>Administration:</strong> to run the service and stop abuse, we see the names and email addresses of the accounts, the name of the household and when it was created. We can block or delete accounts. The administration does not show your supply.</li>
         <li><strong>Invitations:</strong> email address and, if given, the name of the invited person. We use them to send the invitation.</li>
         <li><strong>Technical data:</strong> IP address, browser identification and time of access, in your session and in the server's logs. We need them to deliver the app, find errors and prevent abuse such as mass registrations.</li>
     </ul>
-    <p>The legal basis for account, household and supply is the use of the app that you agree on with us (Art. 6(1)(b) GDPR). For invitations and technical data it is our legitimate interest in letting families plan together and in running the app securely (Art. 6(1)(f) GDPR).</p>
+    <p>The legal basis for account, household and supply is the use of the app that you agree on with us (Art. 6(1)(b) GDPR). For administration, invitations and technical data it is our legitimate interest in letting families plan together and in running the app securely (Art. 6(1)(f) GDPR).</p>
     <p>Please do not enter details about illnesses or other particularly sensitive matters in notes or the home pharmacy. The app does not need them.</p>
 
     <h2>Cookies and storage on your device</h2>

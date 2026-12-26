@@ -67,5 +67,5 @@ Route::get('/privacy', [LegalController::class, 'privacy'])->name('legal.privacy
 
 // The landing page in a fixed language; "/" itself is handled by the ShowLandingPage middleware.
 Route::get('/{locale}', function (Request $request, string $locale) {
-    return Registration::isOpenToEveryone() ? LandingPage::response($request, $locale) : redirect('/');
+    return Registration::isPublic() ? LandingPage::response($request, $locale) : redirect('/');
 })->whereIn('locale', Locales::codes())->name('landing');

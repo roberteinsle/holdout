@@ -10,6 +10,15 @@ return [
     'open_registration' => (bool) env('HOLDOUT_OPEN_REGISTRATION', false),
 
     /*
+    | Who may open the admin area (/verwaltung): the email addresses of accounts,
+    | separated by commas. Empty (default): nobody.
+    */
+    'admin_emails' => array_values(array_filter(array_map(
+        fn (string $email): string => mb_strtolower(trim($email)),
+        explode(',', (string) env('HOLDOUT_ADMIN_EMAIL', '')),
+    ))),
+
+    /*
     | Who runs the installation: shown in the legal notice and the privacy policy.
     | Open registration only works when name, address, email, hosting and mail
     | provider are filled in. Separate the lines of an address with "|".

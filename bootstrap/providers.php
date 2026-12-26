@@ -5,6 +5,7 @@ use App\Modules\Inventory\InventoryServiceProvider;
 use App\Modules\OpenFoodFacts\OpenFoodFactsServiceProvider;
 use App\Modules\Supply\SupplyServiceProvider;
 use App\Providers\AppServiceProvider;
+use App\Providers\Filament\AdminPanelProvider;
 use App\Providers\Filament\AppPanelProvider;
 
 return [
@@ -15,4 +16,5 @@ return [
     OpenFoodFactsServiceProvider::class,
     EquipmentServiceProvider::class,
     AppPanelProvider::class,
+    AdminPanelProvider::class,
 ];
