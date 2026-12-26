@@ -9,4 +9,24 @@ return [
     */
     'open_registration' => (bool) env('HOLDOUT_OPEN_REGISTRATION', false),
 
+    /*
+    | Who runs the installation: shown in the legal notice and the privacy policy.
+    | Open registration only works when name, address, email, hosting and mail
+    | provider are filled in. Separate the lines of an address with "|".
+    */
+    'operator' => [
+        'name' => env('HOLDOUT_OPERATOR_NAME'),
+        'address' => env('HOLDOUT_OPERATOR_ADDRESS'),
+        'email' => env('HOLDOUT_OPERATOR_EMAIL'),
+        'phone' => env('HOLDOUT_OPERATOR_PHONE'),
+        'hosting' => env('HOLDOUT_HOSTING_PROVIDER'),
+        'mail_provider' => env('HOLDOUT_MAIL_PROVIDER'),
+    ],
+
+    // Link to the source code in the footer of the landing page (and for Open Food Facts).
+    'source_url' => env('HOLDOUT_SOURCE_URL'),
+
+    // How long database backups are kept, as stated in the privacy policy.
+    'backup_days' => (int) env('HOLDOUT_BACKUP_DAYS', 30),
+
 ];

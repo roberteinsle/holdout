@@ -18,7 +18,7 @@ class OpenRegistrationTest extends TestCase
     {
         parent::setUp();
 
-        config(['holdout.open_registration' => true]);
+        $this->openRegistration();
         Mail::fake();
     }
 

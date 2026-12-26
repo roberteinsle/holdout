@@ -5,8 +5,13 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\PrintoutController;
 use App\Http\Middleware\SetLocale;
+use App\Support\LandingPage;
+use App\Support\Locales;
+use App\Support\Registration;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 // The app itself (dashboard etc.) is the Filament panel mounted at "/".
@@ -56,3 +61,11 @@ Route::middleware(['auth', 'throttle:10,60'])->get('/export', ExportController::
 Route::middleware('guest')
     ->get('/goodbye', fn () => response()->view('auth.goodbye')->header('Clear-Site-Data', '"cache", "storage"'))
     ->name('goodbye');
+
+Route::get('/legal-notice', [LegalController::class, 'notice'])->name('legal.notice');
+Route::get('/privacy', [LegalController::class, 'privacy'])->name('legal.privacy');
+
+// The landing page in a fixed language; "/" itself is handled by the ShowLandingPage middleware.
+Route::get('/{locale}', function (Request $request, string $locale) {
+    return Registration::isOpenToEveryone() ? LandingPage::response($request, $locale) : redirect('/');
+})->whereIn('locale', Locales::codes())->name('landing');

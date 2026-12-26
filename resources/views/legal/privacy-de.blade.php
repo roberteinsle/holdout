@@ -1,0 +1,49 @@
+@php
+    use App\Console\Commands\Cleanup;
+    use App\Models\Invitation;
+    use App\Models\LoginToken;
+    use App\Support\Operator;
+@endphp
+<x-legal-layout title="Datenschutzerklärung">
+    <h2>Verantwortlich</h2>
+    @include('legal.contact')
+
+    <h2>Kurz gesagt</h2>
+    <p>Holdout speichert nur, was für die App nötig ist. Es gibt keine Werbung, keine Statistik über dein Verhalten und keine Weitergabe zu Werbezwecken. Du kannst deine Daten jederzeit herunterladen und dein Konto selbst löschen.</p>
+
+    <h2>Welche Daten wir verarbeiten und warum</h2>
+    <ul>
+        <li><strong>Konto:</strong> Name, E-Mail-Adresse, Sprache und deine Anmeldearten (öffentlicher Schlüssel deiner Passkeys, verschlüsseltes Geheimnis der Authenticator-App). Wir brauchen sie, damit du dich anmelden kannst.</li>
+        <li><strong>Haushalt und Vorrat:</strong> Name und Größe des Haushalts, Produkte, Fotos, Haltbarkeitsdaten, Lagerorte, Ausrüstung, Notizen und der Verlauf mit dem Namen der Person, die etwas geändert hat. Das ist der Inhalt der App. Alle Personen in deinem Haushalt sehen diese Daten und die Namen und E-Mail-Adressen der anderen.</li>
+        <li><strong>Einladungen:</strong> E-Mail-Adresse und, falls angegeben, der Name der eingeladenen Person. Wir verschicken damit die Einladung.</li>
+        <li><strong>Technische Daten:</strong> IP-Adresse, Browserkennung und Zeitpunkt des Zugriffs, in deiner Sitzung und in den Protokollen des Servers. Wir brauchen sie, um die App auszuliefern, Fehler zu finden und Missbrauch abzuwehren, zum Beispiel massenhafte Registrierungen.</li>
+    </ul>
+    <p>Rechtsgrundlage für Konto, Haushalt und Vorrat ist die Nutzung der App, die du mit uns vereinbarst (Art. 6 Abs. 1 Buchst. b DSGVO). Für Einladungen und technische Daten ist es unser berechtigtes Interesse, Familien gemeinsam planen zu lassen und die App sicher zu betreiben (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+    <p>Bitte trage in Notizen und bei der Hausapotheke keine Angaben zu Krankheiten oder anderen besonders sensiblen Dingen ein. Die App braucht sie nicht.</p>
+
+    <h2>Cookies und Speicher auf deinem Gerät</h2>
+    <p>Holdout setzt nur technisch notwendige Cookies: für die Sitzung, zum Schutz von Formularen und damit du angemeldet bleibst. Außerdem merkt sich der Browser Einstellungen der Oberfläche, und wenn du angemeldet bist, speichert die App eine Kopie deiner Vorratsliste für den Notfall auf dem Gerät. Dafür ist keine Einwilligung nötig (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+
+    <h2>Wer die Daten erhält</h2>
+    <ul>
+        <li><strong>Hosting:</strong> {{ Operator::get('hosting') }}</li>
+        <li><strong>Versand der E-Mails:</strong> {{ Operator::get('mail_provider') }}</li>
+        <li><strong>Open Food Facts:</strong> Wenn du einen unbekannten Barcode scannst, fragt unser Server dort nach dem Produkt. Übertragen wird nur der Barcode, keine Angabe zu dir.</li>
+    </ul>
+
+    <h2>Wie lange wir Daten speichern</h2>
+    <ul>
+        <li>Konto, Haushalt und Vorrat: bis du sie löschst.</li>
+        <li>Konten, deren E-Mail-Adresse nicht bestätigt wurde: {{ Cleanup::UNCONFIRMED_DAYS }} Tage.</li>
+        <li>Anmeldelinks: gültig für {{ LoginToken::LIFETIME_MINUTES }} Minuten, danach werden sie spätestens am nächsten Tag gelöscht.</li>
+        <li>Einladungen: gültig für {{ Invitation::LIFETIME_DAYS }} Tage, {{ Cleanup::INVITATION_DAYS }} Tage nach dem Ablauf werden sie gelöscht.</li>
+        <li>Sitzungen: bis kurz nach ihrem Ablauf. Serverprotokolle: nur so lange, wie es für Betrieb und Sicherheit nötig ist.</li>
+        <li>Sicherungen der Datenbank: {{ config('holdout.backup_days') }} Tage. So lange können gelöschte Daten dort noch enthalten sein.</li>
+    </ul>
+
+    <h2>Deine Rechte</h2>
+    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Übertragung deiner Daten. Vieles davon erledigst du selbst auf deiner Profilseite: Daten herunterladen, Namen ändern, Konto oder Haushalt löschen. Für alles andere genügt eine E-Mail an die Adresse oben.</p>
+    <p><strong>Widerspruch:</strong> Gegen die Verarbeitung auf Grundlage unseres berechtigten Interesses kannst du jederzeit aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben (Art. 21 DSGVO).</p>
+    <p>Du kannst dich außerdem bei einer Datenschutzaufsichtsbehörde beschweren, zum Beispiel an deinem Wohnort.</p>
+    <p>Name und E-Mail-Adresse sind für die Nutzung erforderlich, ohne sie können wir kein Konto anlegen. Automatisierte Entscheidungen oder Profiling gibt es nicht.</p>
+</x-legal-layout>
