@@ -65,7 +65,7 @@ By default, registration closes after the first household. With `HOLDOUT_OPEN_RE
 
 - Visitors see a landing page at `/` instead of the sign-in page. It follows the browser's language; `/de`, `/en`, `/es`, `/pt` and `/fr` are fixed.
 
-Running a service for others comes with legal duties. Holdout therefore only opens registration when these variables are set, too; they fill the legal notice (`/legal-notice`) and the privacy policy (`/privacy`), which are linked on every page:
+Running a service for others comes with legal duties. Holdout therefore only opens registration when it knows who runs it. Enter these details in the [admin area](Administration.md#legal) or set the variables below; what is saved in the admin area wins. They fill the legal notice (`/legal-notice`) and the privacy policy (`/privacy`), which are linked on every page:
 
 | Variable | Description |
 |---|---|

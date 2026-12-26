@@ -5,6 +5,8 @@
     use App\Support\Operator;
 @endphp
 <x-legal-layout title="Privacy policy">
+    {{ Operator::text('privacy', 'intro') }}
+
     <h2>Controller</h2>
     @include('legal.contact')
 
@@ -27,11 +29,14 @@
 
     <h2>Who receives the data</h2>
     <ul>
-        <li><strong>Hosting:</strong> {{ Operator::get('hosting') }}</li>
-        <li><strong>Sending emails:</strong> {{ Operator::get('mail_provider') }}</li>
+        <li><strong>Hosting:</strong> {{ Operator::provider('hosting') }}</li>
+        <li><strong>Sending emails:</strong> {{ Operator::provider('mail_provider') }}</li>
+        @if (Operator::get('cloudflare'))
+            <li><strong>Cloudflare:</strong> Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA. All requests pass through Cloudflare's network, which delivers the app and fends off attacks. Cloudflare processes your IP address and technical details of your browser, can log them for a short time and can set a technically necessary cookie to protect against attacks. The legal basis is our legitimate interest in secure operation (Art. 6(1)(f) GDPR).</li>
+        @endif
         <li><strong>Open Food Facts:</strong> when you scan an unknown barcode, our server asks for the product there. Only the barcode is sent, nothing about you.</li>
     </ul>
-    <p>The providers for hosting and sending emails process the data only on our behalf and on our instructions (Art. 28 GDPR). If data reaches countries outside the EU and the European Economic Area, this happens only on the basis of an adequacy decision of the European Commission or the EU standard contractual clauses (Art. 45 and 46 GDPR).</p>
+    <p>The providers for hosting{{ Operator::get('cloudflare') ? ', delivery' : '' }} and sending emails process the data only on our behalf and on our instructions (Art. 28 GDPR). If data reaches countries outside the EU and the European Economic Area, this happens only on the basis of an adequacy decision of the European Commission or the EU standard contractual clauses (Art. 45 and 46 GDPR).</p>
 
     <h2>How long we store data</h2>
     <ul>
@@ -41,7 +46,7 @@
         <li>Invitations: valid for {{ Invitation::LIFETIME_DAYS }} days, deleted {{ Cleanup::INVITATION_DAYS }} days after they expire.</li>
         <li>Sessions: until shortly after they expire.</li>
         <li>Server logs: we do not log visits with IP addresses. Error messages can contain an IP address. They are overwritten once the log reaches its maximum size and deleted with every update of the app.</li>
-        <li>Database backups: {{ config('holdout.backup_days') }} days. Deleted data can still be contained in them for that long.</li>
+        <li>Database backups: {{ Operator::get('backup_days') }} days. Deleted data can still be contained in them for that long.</li>
     </ul>
 
     <h2>Your rights</h2>
@@ -49,4 +54,6 @@
     <p><strong>Objection:</strong> you can object at any time, on grounds relating to your particular situation, to processing based on our legitimate interest (Art. 21 GDPR).</p>
     <p>You can also lodge a complaint with a data protection supervisory authority, for example where you live.</p>
     <p>Name and email address are required; without them we cannot create an account. There is no automated decision-making or profiling.</p>
+
+    {{ Operator::text('privacy', 'extra') }}
 </x-legal-layout>

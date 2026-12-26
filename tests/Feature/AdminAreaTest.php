@@ -53,7 +53,7 @@ class AdminAreaTest extends TestCase
     /** @return array<string, array{string}> */
     public static function pages(): array
     {
-        return ['overview' => ['/verwaltung'], 'households' => ['/verwaltung/households'], 'accounts' => ['/verwaltung/accounts']];
+        return ['overview' => ['/verwaltung'], 'households' => ['/verwaltung/households'], 'accounts' => ['/verwaltung/accounts'], 'legal' => ['/verwaltung/legal']];
     }
 
     #[DataProvider('pages')]
