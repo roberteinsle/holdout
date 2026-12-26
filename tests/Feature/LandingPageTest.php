@@ -62,7 +62,7 @@ class LandingPageTest extends TestCase
             $this->get($url, ['Accept-Language' => 'es'])->assertOk()->assertSee($english);
         }
 
-        $this->get('/privacy')->assertSee('Example Hosting, Germany')->assertSee('Example Mail, Germany');
+        $this->get('/privacy')->assertSee('Example Hosting, Germany')->assertSee('Example Mail, Germany')->assertSee('Art. 28');
         $this->get('/register')->assertSee(route('legal.privacy'));
         $this->actingAs(User::factory()->create())->get('/profile')->assertSee(route('legal.privacy'));
     }

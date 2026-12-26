@@ -77,7 +77,12 @@ Running a service for others comes with legal duties. Holdout therefore only ope
 | `HOLDOUT_MAIL_PROVIDER` | Name and location of the provider that sends the emails |
 | `HOLDOUT_BACKUP_DAYS` | How long you keep database backups (default 30); must match your backup settings |
 
-The legal texts (German and English, `resources/views/legal/`) are templates for operators in Germany, not legal advice. Check that they match your setup before you open registration.
+The legal texts (German and English, `resources/views/legal/`) are templates for operators in Germany, not legal advice. Check that they match your setup before you open registration. In particular, they say that:
+
+- the hosting and mail providers process data on your behalf: conclude a data processing agreement (Art. 28 GDPR) with both.
+- data leaves the EU only with an adequacy decision or standard contractual clauses: check this for both providers.
+- visits are not logged with IP addresses: nginx in the image writes no access log. Keep the access log of your reverse proxy off, too (in Coolify it is off unless you enable it).
+- error logs have a maximum size: limit Docker's logs (`max-size`, `max-file`; Coolify's installer sets this up).
 
 To pause registration for a while without touching the environment, use the [admin area](Administration.md). To have your own account ready before anyone else can register, deploy with `HOLDOUT_OPEN_REGISTRATION=false`, create your household, then set it to `true` and deploy again.
 

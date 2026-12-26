@@ -17,7 +17,7 @@
         <li><strong>Household and supply:</strong> name and size of the household, products, photos, best-before dates, storage locations, equipment, notes and the history with the name of the person who changed something. This is the content of the app. Everyone in your household sees this data and the names and email addresses of the others.</li>
         <li><strong>Administration:</strong> to run the service and stop abuse, we see the names and email addresses of the accounts, the name of the household and when it was created. We can block or delete accounts. The administration does not show your supply.</li>
         <li><strong>Invitations:</strong> email address and, if given, the name of the invited person. We use them to send the invitation.</li>
-        <li><strong>Technical data:</strong> IP address, browser identification and time of access, in your session and in the server's logs. We need them to deliver the app, find errors and prevent abuse such as mass registrations.</li>
+        <li><strong>Technical data:</strong> IP address, browser identification and time of access, in your session and, when an error occurs, in the server's error log. We need them to deliver the app, find errors and prevent abuse such as mass registrations.</li>
     </ul>
     <p>The legal basis for account, household and supply is the use of the app that you agree on with us (Art. 6(1)(b) GDPR). For administration, invitations and technical data it is our legitimate interest in letting families plan together and in running the app securely (Art. 6(1)(f) GDPR).</p>
     <p>Please do not enter details about illnesses or other particularly sensitive matters in notes or the home pharmacy. The app does not need them.</p>
@@ -31,6 +31,7 @@
         <li><strong>Sending emails:</strong> {{ Operator::get('mail_provider') }}</li>
         <li><strong>Open Food Facts:</strong> when you scan an unknown barcode, our server asks for the product there. Only the barcode is sent, nothing about you.</li>
     </ul>
+    <p>The providers for hosting and sending emails process the data only on our behalf and on our instructions (Art. 28 GDPR). If data reaches countries outside the EU and the European Economic Area, this happens only on the basis of an adequacy decision of the European Commission or the EU standard contractual clauses (Art. 45 and 46 GDPR).</p>
 
     <h2>How long we store data</h2>
     <ul>
@@ -38,7 +39,8 @@
         <li>Accounts whose email address was not confirmed: {{ Cleanup::UNCONFIRMED_DAYS }} days.</li>
         <li>Sign-in links: valid for {{ LoginToken::LIFETIME_MINUTES }} minutes, then deleted by the next day at the latest.</li>
         <li>Invitations: valid for {{ Invitation::LIFETIME_DAYS }} days, deleted {{ Cleanup::INVITATION_DAYS }} days after they expire.</li>
-        <li>Sessions: until shortly after they expire. Server logs: only as long as needed for operation and security.</li>
+        <li>Sessions: until shortly after they expire.</li>
+        <li>Server logs: we do not log visits with IP addresses. Error messages can contain an IP address. They are overwritten once the log reaches its maximum size and deleted with every update of the app.</li>
         <li>Database backups: {{ config('holdout.backup_days') }} days. Deleted data can still be contained in them for that long.</li>
     </ul>
 
