@@ -57,6 +57,36 @@ window.holdoutPasskeys = {
     },
 };
 
+// Admin area: confirm with a passkey, then go on to the page that was asked for.
+document.addEventListener('DOMContentLoaded', () => {
+    const button = document.querySelector('[data-passkey-confirm]');
+
+    if (!button) {
+        return;
+    }
+
+    if (!Passkeys.isSupported()) {
+        button.hidden = true;
+        document.querySelector('[data-passkey-unsupported]').hidden = false;
+        return;
+    }
+
+    const error = document.querySelector('[data-passkey-error]');
+
+    button.addEventListener('click', async () => {
+        error.hidden = true;
+        button.disabled = true;
+
+        try {
+            const response = await window.holdoutPasskeys.confirm();
+            window.location.href = response.redirect ?? '/verwaltung';
+        } catch (e) {
+            error.hidden = e.name === 'UserCancelledError';
+            button.disabled = false;
+        }
+    });
+});
+
 // The guest pages mark their passkey button with data-passkey-login.
 document.addEventListener('DOMContentLoaded', () => {
     const button = document.querySelector('[data-passkey-login]');

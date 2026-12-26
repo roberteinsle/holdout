@@ -26,7 +26,8 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   join by invitation (7 days). Roles owner/member via policies. Mail is queued (worker). Name, language and
   sign-in methods are on one page, `App\Filament\Pages\Profile` (`/profile`, user menu, not in the navigation).
 - Admin area: second Filament panel `admin` at `/verwaltung` (`app/Filament/Admin/`), for accounts named in `HOLDOUT_ADMIN_EMAIL`
-  (`User::isAdmin()`, confirmed address needed; unrelated to the household role). Shows households and accounts across the installation, never
+  (`User::isAdmin()`, confirmed address needed; unrelated to the household role) with a passkey used in this
+  session (`RequirePasskey`, `PasskeyProof`, 3 h; the app itself stays signed in). Shows households and accounts across the installation, never
   their supply: modules must not register anything there. Blocking = `blocked_at` on households/users, enforced on every request by
   `SignOutBlocked` (web group and both panels). Registration can be paused there (`settings` table): `Registration::isPublic()` = public
   installation (landing page, cleanup), `isOpenToEveryone()` = public and not paused.

@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Filament\Support\ButtonComponent;
 use App\Filament\Widgets\SupplyStatusWidget;
+use App\Http\Responses\PasskeyConfirmationResponse;
 use App\Http\Responses\PasskeyLoginResponse;
 use App\Printout\SupplySection;
 use App\Registries\CategoryRegistry;
@@ -18,6 +19,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Passkeys\Contracts\PasskeyConfirmationResponse as PasskeyConfirmationResponseContract;
 use Laravel\Passkeys\Contracts\PasskeyLoginResponse as PasskeyLoginResponseContract;
 
 class AppServiceProvider extends ServiceProvider
@@ -46,6 +48,8 @@ class AppServiceProvider extends ServiceProvider
 
         // A passkey sign-in counts as a recent confirmation for changing sign-in methods.
         $this->app->singleton(PasskeyLoginResponseContract::class, PasskeyLoginResponse::class);
+
+        $this->app->singleton(PasskeyConfirmationResponseContract::class, PasskeyConfirmationResponse::class);
 
         // Core's section of the printout: days of supply and need per day.
         $this->app->afterResolving(PrintoutRegistry::class, function (PrintoutRegistry $printout): void {

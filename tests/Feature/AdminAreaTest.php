@@ -9,11 +9,15 @@ use App\Models\Household;
 use App\Models\LoginToken;
 use App\Models\User;
 use App\Modules\Inventory\Models\Product;
+use App\Support\PasskeyProof;
 use App\Support\Registration;
 use Database\Seeders\CategorySeeder;
 use Filament\Actions\Testing\TestAction;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
+use Laravel\Passkeys\Contracts\PasskeyConfirmationResponse;
+use Laravel\Passkeys\Contracts\PasskeyLoginResponse;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -36,8 +40,14 @@ class AdminAreaTest extends TestCase
     private function openPanel(): void
     {
         $this->actingAs($this->admin);
-        session(['auth.password_confirmed_at' => time()]);
+        $this->withPasskey();
         Filament::setCurrentPanel('admin');
+    }
+
+    private function withPasskey(): void
+    {
+        session(['auth.password_confirmed_at' => time()]);
+        PasskeyProof::give($this->admin);
     }
 
     /** @return array<string, array{string}> */
@@ -51,7 +61,55 @@ class AdminAreaTest extends TestCase
     {
         $this->get($url)->assertRedirect('/login');
         $this->actingAs(User::factory()->owner()->create())->get($url)->assertForbidden();
-        $this->actingAs($this->admin)->get($url)->assertOk();
+        $this->actingAs($this->admin)->get($url)->assertRedirect('/verwaltung/passkey');
+        $this->withPasskey();
+        $this->get($url)->assertOk();
+    }
+
+    public function test_a_signed_in_admin_confirms_with_the_passkey_and_the_app_stays_open(): void
+    {
+        $this->get('/verwaltung/passkey')->assertRedirect('/login');
+        $this->actingAs(User::factory()->owner()->create())->get('/verwaltung/passkey')->assertForbidden();
+
+        $this->actingAs($this->admin)->get('/')->assertOk();
+        // Without a passkey the page leads to the profile.
+        $this->get('/verwaltung/passkey')->assertOk()->assertSee('/profile')->assertDontSee('data-passkey-confirm');
+        $this->admin->passkeys()->create(['name' => 'Phone', 'credential_id' => 'abc', 'credential' => []]);
+        $this->actingAs($this->admin->fresh())->get('/verwaltung/passkey')->assertOk()->assertSee('data-passkey-confirm');
+    }
+
+    public function test_the_passkey_confirmation_expires_and_belongs_to_one_person(): void
+    {
+        PasskeyProof::give(User::factory()->create());
+        $this->actingAs($this->admin)->get('/verwaltung')->assertRedirect('/verwaltung/passkey');
+
+        $this->withPasskey();
+        $this->get('/verwaltung')->assertOk();
+
+        session(['passkey_proof' => ['user' => $this->admin->id, 'at' => time() - 20000]]);
+        $this->get('/verwaltung')->assertRedirect('/verwaltung/passkey');
+        $this->get('/')->assertOk();
+    }
+
+    public function test_an_email_link_does_not_open_the_admin_area(): void
+    {
+        $this->post(route('login.consume', LoginToken::issueFor($this->admin)));
+
+        $this->assertAuthenticatedAs($this->admin);
+        $this->get('/verwaltung')->assertRedirect('/verwaltung/passkey');
+    }
+
+    public function test_signing_in_or_confirming_with_a_passkey_opens_it(): void
+    {
+        foreach ([PasskeyLoginResponse::class, PasskeyConfirmationResponse::class] as $contract) {
+            session()->forget('passkey_proof');
+            $request = Request::create('/');
+            $request->setLaravelSession(session()->driver());
+            $request->setUserResolver(fn () => $this->admin);
+            app($contract)->toResponse($request);
+
+            $this->assertTrue(PasskeyProof::has($this->admin), $contract);
+        }
     }
 
     public function test_the_address_only_counts_once_it_is_confirmed(): void
@@ -80,6 +138,7 @@ class AdminAreaTest extends TestCase
         Product::factory()->for($other->household)->create(['name' => 'Secret beans']);
 
         $this->actingAs($this->admin);
+        $this->withPasskey();
 
         $this->get('/verwaltung/households')->assertSee($other->household->name)->assertDontSee('Secret beans');
         $this->get('/verwaltung/accounts')->assertSee('Other person')->assertDontSee('Secret beans');
