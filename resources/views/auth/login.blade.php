@@ -22,4 +22,10 @@
     <a href="{{ route('login.code') }}" class="mt-5 block text-center text-sm font-medium text-primary underline">
         {{ __('Sign in with authenticator app') }}
     </a>
+
+    @if ($canRegister)
+        <a href="{{ route('register') }}" class="mt-3 block text-center text-sm font-medium text-primary underline">
+            {{ __('New here? Set up your household') }}
+        </a>
+    @endif
 </x-guest-layout>

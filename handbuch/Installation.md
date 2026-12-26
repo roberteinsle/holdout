@@ -31,6 +31,7 @@ Product photos are stored on the `app-storage` volume. The database is not part 
 | `APP_URL` | yes | Public URL with `https://`, exactly as users open it |
 | `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | yes | PostgreSQL connection. In Coolify, `DB_HOST` is the internal hostname of the database resource. |
 | `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS` | yes | SMTP account. Without working email nobody can sign in for the first time. |
+| `HOLDOUT_OPEN_REGISTRATION` | no | `true` lets anyone register and create their own household (default `false`), see [Open registration](#open-registration) |
 | `HOLDOUT_SOURCE_URL` | no | Link to your copy of the source code; added to the identification Holdout sends to Open Food Facts |
 
 Optional settings for the barcode lookup: `OPENFOODFACTS_ENABLED=false` turns it off; `OPENFOODFACTS_TIMEOUT` (default 5) and `OPENFOODFACTS_IMAGE_TIMEOUT` (default 15) are the waiting times in seconds.
@@ -51,6 +52,16 @@ Keep the resource's network setting so that the external `coolify` network stays
 On a fresh installation, every page leads to **Set up your household**: household name, your name, your email address and how many adults and children live in the household. You become the household's owner and receive a sign-in link by email; registration closes afterwards. Everyone else joins by invitation (see [Family](Family.md)).
 
 Register immediately after the first deploy: until then, anyone who opens the URL could create the household.
+
+## Open registration
+
+By default, registration closes after the first household. With `HOLDOUT_OPEN_REGISTRATION=true`, anyone who opens the URL can create their own household, on an installation you run for others. Households never see each other's data.
+
+- The address must be confirmed through the emailed link before anyone gets in.
+- Registration is limited to 5 attempts per minute and 20 per day per IP address, 5 per hour per email address and 100 per hour in total. A hidden form field catches simple bots.
+- The limits rely on the visitor's IP address. If another proxy or CDN sits in front of Coolify's proxy, make sure it passes on the real address.
+
+Running a service for others comes with legal duties (in the EU for example a privacy policy). Leave this off until they are met.
 
 ## Updates and rollback
 

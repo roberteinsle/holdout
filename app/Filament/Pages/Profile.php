@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Rules\PlainName;
 use App\Support\Locales;
 use App\Support\Totp;
 use Filament\Forms\Components\Select;
@@ -64,7 +65,8 @@ class Profile extends Page
                 TextInput::make('name')
                     ->label(__('Name'))
                     ->required()
-                    ->maxLength(100),
+                    ->maxLength(100)
+                    ->rule(new PlainName),
                 Select::make('locale')
                     ->label(__('Language'))
                     ->options(Locales::SUPPORTED)

@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Auth;
 
 use App\Actions\SendMagicLink;
 use App\Http\Controllers\Controller;
-use App\Models\Household;
 use App\Models\LoginToken;
+use App\Support\Registration;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -16,11 +16,11 @@ class LoginController extends Controller
 {
     public function show(): View|RedirectResponse
     {
-        if (! Household::query()->exists()) {
+        if (! Registration::isOpenToEveryone() && Registration::isOpen()) {
             return redirect()->route('register');
         }
 
-        return view('auth.login');
+        return view('auth.login', ['canRegister' => Registration::isOpenToEveryone()]);
     }
 
     public function sendLink(Request $request, SendMagicLink $sendMagicLink): RedirectResponse

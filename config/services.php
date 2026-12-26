@@ -45,6 +45,7 @@ return [
         // The image server is noticeably slower than the API.
         'image_timeout' => (int) env('OPENFOODFACTS_IMAGE_TIMEOUT', 15),
         'requests_per_minute' => (int) env('OPENFOODFACTS_REQUESTS_PER_MINUTE', 30),
+        'requests_per_minute_per_person' => 15,
         'cache_days' => 30,
         'not_found_cache_days' => 7,
     ],

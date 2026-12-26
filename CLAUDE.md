@@ -18,7 +18,10 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
 - Sign-in without passwords: passkeys (`laravel/passkeys`), magic link (15 min, single use, hashed tokens, same
   answer for unknown addresses), authenticator app (TOTP) as backup with recovery codes. Changing sign-in methods
   needs a recent sign-in (`auth.password_confirmed_at`); passkey, magic-link and code sign-ins all set it.
-  One household per installation: the first person registers (with household size) and becomes owner; others
+  One household per installation by default; `HOLDOUT_OPEN_REGISTRATION=true` (`App\Support\Registration`) lets anyone create
+  their own. Households are strictly separated: every new resource, page and query is scoped by `household_id`
+  (`HouseholdSeparationTest` checks every panel resource; add new models to its `recordsOf()`). Never reveal whether an
+  address has an account. Names that go into emails use the `PlainName` rule. The person who registers (with household size) becomes owner; others
   join by invitation (7 days). Roles owner/member via policies. Mail is queued (worker). Name, language and
   sign-in methods are on one page, `App\Filament\Pages\Profile` (`/profile`, user menu, not in the navigation).
 - In an emergency only offline processes count (printout, offline copy on phones); the live app is for managing

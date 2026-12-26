@@ -1,6 +1,6 @@
 <x-guest-layout :title="__('Set up your household')">
     <h1 class="mb-1 text-lg font-semibold">{{ __('Set up your household') }}</h1>
-    <p class="mb-5 text-sm text-fg-muted">{{ __('You are the first person here, so you become the owner. You can invite your family afterwards.') }}</p>
+    <p class="mb-5 text-sm text-fg-muted">{{ $first ? __('You are the first person here, so you become the owner. You can invite your family afterwards.') : __('Free of charge. You can invite your family afterwards; only your household sees your supply.') }}</p>
 
     <form method="POST" action="{{ route('register.store') }}" class="space-y-4">
         @csrf
@@ -17,6 +17,15 @@
             <p class="mt-1 text-sm text-fg-muted">{{ __('Everyone who lives in the household, including small children. You can change this later.') }}</p>
         </fieldset>
 
+        {{-- Trap for bots: invisible to people and screen readers. --}}
+        <div class="hidden" aria-hidden="true">
+            <input type="text" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
         <x-primary-button>{{ __('Create household') }}</x-primary-button>
     </form>
+
+    @unless ($first)
+        <a href="{{ route('login') }}" class="mt-5 block text-center text-sm font-medium text-primary underline">{{ __('Already have an account? Sign in') }}</a>
+    @endunless
 </x-guest-layout>

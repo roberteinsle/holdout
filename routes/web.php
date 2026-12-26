@@ -31,7 +31,7 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/register', [RegisterController::class, 'show'])->name('register');
     Route::post('/register', [RegisterController::class, 'store'])
-        ->middleware('throttle:magic-link')
+        ->middleware('throttle:register')
         ->name('register.store');
 
     Route::get('/invitations/{token}', [InvitationController::class, 'show'])

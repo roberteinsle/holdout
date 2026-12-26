@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Actions\InviteMember;
 use App\Enums\Role;
 use App\Filament\Resources\Invitations\Pages\ListInvitations;
 use App\Filament\Resources\Users\Pages\ListUsers;
@@ -77,15 +78,68 @@ class InvitationTest extends TestCase
         $this->get(ListInvitations::getUrl())->assertForbidden();
     }
 
-    public function test_existing_accounts_cannot_be_invited(): void
+    public function test_people_of_the_own_household_cannot_be_invited(): void
     {
         $owner = User::factory()->owner()->create();
-        $other = User::factory()->create();
+        $member = User::factory()->for($owner->household)->create();
 
         $this->actingAs($owner);
         Livewire::test(ListUsers::class)
-            ->callAction('invite', ['email' => $other->email])
+            ->callAction('invite', ['email' => $member->email])
             ->assertHasActionErrors(['email']);
+    }
+
+    public function test_inviting_does_not_reveal_accounts_in_other_households(): void
+    {
+        $owner = User::factory()->owner()->create();
+        $other = User::factory()->owner()->create();
+
+        $token = $this->inviteAs($owner, $other->email);
+
+        // Only the person who receives the email learns why it does not work.
+        $this->get(route('invitations.show', $token))->assertOk()->assertSee('You already have an account');
+        $this->post(route('invitations.accept', $token), ['name' => 'Eve'])->assertRedirect(route('invitations.show', $token));
+
+        $this->assertGuest();
+        $this->assertNotSame($owner->household_id, $other->fresh()->household_id);
+    }
+
+    public function test_an_invitation_replaces_an_unconfirmed_account_with_the_same_address(): void
+    {
+        $owner = User::factory()->owner()->create();
+        $squatter = User::factory()->owner()->unverified()->create(['email' => 'alex@example.com']);
+        $household = $squatter->household;
+        $token = $this->inviteAs($owner, 'alex@example.com');
+
+        $this->post(route('invitations.accept', $token), ['name' => 'Alex'])->assertRedirect();
+
+        $this->assertModelMissing($squatter);
+        $this->assertModelMissing($household);
+        $this->assertSame($owner->household_id, User::query()->where('email', 'alex@example.com')->sole()->household_id);
+    }
+
+    public function test_a_household_can_only_send_a_limited_number_of_invitations(): void
+    {
+        Mail::fake();
+        $this->actingAs(User::factory()->owner()->create());
+
+        for ($i = 0; $i <= InviteMember::PER_DAY; $i++) {
+            Livewire::test(ListUsers::class)->callAction('invite', ['email' => "person{$i}@example.com"]);
+        }
+
+        Mail::assertQueued(InvitationMail::class, InviteMember::PER_DAY);
+        $this->assertDatabaseCount('invitations', InviteMember::PER_DAY);
+    }
+
+    public function test_names_in_invitations_cannot_contain_links(): void
+    {
+        $this->actingAs(User::factory()->owner()->create());
+
+        foreach (['Win at evil.com', 'https://evil.example', '[click](x)', 'a@b.de'] as $name) {
+            Livewire::test(ListUsers::class)
+                ->callAction('invite', ['email' => 'alex@example.com', 'name' => $name])
+                ->assertHasActionErrors(['name']);
+        }
     }
 
     public function test_owners_can_remove_members_but_not_themselves(): void
