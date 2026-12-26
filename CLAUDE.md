@@ -95,6 +95,6 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   - `CLAUDE.md`: on changes to architecture, rules or workflows.
   - Landing page (`resources/views/landing/`, with `llms.blade.php`): an overview of the features, with SEO and GEO in mind; update it
     with the handbook when features change.
-  - Wiki: regenerate with `scripts/build-wiki.py` from `handbuch/` and push to the `holdout.wiki.git`
-    repository; never edit the wiki by hand.
+  - Wiki: `.github/workflows/wiki.yml` rebuilds it from `handbuch/` (`scripts/build-wiki.py`) after every change on
+    `main`. Nothing to push; never edit the wiki by hand.
 - Commit and push to `main` when done.
