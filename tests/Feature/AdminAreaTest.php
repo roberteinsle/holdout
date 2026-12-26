@@ -299,4 +299,35 @@ class AdminAreaTest extends TestCase
         Livewire::test(Overview::class)->assertActionHidden('openRegistration')->assertActionHidden('pauseRegistration');
         $this->get('/verwaltung')->assertSee('Turned off in the server settings');
     }
+
+    public function test_the_app_navigation_ends_with_the_admin_area(): void
+    {
+        $this->actingAs($this->admin)->get('/')->assertOk();
+
+        $this->assertSame('Administration', last($this->navigationLabels()));
+    }
+
+    public function test_the_way_back_to_the_app_is_below_the_overview(): void
+    {
+        $this->actingAs($this->admin);
+        $this->withPasskey();
+        $this->get('/verwaltung')->assertOk();
+
+        $this->assertSame(['Overview', 'Back to the app'], array_slice($this->navigationLabels(), 0, 2));
+    }
+
+    /** @return list<string> */
+    private function navigationLabels(): array
+    {
+        return collect(Filament::getNavigation())
+            ->flatMap(fn ($group) => $group->getItems())
+            ->map(fn ($item) => $item->getLabel())
+            ->values()->all();
+    }
+
+    public function test_other_people_do_not_see_the_link_to_the_admin_area(): void
+    {
+        $this->actingAs(User::factory()->owner()->create())
+            ->get('/')->assertOk()->assertDontSee('/verwaltung');
+    }
 }

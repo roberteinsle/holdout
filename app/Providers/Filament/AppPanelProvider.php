@@ -15,6 +15,7 @@ use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationItem;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -74,6 +75,15 @@ class AppPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
+            ])
+            ->navigationItems([
+                // Always last, and only for whoever runs the installation.
+                NavigationItem::make('admin')
+                    ->label(fn (): string => __('Administration'))
+                    ->icon(Heroicon::OutlinedCog6Tooth)
+                    ->sort(1000)
+                    ->visible(fn (): bool => (bool) auth()->user()?->isAdmin())
+                    ->url(fn (): string => Overview::getUrl(panel: 'admin')),
             ])
             ->userMenuItems([
                 'profile' => Action::make('profile')
