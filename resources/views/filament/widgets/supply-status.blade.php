@@ -12,12 +12,16 @@
         @if ($people === 0)
             <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('Enter how many adults and children live in the household to see the amounts.') }}</p>
         @else
-            <div class="hd-level-{{ $overall->value }} flex items-center gap-3">
-                <x-filament::icon :icon="$overall->getIcon()" class="hd-level-text h-8 w-8 shrink-0" />
-                <div>
-                    <p class="text-lg font-semibold">{{ __('Your supply lasts :days of :target days.', ['days' => $daysOfSupply, 'target' => $target]) }}</p>
+            <div class="hd-level-{{ $overall->value }}">
+                <p class="text-5xl font-bold tracking-tight tabular-nums">{{ trans_choice(':count day|:count days', $daysOfSupply) }}</p>
+                <p class="mt-1 text-base">{{ trans_choice('of :count day|of :count days', $target) }}</p>
+                <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                    <span class="hd-level-text inline-flex items-center gap-1.5 font-semibold">
+                        <x-filament::icon :icon="$overall->getIcon()" class="h-5 w-5 shrink-0" />
+                        {{ $overall->getLabel() }}
+                    </span>
                     @if ($limitedBy && $daysOfSupply < $target)
-                        <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('Runs out first: :category', ['category' => __($limitedBy->target->category->name)]) }}</p>
+                        <span class="text-gray-500 dark:text-gray-400">{{ __('Runs out first: :category', ['category' => __($limitedBy->target->category->name)]) }}</span>
                     @endif
                 </div>
             </div>

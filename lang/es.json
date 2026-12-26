@@ -421,6 +421,7 @@
     "Nothing to eat soon": "Nada que consumir pronto",
     "Nothing. Holdout is free software without ads, and you never enter payment details.": "Nada. Holdout es software libre sin publicidad y nunca introduces datos de pago.",
     "of": "de",
+    "of :count day|of :count days": "de :count día|de :count días",
     "of drinks per adult and day, cooking included": "de bebida por adulto y día, incluida la cocina",
     "Off": "Desactivado",
     "Offline copy": "Copia sin conexión",

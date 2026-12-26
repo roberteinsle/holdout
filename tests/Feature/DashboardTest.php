@@ -74,8 +74,7 @@ class DashboardTest extends TestCase
         Batch::factory()->for($this->product)->create(['quantity' => 14]); // 21 l = 10 days of drinks
 
         Livewire::test(SupplyStatusWidget::class)
-            ->assertSee('Your supply lasts 0 of 10 days.')
-            ->assertSee('Runs out first: Grains, bread, potatoes')
+            ->assertSeeInOrder(['0 days', 'of 10 days', 'Missing', 'Runs out first: Grains, bread, potatoes'])
             ->assertSeeInOrder(['Drinks', '100 % · 10 days']);
     }
 
