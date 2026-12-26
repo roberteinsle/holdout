@@ -8,6 +8,7 @@ use App\Http\Responses\PasskeyLoginResponse;
 use App\Printout\SupplySection;
 use App\Registries\CategoryRegistry;
 use App\Registries\DashboardRegistry;
+use App\Registries\HouseholdDataRegistry;
 use App\Registries\NavigationRegistry;
 use App\Registries\PrintoutRegistry;
 use App\Registries\ProductLookupRegistry;
@@ -36,6 +37,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(StockRegistry::class);
         $this->app->singleton(DashboardRegistry::class);
         $this->app->singleton(PrintoutRegistry::class);
+        $this->app->singleton(HouseholdDataRegistry::class);
 
         // Core's own dashboard widget: days of supply and stock against target.
         $this->app->afterResolving(DashboardRegistry::class, function (DashboardRegistry $dashboard): void {

@@ -9,7 +9,7 @@ By default, one installation serves one household. With [open registration](Inst
 | **Owner** (German: Admin) | Everything members can, plus invite people, resend or revoke invitations, and remove members |
 | **Member** | Use the app and see who belongs to the household |
 
-The person who creates the household becomes its owner. Owners cannot remove themselves.
+The person who creates the household becomes its owner. Owners cannot remove themselves on this page; they delete their account on the [Profile](Sign-in-and-security.md#delete-your-account-or-household) page. **Make owner** makes another person an owner, too, for example before you leave the household.
 
 ## Setting up the household
 
@@ -26,7 +26,7 @@ With open registration, the sign-in page offers **New here? Set up your househol
 
 - Each invitation link works once.
 - Inviting the same address again sends a new link and restarts the 7 days.
-- An account belongs to one household. Someone who already has an account in another household is told so when they open the link, and needs an invitation to a different address. The person who invites does not learn about other accounts.
+- An account belongs to one household. Someone who already has an account in another household is told so when they open the link, and needs an invitation to a different address, or deletes the other account first. The person who invites does not learn about other accounts.
 - A household can send up to 20 invitations per day.
 - Names of people and households cannot contain links or email addresses, because they appear in emails to others.
 

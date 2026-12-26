@@ -2,9 +2,11 @@
 
 namespace App\Filament\Pages;
 
+use App\Actions\DeleteHousehold;
 use App\Rules\PlainName;
 use App\Support\Locales;
 use App\Support\Totp;
+use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
@@ -189,6 +191,80 @@ class Profile extends Page
         Notification::make()->title(__('Authenticator app removed.'))->success()->send();
     }
 
+    public function askToDeleteAccount(): void
+    {
+        if ($this->ensureRecentlyConfirmed('askToDeleteAccount')) {
+            $this->mountAction('deleteAccount');
+        }
+    }
+
+    public function askToDeleteHousehold(): void
+    {
+        if ($this->ensureRecentlyConfirmed('askToDeleteHousehold')) {
+            $this->mountAction('deleteHousehold');
+        }
+    }
+
+    /** Delete only this person's account; the household stays with the others. */
+    public function deleteAccountAction(): Action
+    {
+        return Action::make('deleteAccount')
+            ->label(__('Delete my account'))
+            ->color('danger')
+            ->requiresConfirmation()
+            ->visible(fn (): bool => ! auth()->user()->isAloneInHousehold() && ! auth()->user()->isLastOwnerWithOthers())
+            ->modalDescription(__('Your account and your sign-in methods are deleted right away. The supply stays with your household; your entries in the history lose your name. This cannot be undone.'))
+            ->action(function (): void {
+                if (! $this->ensureRecentlyConfirmed('askToDeleteAccount')) {
+                    return;
+                }
+
+                $user = auth()->user();
+                $this->signOut();
+                $user->delete();
+
+                $this->redirect(route('goodbye'));
+            });
+    }
+
+    /** Delete the household with everything in it and every account. Owners only. */
+    public function deleteHouseholdAction(): Action
+    {
+        return Action::make('deleteHousehold')
+            ->label(__('Delete household'))
+            ->color('danger')
+            ->requiresConfirmation()
+            ->visible(fn (): bool => auth()->user()->isOwner())
+            ->modalDescription(__('The whole supply, the history, all photos and the accounts of everyone in the household are deleted right away. This cannot be undone.'))
+            ->schema([
+                TextInput::make('confirmation')
+                    ->label(fn (): string => __('Type the household name to confirm: :name', ['name' => auth()->user()->household->name]))
+                    ->required()
+                    ->autocomplete(false)
+                    ->in(fn (): array => [auth()->user()->household->name])
+                    ->validationMessages(['in' => __('This is not the name of the household.')]),
+            ])
+            ->action(function (DeleteHousehold $deleteHousehold): void {
+                if (! $this->ensureRecentlyConfirmed('askToDeleteHousehold')) {
+                    return;
+                }
+
+                $household = auth()->user()->household;
+                $this->signOut();
+                $deleteHousehold($household);
+
+                $this->redirect(route('goodbye'));
+            });
+    }
+
+    /** Before deleting: signing out afterwards would save the deleted account again (new remember token). */
+    private function signOut(): void
+    {
+        auth()->logout();
+        session()->invalidate();
+        session()->regenerateToken();
+    }
+
     /**
      * Changing sign-in methods needs a recent sign-in, the same rule
      * laravel/passkeys applies to adding passkeys. If it is too old, users with a
@@ -212,7 +288,7 @@ class Profile extends Page
         }
 
         Notification::make()
-            ->title(__('For your security, please sign in again before changing how you sign in.'))
+            ->title(__('For your security, please sign in again first.'))
             ->body(__('Sign out and sign in again with an email link, then try once more.'))
             ->warning()
             ->persistent()

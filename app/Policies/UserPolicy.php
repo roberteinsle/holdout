@@ -26,6 +26,12 @@ class UserPolicy
         return false;
     }
 
+    /** Owners can make other people in their household owners, too. */
+    public function promote(User $user, User $model): bool
+    {
+        return $this->delete($user, $model) && ! $model->isOwner();
+    }
+
     /** Owners can remove other members of their household, never themselves. */
     public function delete(User $user, User $model): bool
     {

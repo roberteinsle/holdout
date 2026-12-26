@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Actions\DiscardUnconfirmedAccount;
+use App\Models\Invitation;
+use App\Models\LoginToken;
+use App\Models\User;
+use App\Support\Registration;
+use Illuminate\Console\Command;
+
+/** Runs daily (routes/console.php) and removes personal data nobody needs any more. */
+class Cleanup extends Command
+{
+    public const UNCONFIRMED_DAYS = 7;
+
+    public const INVITATION_DAYS = 30;
+
+    protected $signature = 'holdout:cleanup';
+
+    protected $description = 'Delete unconfirmed accounts, expired sign-in links and old invitations';
+
+    public function handle(DiscardUnconfirmedAccount $discard): int
+    {
+        $accounts = 0;
+
+        // With one household per installation this would reopen registration, so only with open registration.
+        if (Registration::isOpenToEveryone()) {
+            User::query()
+                ->whereNull('email_verified_at')
+                ->where('created_at', '<', now()->subDays(self::UNCONFIRMED_DAYS))
+                ->eachById(function (User $user) use ($discard, &$accounts): void {
+                    $accounts += (int) $discard($user);
+                });
+        }
+
+        $links = LoginToken::query()->where('expires_at', '<=', now())->delete();
+        $invitations = Invitation::query()->where('expires_at', '<', now()->subDays(self::INVITATION_DAYS))->delete();
+
+        $this->info("Deleted: {$accounts} unconfirmed accounts, {$links} sign-in links, {$invitations} invitations.");
+
+        return self::SUCCESS;
+    }
+}

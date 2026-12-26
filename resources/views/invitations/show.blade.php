@@ -1,7 +1,7 @@
 <x-guest-layout :title="__('Invitation')">
     @if ($hasAccount)
         <h1 class="mb-2 text-lg font-semibold">{{ __('Join :household', ['household' => $invitation->household->name]) }}</h1>
-        <p class="text-fg-muted">{{ __('You already have an account with :email in another household. An account belongs to one household only, so ask for an invitation to a different address.', ['email' => $invitation->email]) }}</p>
+        <p class="text-fg-muted">{{ __('You already have an account with :email in another household. An account belongs to one household only. Ask for an invitation to a different address, or delete that account on its Profile page and open this link again.', ['email' => $invitation->email]) }}</p>
         <a href="{{ route('login') }}" class="mt-6 inline-block text-sm font-medium text-primary underline">{{ __('Go to sign-in') }}</a>
     @elseif ($invitation)
         <h1 class="mb-1 text-lg font-semibold">{{ __('Join :household', ['household' => $invitation->household->name]) }}</h1>

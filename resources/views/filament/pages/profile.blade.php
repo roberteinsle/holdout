@@ -158,4 +158,32 @@
             </x-filament::button>
         @endif
     </x-filament::section>
+
+    <x-filament::section>
+        <x-slot name="heading">{{ __('Your data') }}</x-slot>
+        <x-slot name="description">{{ __('Download everything Holdout stores about you and your household as a file (JSON, without the photos).') }}</x-slot>
+
+        <x-filament::button tag="a" :href="route('export')" color="gray" icon="heroicon-o-arrow-down-tray">
+            {{ __('Download data') }}
+        </x-filament::button>
+    </x-filament::section>
+
+    <x-filament::section>
+        <x-slot name="heading">{{ __('Delete account') }}</x-slot>
+
+        @if (auth()->user()->isAloneInHousehold())
+            <p class="mb-4 text-sm">{{ __('You are the only person in your household, so your account is deleted together with the household and its supply.') }}</p>
+        @elseif (auth()->user()->isLastOwnerWithOthers())
+            <p class="mb-4 text-sm">{{ __('You are the only owner. To delete just your account, first make someone else an owner on the Family page.') }}</p>
+        @endif
+
+        <div class="flex flex-wrap gap-3">
+            @if ($this->deleteAccountAction->isVisible())
+                <x-filament::button color="danger" outlined wire:click="askToDeleteAccount">{{ __('Delete my account') }}</x-filament::button>
+            @endif
+            @if ($this->deleteHouseholdAction->isVisible())
+                <x-filament::button color="danger" outlined wire:click="askToDeleteHousehold">{{ __('Delete household') }}</x-filament::button>
+            @endif
+        </div>
+    </x-filament::section>
 </x-filament-panels::page>

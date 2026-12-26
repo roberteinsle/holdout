@@ -63,6 +63,10 @@ By default, registration closes after the first household. With `HOLDOUT_OPEN_RE
 
 Running a service for others comes with legal duties (in the EU for example a privacy policy). Leave this off until they are met.
 
+## Scheduled tasks
+
+The `scheduler` service in `deploy/docker-compose.coolify.yml` runs the daily [cleanup](Sign-in-and-security.md#automatic-cleanup) (`php artisan holdout:cleanup`). If your installation was set up before this service existed, paste the current file into Coolify again.
+
 ## Updates and rollback
 
 Every push to `main` builds a new `latest` image; a weekly rebuild picks up PHP security patches. With automatic deploys enabled (repository variable `AUTO_DEPLOY=true`, secrets `COOLIFY_WEBHOOK` and `COOLIFY_TOKEN`), GitHub Actions triggers the Coolify deploy webhook (HTTP `POST`) after each build.
