@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\CodeLoginController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\ExportController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\PrintoutController;
 use App\Http\Middleware\SetLocale;
@@ -47,3 +48,11 @@ Route::middleware('guest')->group(function () {
 Route::middleware(['auth', SetLocale::class])
     ->get('/printout', PrintoutController::class)
     ->name('printout');
+
+// Everything stored about the person and their household, as a file.
+Route::middleware(['auth', 'throttle:10,60'])->get('/export', ExportController::class)->name('export');
+
+// After deleting an account: also clears the offline copy (service worker, cache) on this device.
+Route::middleware('guest')
+    ->get('/goodbye', fn () => response()->view('auth.goodbye')->header('Clear-Site-Data', '"cache", "storage"'))
+    ->name('goodbye');

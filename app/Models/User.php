@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 use Laravel\Passkeys\Contracts\PasskeyUser;
 use Laravel\Passkeys\PasskeyAuthenticatable;
 
@@ -26,6 +27,14 @@ class User extends Authenticatable implements FilamentUser, PasskeyUser
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, PasskeyAuthenticatable;
+
+    /** Whoever is deleted is signed out everywhere, and their IP address and browser are forgotten. */
+    protected static function booted(): void
+    {
+        static::deleted(function (User $user): void {
+            DB::table((string) config('session.table', 'sessions'))->where('user_id', $user->id)->delete();
+        });
+    }
 
     /**
      * @return array<string, string>
@@ -61,6 +70,21 @@ class User extends Authenticatable implements FilamentUser, PasskeyUser
     public function isOwner(): bool
     {
         return $this->role === Role::Owner;
+    }
+
+    /** The last owner cannot leave other people behind: nobody could manage the household any more. */
+    public function isLastOwnerWithOthers(): bool
+    {
+        $others = $this->household->users()->whereKeyNot($this->id);
+
+        return $this->isOwner()
+            && (clone $others)->exists()
+            && ! $others->where('role', Role::Owner)->exists();
+    }
+
+    public function isAloneInHousehold(): bool
+    {
+        return ! $this->household->users()->whereKeyNot($this->id)->exists();
     }
 
     /** There is no password; the remember-me cookie must not depend on one. */

@@ -6,6 +6,8 @@ use App\Modules\Equipment\Filament\Resources\Equipment\EquipmentResource;
 use App\Modules\Equipment\Models\EquipmentItem;
 use App\Modules\Equipment\Policies\EquipmentItemPolicy;
 use App\Modules\Equipment\Printout\EquipmentSection;
+use App\Modules\Equipment\Support\EquipmentData;
+use App\Registries\HouseholdDataRegistry;
 use App\Registries\NavigationRegistry;
 use App\Registries\PrintoutRegistry;
 use Illuminate\Support\Facades\Gate;
@@ -29,6 +31,10 @@ class EquipmentServiceProvider extends ServiceProvider
 
         $this->app->afterResolving(PrintoutRegistry::class, function (PrintoutRegistry $printout): void {
             $printout->section(self::MODULE, new EquipmentSection);
+        });
+
+        $this->app->afterResolving(HouseholdDataRegistry::class, function (HouseholdDataRegistry $data): void {
+            $data->register(self::MODULE, new EquipmentData);
         });
     }
 

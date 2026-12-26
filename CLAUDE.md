@@ -6,7 +6,7 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
 - PHP 8.5 everywhere. The version lives in exactly three places, changed together:
   `Dockerfile` (`ARG PHP_VERSION`), `composer.json` (`"php": "^8.5"`), `.devcontainer/devcontainer.json`.
 - Production: GitHub Actions builds the image (`.github/workflows/build.yml`) and pushes it to GHCR; Coolify
-  only pulls (`deploy/docker-compose.coolify.yml`: app + queue worker for mail) and is triggered by the deploy
+  only pulls (`deploy/docker-compose.coolify.yml`: app + queue worker for mail + scheduler for `holdout:cleanup`) and is triggered by the deploy
   webhook (POST) when `AUTO_DEPLOY=true`. PostgreSQL is a separate Coolify resource (never in the compose file),
   reached over the external `coolify` network. No secrets in the image; environment comes from Coolify. The
   container runs `migrate --seed` on every start. Product photos live on the `app-storage` volume. Proxies are
@@ -24,6 +24,8 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   address has an account. Names that go into emails use the `PlainName` rule. The person who registers (with household size) becomes owner; others
   join by invitation (7 days). Roles owner/member via policies. Mail is queued (worker). Name, language and
   sign-in methods are on one page, `App\Filament\Pages\Profile` (`/profile`, user menu, not in the navigation).
+- Deleting: accounts and households on the Profile page (recent sign-in needed); `DeleteHousehold` goes through the
+  `HouseholdDataRegistry`, `User::deleted` ends sessions. Sign out before deleting the own account (logout saves the user).
 - In an emergency only offline processes count (printout, offline copy on phones); the live app is for managing
   the supply in normal times.
 - Household size lives in `members` (type adult/child + count, per the roadmap), separate from the people
@@ -31,7 +33,7 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
 - Modules live in `app/Modules/<Name>/` (service provider in `bootstrap/providers.php`) and register into the
   registries in `app/Registries/` (`CategoryRegistry`, `NavigationRegistry` for Filament resources/pages,
   `ProductLookupRegistry` for barcode data sources, `StockRegistry` for stock per category, `DashboardRegistry` for dashboard widgets: core `SupplyStatusWidget`,
-  Inventory quick actions / eat soon / recently; all full width, order by `$sort`; `PrintoutRegistry` for printout sections (`PrintSection`): core supply, Inventory eat first / stock by location). Core and other modules only read registries;
+  Inventory quick actions / eat soon / recently; all full width, order by `$sort`; `HouseholdDataRegistry` for the data export (`/export`) and files to delete with a household: every module that stores data registers a `HouseholdData`; `PrintoutRegistry` for printout sections (`PrintSection`): core supply, Inventory eat first / stock by location). Core and other modules only read registries;
   `tests/Unit/ArchitectureTest.php` enforces it. A module owns its models, policies (`Gate::policy`), Filament
   resources and migrations (`loadMigrationsFrom`); factories stay in `database/factories`.
 - Scan page (Inventory, `inventory::scan` view, `resources/js/scanner.js` with zxing; camera needs HTTPS, manual input

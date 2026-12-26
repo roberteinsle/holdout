@@ -20,8 +20,10 @@ use App\Modules\Inventory\Policies\MovementPolicy;
 use App\Modules\Inventory\Policies\ProductPolicy;
 use App\Modules\Inventory\Printout\EatFirstSection;
 use App\Modules\Inventory\Printout\StockSection;
+use App\Modules\Inventory\Support\InventoryData;
 use App\Modules\Inventory\Support\InventoryStock;
 use App\Registries\DashboardRegistry;
+use App\Registries\HouseholdDataRegistry;
 use App\Registries\NavigationRegistry;
 use App\Registries\PrintoutRegistry;
 use App\Registries\StockRegistry;
@@ -56,6 +58,11 @@ class InventoryServiceProvider extends ServiceProvider
         // The stock per category, for the supply status (stock against target).
         $this->app->afterResolving(StockRegistry::class, function (StockRegistry $stock): void {
             $stock->register(self::MODULE, $this->app->make(InventoryStock::class));
+        });
+
+        // The data export, and the photo files when a household is deleted.
+        $this->app->afterResolving(HouseholdDataRegistry::class, function (HouseholdDataRegistry $data): void {
+            $data->register(self::MODULE, new InventoryData);
         });
 
         // The printout (paper emergency copy): what to eat first, and everything by location.

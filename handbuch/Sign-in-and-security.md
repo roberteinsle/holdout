@@ -60,3 +60,20 @@ If the last sign-in is older:
 
 - Users with a passkey are asked to confirm with it; the action then continues automatically.
 - Users without a passkey are asked to sign out and sign in again with an email link.
+
+## Your data
+
+On the **Profile** page, **Download data** saves everything Holdout stores about you and your household as a JSON file: your account, the people, the supply, the history and the equipment. Photos are not included. Open invitations are included only for owners.
+
+## Delete your account or household
+
+At the bottom of the **Profile** page. Both need a recent sign-in, take effect right away and cannot be undone.
+
+- **Delete my account** removes your account, passkeys, authenticator-app setup and sessions. The supply stays with the household; your entries in the history stay without your name. The only owner of a household with other people first makes someone else an owner on the [Family](Family.md) page.
+- **Delete household** (owners only) removes the supply, the history, photos, invitations and the accounts of everyone in the household. Type the household's name to confirm. If you are the only person, this is also how you delete your account.
+
+The offline copy on the device you use is cleared as well. On other devices, remove the app and its saved website data. Database backups still contain the data until they are overwritten.
+
+## Automatic cleanup
+
+Once a day, Holdout deletes expired sign-in links and invitations that expired more than 30 days ago. With [open registration](Installation.md#open-registration), it also deletes accounts whose email address was not confirmed within 7 days.
