@@ -38,10 +38,13 @@ RUN npm run build \
 # --- Stage 3: runtime ---
 FROM base
 # Everything environment-specific (APP_KEY, database, mail) comes from Coolify.
+# No nginx access log: the privacy policy says that visits are not logged with IP addresses. (nginx rejects
+# "off" here because the image's config adds a log format.)
 ENV AUTORUN_ENABLED=true \
     AUTORUN_LARAVEL_MIGRATION=true \
     AUTORUN_LARAVEL_MIGRATION_SEED=true \
-    PHP_OPCACHE_ENABLE=1
+    PHP_OPCACHE_ENABLE=1 \
+    NGINX_ACCESS_LOG=/dev/null
 COPY --chown=www-data:www-data --from=vendor /app /var/www/html
 COPY --chown=www-data:www-data --from=assets /app/public/build /var/www/html/public/build
 # COPY creates public/build itself, without the stage's permissions. storage/app/data
