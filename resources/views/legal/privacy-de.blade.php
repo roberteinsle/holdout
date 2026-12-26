@@ -5,6 +5,8 @@
     use App\Support\Operator;
 @endphp
 <x-legal-layout title="Datenschutzerklärung">
+    {{ Operator::text('privacy', 'intro') }}
+
     <h2>Verantwortlich</h2>
     @include('legal.contact')
 
@@ -27,11 +29,14 @@
 
     <h2>Wer die Daten erhält</h2>
     <ul>
-        <li><strong>Hosting:</strong> {{ Operator::get('hosting') }}</li>
-        <li><strong>Versand der E-Mails:</strong> {{ Operator::get('mail_provider') }}</li>
+        <li><strong>Hosting:</strong> {{ Operator::provider('hosting') }}</li>
+        <li><strong>Versand der E-Mails:</strong> {{ Operator::provider('mail_provider') }}</li>
+        @if (Operator::get('cloudflare'))
+            <li><strong>Cloudflare:</strong> Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA. Alle Zugriffe laufen über das Netz von Cloudflare. Es liefert die App aus und wehrt Angriffe ab. Dabei verarbeitet Cloudflare deine IP-Adresse und technische Angaben deines Browsers, kann sie kurz protokollieren und zum Schutz vor Angriffen ein technisch notwendiges Cookie setzen. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 Buchst. f DSGVO).</li>
+        @endif
         <li><strong>Open Food Facts:</strong> Wenn du einen unbekannten Barcode scannst, fragt unser Server dort nach dem Produkt. Übertragen wird nur der Barcode, keine Angabe zu dir.</li>
     </ul>
-    <p>Die Anbieter für Hosting und E-Mail-Versand verarbeiten die Daten nur in unserem Auftrag und nach unserer Weisung (Art. 28 DSGVO). Gelangen dabei Daten in Länder außerhalb der EU und des Europäischen Wirtschaftsraums, dann nur auf Grundlage eines Angemessenheitsbeschlusses der EU-Kommission oder der EU-Standardvertragsklauseln (Art. 45 und 46 DSGVO).</p>
+    <p>Die Anbieter für Hosting{{ Operator::get('cloudflare') ? ', Auslieferung' : '' }} und E-Mail-Versand verarbeiten die Daten nur in unserem Auftrag und nach unserer Weisung (Art. 28 DSGVO). Gelangen dabei Daten in Länder außerhalb der EU und des Europäischen Wirtschaftsraums, dann nur auf Grundlage eines Angemessenheitsbeschlusses der EU-Kommission oder der EU-Standardvertragsklauseln (Art. 45 und 46 DSGVO).</p>
 
     <h2>Wie lange wir Daten speichern</h2>
     <ul>
@@ -41,7 +46,7 @@
         <li>Einladungen: gültig für {{ Invitation::LIFETIME_DAYS }} Tage, {{ Cleanup::INVITATION_DAYS }} Tage nach dem Ablauf werden sie gelöscht.</li>
         <li>Sitzungen: bis kurz nach ihrem Ablauf.</li>
         <li>Serverprotokolle: Wir protokollieren Zugriffe nicht mit IP-Adressen. Fehlermeldungen können eine IP-Adresse enthalten. Sie werden überschrieben, sobald das Protokoll seine Höchstgröße erreicht, und bei jeder Aktualisierung der App gelöscht.</li>
-        <li>Sicherungen der Datenbank: {{ config('holdout.backup_days') }} Tage. So lange können gelöschte Daten dort noch enthalten sein.</li>
+        <li>Sicherungen der Datenbank: {{ Operator::get('backup_days') }} Tage. So lange können gelöschte Daten dort noch enthalten sein.</li>
     </ul>
 
     <h2>Deine Rechte</h2>
@@ -49,4 +54,6 @@
     <p><strong>Widerspruch:</strong> Gegen die Verarbeitung auf Grundlage unseres berechtigten Interesses kannst du jederzeit aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben (Art. 21 DSGVO).</p>
     <p>Du kannst dich außerdem bei einer Datenschutzaufsichtsbehörde beschweren, zum Beispiel an deinem Wohnort.</p>
     <p>Name und E-Mail-Adresse sind für die Nutzung erforderlich, ohne sie können wir kein Konto anlegen. Automatisierte Entscheidungen oder Profiling gibt es nicht.</p>
+
+    {{ Operator::text('privacy', 'extra') }}
 </x-legal-layout>

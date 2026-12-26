@@ -14,6 +14,7 @@ use App\Registries\NavigationRegistry;
 use App\Registries\PrintoutRegistry;
 use App\Registries\ProductLookupRegistry;
 use App\Registries\StockRegistry;
+use App\Support\Operator;
 use Filament\Support\View\Components\ButtonComponent as FilamentButtonComponent;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -40,6 +41,9 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(DashboardRegistry::class);
         $this->app->singleton(PrintoutRegistry::class);
         $this->app->singleton(HouseholdDataRegistry::class);
+
+        // The operator's details from the admin area, read once per request.
+        $this->app->scoped(Operator::SAVED, fn (): object => Operator::load());
 
         // Core's own dashboard widget: days of supply and stock against target.
         $this->app->afterResolving(DashboardRegistry::class, function (DashboardRegistry $dashboard): void {

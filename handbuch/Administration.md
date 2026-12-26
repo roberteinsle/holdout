@@ -18,6 +18,18 @@ This has nothing to do with the owner role: owners manage their own household on
 - **Pause registration** stops new households right away. Existing households keep working and can still invite people. The landing page stays online and says that new accounts are paused. **Open registration** ends the pause.
 - If registration is shown as **Off**, `HOLDOUT_OPEN_REGISTRATION` is `false` or the operator's details are missing.
 
+## Legal
+
+The **Legal** page fills the legal notice (`/legal-notice`) and the privacy policy (`/privacy`):
+
+- **Operator:** name, postal address, email address and, optionally, a phone number.
+- **Providers:** hosting and sending emails, with company name and address. The **Cloudflare** switch adds a paragraph to the privacy policy; use it when the domain runs through the Cloudflare proxy. The number of days for database backups must match your backup settings.
+- **Your own text** before and after the standard text of each page, in German and English, with simple formatting. HTML is not allowed. If only one language is filled in, everyone sees that one.
+
+Changes are online as soon as you save. The form starts with the values from the environment (`HOLDOUT_OPERATOR_*` and so on). After the first save, only what is saved here counts and the variables have no effect any more.
+
+The standard texts describe what the app does and cannot be edited here, so that they stay correct when the app changes. They are templates, not legal advice; the [Installation](Installation.md#open-registration) page lists what they promise.
+
 ## Households and accounts
 
 | Action | Effect |
