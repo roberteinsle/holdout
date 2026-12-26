@@ -1,0 +1,48 @@
+name: Wiki
+
+# Rebuilds the GitHub wiki from handbuch/ after every change on main. The token of the
+# run may write to the wiki of its own repository, so no secret is needed.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'handbuch/**'
+      - 'scripts/build-wiki.py'
+      - '.github/workflows/wiki.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki
+
+jobs:
+  wiki:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}.wiki
+          path: wiki
+
+      - run: python3 source/scripts/build-wiki.py wiki
+
+      - name: Push when something changed
+        working-directory: wiki
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The wiki is already up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Rebuild from handbuch (${GITHUB_SHA::7})"
+          git push

@@ -2,7 +2,7 @@
 
 Holdout is a mobile-first web app that helps families build and keep an emergency food and water supply, and eat it before it expires. It is self-hosted: one installation serves one household, with an account per person and no passwords. In an emergency it works offline through the paper printout and the offline copy on every phone.
 
-> This handbook is the source of the project wiki. Edit the files in `handbuch/` and rebuild the wiki with `scripts/build-wiki.py`; never edit the wiki by hand.
+> This handbook is the source of the project wiki. Edit the files in `handbuch/`; the wiki is rebuilt automatically after the merge. Never edit the wiki by hand.
 
 ## Pages
 

@@ -57,13 +57,7 @@ CI runs Pint in test mode and the test suite on every push and pull request.
 
 - `handbuch/<Page>.md` holds all details and is the source of the wiki. Always English.
 - `README.md` stays short: only updated for a new module or a changed quick start.
-- The wiki is generated, never edited by hand:
-
-```bash
-git clone "$(git remote get-url origin | sed 's/\.git$//').wiki.git" ../holdout.wiki
-python3 scripts/build-wiki.py ../holdout.wiki
-cd ../holdout.wiki && git add -A && git commit -m "Update wiki from handbuch" && git push
-```
+- The wiki is generated, never edited by hand. The workflow `.github/workflows/wiki.yml` rebuilds it with `scripts/build-wiki.py` whenever `handbuch/` changes on `main`; it can also be started by hand under **Actions → Wiki → Run workflow**.
 
 ## Landing page
 
