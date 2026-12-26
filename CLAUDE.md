@@ -74,7 +74,7 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   written out; the menu page "Emergency copy" is `App\Filament\Pages\Printout` (`/print`). Offline copy = `public/sw.js`
   (registered in `partials/head-icons` when signed in, HTTPS/localhost only): caches only `/printout` (header
   `X-Holdout-Printout`), network first for pages, serves the copy with its banner when the server is unreachable.
-- Landing page: `resources/views/landing/` in the app, only on a public installation. SEO/GEO: JSON-LD (FAQPage comes
+- Landing page: `resources/views/landing/` in the app, only on a public installation. Hero = own rendered photo (`public/landing/`, wide + tall via the `tall:` variant), fixed colours `sand`/`ink` in both colour schemes. SEO/GEO: JSON-LD (FAQPage comes
   from the visible FAQ), `/robots.txt`, `/sitemap.xml` and `/llms.txt` (`DiscoveryController`).
 - Validate every input server-side, use `$request->validated()`, give every external call a rate limit,
   and never put API keys in the frontend (no secrets in `VITE_*`).

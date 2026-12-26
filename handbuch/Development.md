@@ -70,5 +70,7 @@ cd ../holdout.wiki && git add -A && git commit -m "Update wiki from handbuch" &&
 On an installation with [open registration](Installation.md#open-registration), visitors see the landing page at `/`. It introduces Holdout to new users.
 
 - **Files:** `resources/views/landing/page.blade.php`, `resources/js/landing.js`, texts in `lang/*.json`.
+- **Navigation:** lies over the photo and gets a solid background once the page is scrolled. On small screens the sections are in a full-screen menu, a native popover that works without JavaScript.
+- **Hero:** full-screen photo in `public/landing/`, a wide one and a tall one for phones and upright tablets, each as AVIF and WebP in two widths. The position of the flickering light is set in the coordinates of the photos; when a photo changes, adjust the two `hero-glow` circles in `page.blade.php`.
 - **Content:** benefits, three steps, the daily amounts per person from the `CategoryRegistry` and an FAQ. When a feature changes, update the page and `llms.blade.php` together with the handbook.
 - **SEO and GEO:** one address per language with `hreflang`, Open Graph image (`public/og.png`), JSON-LD built from the visible FAQ, `/robots.txt`, `/sitemap.xml` and `/llms.txt`, a plain-text summary for AI assistants. Installations without open registration have no sitemap and no `llms.txt`.

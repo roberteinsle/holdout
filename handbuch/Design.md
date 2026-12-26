@@ -23,6 +23,12 @@ Never rely on colour alone: status is always shown with an icon and a label as w
 
 Normal text needs at least 4.5:1 (WCAG AA), large text and icons 3:1. White text on signal orange (2.4:1) is never used. Automated tests check the button colours and the muted text contrast.
 
+## Landing page photo
+
+The hero of the landing page always lies on a dark photo, in light and dark mode. It uses two fixed colours: sand `#CFC4B2` (`bg-sand`, button and second line of the headline) with dark text, and `#151619` (`bg-ink`) to darken the photo behind white text. The warm light belongs to the photo; signal orange stays reserved for things that need attention.
+
+The photo is a 3D rendering made for Holdout: a pantry shelf in lantern light, with best before dates as the only text on the labels. It shows no brands and needs no photo credit.
+
 ## Logo and icons
 
 The mark is a storage tin with battlements: supplies and a stronghold in one. Sand `#CFC4B2` on olive `#4A5342`, with signal orange only as a narrow label. The word "holdout" is set in Inter Display ExtraBold, converted to outlines, so no web font is needed.
