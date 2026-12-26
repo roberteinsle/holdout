@@ -11,6 +11,7 @@ use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationItem;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Icons\Heroicon;
@@ -61,6 +62,14 @@ class AdminPanelProvider extends PanelProvider
                 Authenticate::class,
                 RequirePasskey::class,
             ], isPersistent: true)
+            ->navigationItems([
+                // Directly below the overview.
+                NavigationItem::make('app')
+                    ->label(fn (): string => __('Back to the app'))
+                    ->icon(Heroicon::OutlinedArrowUturnLeft)
+                    ->sort(0)
+                    ->url(fn (): string => url('/')),
+            ])
             ->userMenuItems([
                 Action::make('app')
                     ->label(fn (): string => __('Back to the app'))
