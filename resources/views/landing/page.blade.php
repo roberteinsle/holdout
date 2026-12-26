@@ -149,7 +149,7 @@
             <dl class="hero-facts mx-auto grid w-full max-w-7xl grid-cols-3 gap-4 px-4 pb-6 md:gap-8 md:px-8 md:pb-10">
                 @foreach ($facts as [$figure, $meaning])
                     <div class="flex flex-col-reverse justify-end border-t border-white/30 pt-3 md:pt-4">
-                        <dt class="mt-1 max-w-64 text-xs hyphens-auto text-pretty [hyphenate-limit-chars:12_4_4] text-white/80 md:text-sm">{{ $meaning }}</dt>
+                        <dt class="mt-1 max-w-64 text-xs hyphens-auto md:hyphens-none text-pretty [hyphenate-limit-chars:12_4_4] text-white/80 md:text-sm">{{ $meaning }}</dt>
                         <dd class="text-xl font-semibold md:text-2xl">{{ $figure }}</dd>
                     </div>
                 @endforeach
