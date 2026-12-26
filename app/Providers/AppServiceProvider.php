@@ -56,10 +56,20 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Requesting sign-in links / registering: 5 per minute per IP and per address.
+        // Requesting sign-in links: per IP and per address, also per hour, so nobody's inbox can be flooded.
         RateLimiter::for('magic-link', fn (Request $request) => [
             Limit::perMinute(5)->by('ip:'.$request->ip()),
             Limit::perMinute(5)->by('email:'.mb_strtolower((string) $request->input('email'))),
+            Limit::perHour(15)->by('email-hour:'.mb_strtolower((string) $request->input('email'))),
+        ]);
+
+        // Creating a household: every attempt can send an email to an address nobody has confirmed yet.
+        // The limit for all together protects the mail account if a bot uses many IP addresses.
+        RateLimiter::for('register', fn (Request $request) => [
+            Limit::perMinute(5)->by('ip:'.$request->ip()),
+            Limit::perDay(20)->by('ip-day:'.$request->ip()),
+            Limit::perHour(5)->by('email-hour:'.mb_strtolower((string) $request->input('email'))),
+            Limit::perHour(100)->by('all'),
         ]);
 
         // Code sign-in: a 6-digit code must not be guessable, so limit per address per hour too.

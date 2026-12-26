@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Enums\MemberType;
 use App\Models\Household;
+use App\Rules\PlainName;
 use App\Support\SupplyStatus;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -68,7 +69,8 @@ class HouseholdSettings extends Page
                         TextInput::make('name')
                             ->label(__('Household name'))
                             ->required()
-                            ->maxLength(100),
+                            ->maxLength(100)
+                            ->rule(new PlainName),
                     ]),
                 Section::make(__('Who is the supply for?'))
                     ->description(__('Everyone who lives in the household, including small children. The amounts you need are calculated from this.'))

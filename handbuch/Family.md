@@ -1,6 +1,6 @@
 # Family
 
-One installation serves one household. Everyone in the household works on the same supply, each with their own account. Nobody has a password: people sign in with a passkey, an email link or an authenticator app (see [Sign-in and security](Sign-in-and-security.md)).
+By default, one installation serves one household. With [open registration](Installation.md#open-registration), many households share an installation; each one only ever sees its own data. Everyone in the household works on the same supply, each with their own account. Nobody has a password: people sign in with a passkey, an email link or an authenticator app (see [Sign-in and security](Sign-in-and-security.md)).
 
 ## Roles
 
@@ -15,6 +15,8 @@ The person who creates the household becomes its owner. Owners cannot remove the
 
 On a fresh installation, every page leads to **Set up your household**: enter a name for the household, your own name, your email address and how many adults and children live in the household (see [Household](Household.md)). You receive a sign-in link by email. Afterwards, registration is closed; everyone else joins by invitation.
 
+With open registration, the sign-in page offers **New here? Set up your household** to everyone. Every registration creates a separate household. An address that is already registered simply receives a sign-in link, so the form does not reveal who has an account.
+
 ## Inviting someone
 
 1. Open **Family** and choose **Invite**.
@@ -24,7 +26,9 @@ On a fresh installation, every page leads to **Set up your household**: enter a 
 
 - Each invitation link works once.
 - Inviting the same address again sends a new link and restarts the 7 days.
-- An address that already has an account cannot be invited.
+- An account belongs to one household. Someone who already has an account in another household is told so when they open the link, and needs an invitation to a different address. The person who invites does not learn about other accounts.
+- A household can send up to 20 invitations per day.
+- Names of people and households cannot contain links or email addresses, because they appear in emails to others.
 
 Owners see pending invitations under **Invitations**, with their expiry date, and can **Resend** or **Revoke** them there.
 

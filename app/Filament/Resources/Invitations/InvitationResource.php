@@ -14,6 +14,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Pending invitations. Only owners see this.
@@ -64,7 +65,13 @@ class InvitationResource extends Resource
                     ->icon(Heroicon::OutlinedArrowPath)
                     ->authorize(fn (): bool => auth()->user()->can('create', Invitation::class))
                     ->action(function (Invitation $record, InviteMember $inviteMember): void {
-                        $inviteMember(auth()->user(), $record->email, $record->name);
+                        try {
+                            $inviteMember(auth()->user(), $record->email, $record->name);
+                        } catch (ValidationException $exception) {
+                            Notification::make()->title($exception->getMessage())->danger()->send();
+
+                            return;
+                        }
 
                         Notification::make()->title(__('Invitation sent to :email.', ['email' => $record->email]))->success()->send();
                     }),

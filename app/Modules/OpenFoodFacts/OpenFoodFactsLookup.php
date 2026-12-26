@@ -64,6 +64,13 @@ class OpenFoodFactsLookup implements ProductLookup
             fn (): bool => true,
         );
 
+        // One person must not use up the limit that all households share.
+        $allowed = $allowed && RateLimiter::attempt(
+            'openfoodfacts:person:'.(auth()->id() ?? 'none'),
+            (int) config('services.openfoodfacts.requests_per_minute_per_person'),
+            fn (): bool => true,
+        );
+
         if (! $allowed) {
             throw new ProductLookupUnavailable('Open Food Facts rate limit reached.');
         }

@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\DiscardUnconfirmedAccount;
 use App\Models\Invitation;
 use App\Models\User;
+use App\Rules\PlainName;
 use App\Support\Locales;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,24 +17,30 @@ class InvitationController extends Controller
 {
     public function show(string $token): View
     {
+        $invitation = Invitation::findValid($token)?->load('household', 'inviter');
+
         return view('invitations.show', [
             'token' => $token,
-            'invitation' => Invitation::findValid($token)?->load('household', 'inviter'),
+            'invitation' => $invitation,
+            'hasAccount' => $invitation !== null && $this->confirmedAccountExists($invitation),
         ]);
     }
 
-    public function accept(Request $request, string $token): RedirectResponse
+    public function accept(Request $request, DiscardUnconfirmedAccount $discardUnconfirmed, string $token): RedirectResponse
     {
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:100'],
+            'name' => ['required', 'string', 'max:100', new PlainName],
         ]);
 
-        $user = DB::transaction(function () use ($token, $data, $request) {
+        $user = DB::transaction(function () use ($token, $data, $request, $discardUnconfirmed) {
             $invitation = Invitation::findValid($token);
 
-            if ($invitation === null || User::query()->where('email', $invitation->email)->exists()) {
+            if ($invitation === null || $this->confirmedAccountExists($invitation)) {
                 return null;
             }
+
+            // Someone registered this address but never confirmed it. The invitation proves who owns it.
+            User::query()->where('email', $invitation->email)->get()->each($discardUnconfirmed);
 
             $user = new User(['name' => $data['name'], 'email' => $invitation->email, 'locale' => Locales::fromBrowser($request)]);
             $user->household_id = $invitation->household_id;
@@ -56,5 +64,10 @@ class InvitationController extends Controller
         $request->session()->passwordConfirmed();
 
         return redirect()->route('filament.app.pages.profile', ['welcome' => 1]);
+    }
+
+    private function confirmedAccountExists(Invitation $invitation): bool
+    {
+        return User::query()->where('email', $invitation->email)->whereNotNull('email_verified_at')->exists();
     }
 }

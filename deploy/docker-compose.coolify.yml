@@ -29,6 +29,7 @@ services:
       - MAIL_PASSWORD=${MAIL_PASSWORD}
       - MAIL_FROM_ADDRESS=${MAIL_FROM_ADDRESS}
       - HOLDOUT_SOURCE_URL=${HOLDOUT_SOURCE_URL:-}
+      - HOLDOUT_OPEN_REGISTRATION=${HOLDOUT_OPEN_REGISTRATION:-false}
     volumes:
       - app-storage:/var/www/html/storage
     networks:
