@@ -8,6 +8,7 @@ Holdout is a mobile-first web app that helps families build and keep an emergenc
 
 - [Dashboard](Dashboard.md): the start page with days of supply, "eat soon" and recent activity
 - [Installation](Installation.md): run Holdout with Docker and Coolify, PostgreSQL, environment variables, updates, backups
+- [Administration](Administration.md): manage households and accounts on an installation for others, block, delete, pause registration
 - [Sign-in and security](Sign-in-and-security.md): passkeys, email links, authenticator app, recovery codes
 - [Household](Household.md): household size, target days, "eat soon" window, stock against target
 - [Categories](Categories.md): food and water categories and the daily need per person (BLE values)

@@ -8,12 +8,12 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-/** "/" is the dashboard for people who are signed in and, with open registration, the landing page for everyone else. */
+/** "/" is the dashboard for people who are signed in and, on a public installation, the landing page for everyone else. */
 class ShowLandingPage
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if ($request->isMethod('GET') && $request->path() === '/' && $request->user() === null && Registration::isOpenToEveryone()) {
+        if ($request->isMethod('GET') && $request->path() === '/' && $request->user() === null && Registration::isPublic()) {
             return LandingPage::response($request);
         }
 

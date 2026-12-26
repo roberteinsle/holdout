@@ -81,7 +81,11 @@
                 <h1 class="heading-1 text-balance">{{ __('Your family emergency supply.') }} <span class="block text-primary">{{ __('Know how many days it lasts.') }}</span></h1>
                 <p class="title-2 mt-6 text-pretty text-fg-muted">{{ __('Scan what is on your shelf, enter the best before date and see what runs out first. For families who want to be prepared without a spreadsheet.') }}</p>
                 <div class="mt-8">
-                    <a href="{{ route('register') }}" class="{{ $primary }}">{{ __('Create a free account') }}</a>
+                    @if ($canRegister)
+                        <a href="{{ route('register') }}" class="{{ $primary }}">{{ __('Create a free account') }}</a>
+                    @else
+                        <p class="body-2">{{ __('New accounts are paused at the moment. Please try again later.') }}</p>
+                    @endif
                 </div>
                 <p class="body-6 mt-4 text-pretty text-fg-muted">{{ __('Calculated with the daily amounts of the German food agency (BLE).') }}</p>
             </div>
@@ -189,7 +193,9 @@
         <section class="mx-auto max-w-3xl px-4 py-16 text-center md:py-24" data-reveal>
             <h2 class="heading-3 text-balance">{{ __('Start with what is already in your kitchen') }}</h2>
             <p class="title-2 mt-4 text-pretty text-fg-muted">{{ __('Free of charge, and you can delete everything at any time.') }}</p>
-            <a href="{{ route('register') }}" class="{{ $primary }} mt-8">{{ __('Create a free account') }}</a>
+            @if ($canRegister)
+                <a href="{{ route('register') }}" class="{{ $primary }} mt-8">{{ __('Create a free account') }}</a>
+            @endif
         </section>
     </main>
 

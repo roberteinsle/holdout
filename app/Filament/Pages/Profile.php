@@ -5,6 +5,7 @@ namespace App\Filament\Pages;
 use App\Actions\DeleteHousehold;
 use App\Rules\PlainName;
 use App\Support\Locales;
+use App\Support\RecentSignIn;
 use App\Support\Totp;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
@@ -275,9 +276,7 @@ class Profile extends Page
      */
     private function ensureRecentlyConfirmed(string $retryMethod, array $arguments = []): bool
     {
-        $confirmedAt = (int) session('auth.password_confirmed_at', 0);
-
-        if (time() - $confirmedAt <= (int) config('auth.password_timeout', 10800)) {
+        if (RecentSignIn::exists()) {
             return true;
         }
 

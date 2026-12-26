@@ -25,6 +25,11 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   address has an account. Names that go into emails use the `PlainName` rule. The person who registers (with household size) becomes owner; others
   join by invitation (7 days). Roles owner/member via policies. Mail is queued (worker). Name, language and
   sign-in methods are on one page, `App\Filament\Pages\Profile` (`/profile`, user menu, not in the navigation).
+- Admin area: second Filament panel `admin` at `/verwaltung` (`app/Filament/Admin/`), for accounts named in `HOLDOUT_ADMIN_EMAIL`
+  (`User::isAdmin()`, confirmed address needed; unrelated to the household role). Shows households and accounts across the installation, never
+  their supply: modules must not register anything there. Blocking = `blocked_at` on households/users, enforced on every request by
+  `SignOutBlocked` (web group and both panels). Registration can be paused there (`settings` table): `Registration::isPublic()` = public
+  installation (landing page, cleanup), `isOpenToEveryone()` = public and not paused.
 - Deleting: accounts and households on the Profile page (recent sign-in needed); `DeleteHousehold` goes through the
   `HouseholdDataRegistry`, `User::deleted` ends sessions. Sign out before deleting the own account (logout saves the user).
 - In an emergency only offline processes count (printout, offline copy on phones); the live app is for managing

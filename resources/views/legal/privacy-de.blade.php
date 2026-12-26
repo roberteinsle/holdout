@@ -15,10 +15,11 @@
     <ul>
         <li><strong>Konto:</strong> Name, E-Mail-Adresse, Sprache und deine Anmeldearten (öffentlicher Schlüssel deiner Passkeys, verschlüsseltes Geheimnis der Authenticator-App). Wir brauchen sie, damit du dich anmelden kannst.</li>
         <li><strong>Haushalt und Vorrat:</strong> Name und Größe des Haushalts, Produkte, Fotos, Haltbarkeitsdaten, Lagerorte, Ausrüstung, Notizen und der Verlauf mit dem Namen der Person, die etwas geändert hat. Das ist der Inhalt der App. Alle Personen in deinem Haushalt sehen diese Daten und die Namen und E-Mail-Adressen der anderen.</li>
+        <li><strong>Verwaltung:</strong> Um den Dienst zu betreiben und Missbrauch zu stoppen, sehen wir Namen und E-Mail-Adressen der Konten, den Namen des Haushalts und wann er angelegt wurde. Wir können Konten sperren oder löschen. Die Verwaltung zeigt euren Vorrat nicht an.</li>
         <li><strong>Einladungen:</strong> E-Mail-Adresse und, falls angegeben, der Name der eingeladenen Person. Wir verschicken damit die Einladung.</li>
         <li><strong>Technische Daten:</strong> IP-Adresse, Browserkennung und Zeitpunkt des Zugriffs, in deiner Sitzung und in den Protokollen des Servers. Wir brauchen sie, um die App auszuliefern, Fehler zu finden und Missbrauch abzuwehren, zum Beispiel massenhafte Registrierungen.</li>
     </ul>
-    <p>Rechtsgrundlage für Konto, Haushalt und Vorrat ist die Nutzung der App, die du mit uns vereinbarst (Art. 6 Abs. 1 Buchst. b DSGVO). Für Einladungen und technische Daten ist es unser berechtigtes Interesse, Familien gemeinsam planen zu lassen und die App sicher zu betreiben (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+    <p>Rechtsgrundlage für Konto, Haushalt und Vorrat ist die Nutzung der App, die du mit uns vereinbarst (Art. 6 Abs. 1 Buchst. b DSGVO). Für Verwaltung, Einladungen und technische Daten ist es unser berechtigtes Interesse, Familien gemeinsam planen zu lassen und die App sicher zu betreiben (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
     <p>Bitte trage in Notizen und bei der Hausapotheke keine Angaben zu Krankheiten oder anderen besonders sensiblen Dingen ein. Die App braucht sie nicht.</p>
 
     <h2>Cookies und Speicher auf deinem Gerät</h2>

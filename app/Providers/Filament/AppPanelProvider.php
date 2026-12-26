@@ -2,10 +2,12 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Admin\Pages\Overview;
 use App\Filament\Pages\Profile;
 use App\Filament\Support\InitialsAvatarProvider;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\ShowLandingPage;
+use App\Http\Middleware\SignOutBlocked;
 use App\Registries\DashboardRegistry;
 use App\Registries\NavigationRegistry;
 use App\Support\Palette;
@@ -63,6 +65,7 @@ class AppPanelProvider extends PanelProvider
                 StartSession::class,
                 ShareErrorsFromSession::class,
                 SetLocale::class,
+                SignOutBlocked::class,
                 ShowLandingPage::class,
                 PreventRequestForgery::class,
                 SubstituteBindings::class,
@@ -77,6 +80,11 @@ class AppPanelProvider extends PanelProvider
                     ->label(fn (): string => __('Profile'))
                     ->icon(Heroicon::OutlinedUserCircle)
                     ->url(fn (): string => Profile::getUrl()),
+                Action::make('admin')
+                    ->label(fn (): string => __('Administration'))
+                    ->icon(Heroicon::OutlinedCog6Tooth)
+                    ->visible(fn (): bool => (bool) auth()->user()?->isAdmin())
+                    ->url(fn (): string => Overview::getUrl(panel: 'admin')),
             ]);
     }
 }

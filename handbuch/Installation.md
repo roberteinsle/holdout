@@ -32,6 +32,7 @@ Product photos are stored on the `app-storage` volume. The database is not part 
 | `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | yes | PostgreSQL connection. In Coolify, `DB_HOST` is the internal hostname of the database resource. |
 | `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS` | yes | SMTP account. Without working email nobody can sign in for the first time. |
 | `HOLDOUT_OPEN_REGISTRATION` | no | `true` lets anyone register and create their own household (default `false`), see [Open registration](#open-registration) |
+| `HOLDOUT_ADMIN_EMAIL` | no | Email address of the account that may open the [admin area](Administration.md); several separated by commas |
 | `HOLDOUT_SOURCE_URL` | no | Link to your copy of the source code; shown on the landing page and added to the identification Holdout sends to Open Food Facts |
 
 Optional settings for the barcode lookup: `OPENFOODFACTS_ENABLED=false` turns it off; `OPENFOODFACTS_TIMEOUT` (default 5) and `OPENFOODFACTS_IMAGE_TIMEOUT` (default 15) are the waiting times in seconds.
@@ -76,6 +77,8 @@ Running a service for others comes with legal duties. Holdout therefore only ope
 | `HOLDOUT_BACKUP_DAYS` | How long you keep database backups (default 30); must match your backup settings |
 
 The legal texts (German and English, `resources/views/legal/`) are templates for operators in Germany, not legal advice. Check that they match your setup before you open registration.
+
+To pause registration for a while without touching the environment, use the [admin area](Administration.md). To have your own account ready before anyone else can register, deploy with `HOLDOUT_OPEN_REGISTRATION=false`, create your household, then set it to `true` and deploy again.
 
 ## Scheduled tasks
 

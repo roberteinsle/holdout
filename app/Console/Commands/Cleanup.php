@@ -24,8 +24,8 @@ class Cleanup extends Command
     {
         $accounts = 0;
 
-        // With one household per installation this would reopen registration, so only with open registration.
-        if (Registration::isOpenToEveryone()) {
+        // With one household per installation this would reopen registration, so only on a public installation.
+        if (Registration::isPublic()) {
             User::query()
                 ->whereNull('email_verified_at')
                 ->where('created_at', '<', now()->subDays(self::UNCONFIRMED_DAYS))

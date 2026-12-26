@@ -20,6 +20,7 @@ class Household extends Model
         return [
             'target_days' => 'integer',
             'eat_soon_days' => 'integer',
+            'blocked_at' => 'datetime',
         ];
     }
 
