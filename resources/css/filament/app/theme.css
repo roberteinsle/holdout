@@ -39,23 +39,39 @@ html:not(.dark) .fi-ta-ctn {
     & > .fi-icon { @apply size-5 text-current; }
 }
 
-/* Tab bar on phones. The menu button in the top bar would only repeat "More". */
+/* Tab bar on phones. The menu button in the top bar would only repeat "More".
+   --hd-bottom keeps it above the home indicator and out of the rounded corners. */
+.fi-body { --hd-bottom: env(safe-area-inset-bottom, 0px); }
+@supports (-webkit-touch-callout: none) {
+    @media (display-mode: standalone) and (orientation: portrait) {
+        /* Installed on an iPhone: leave room even if iOS reports none. */
+        .fi-body { --hd-bottom: max(env(safe-area-inset-bottom, 0px), 1.25rem); }
+    }
+}
 .hd-tab-bar {
     @apply fixed inset-x-0 bottom-0 z-20 flex border-t border-gray-300 bg-white lg:hidden dark:border-white/10 dark:bg-gray-900;
-    padding-bottom: env(safe-area-inset-bottom);
+    padding: 0 max(1rem, env(safe-area-inset-right)) var(--hd-bottom) max(1rem, env(safe-area-inset-left));
 }
 .hd-tab {
-    @apply flex min-h-16 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-medium text-gray-500 outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-inset dark:text-gray-400 dark:focus-visible:ring-primary-400;
+    @apply flex min-h-18 min-w-0 flex-1 flex-col items-center justify-center gap-1 text-xs font-medium min-[24rem]:text-[0.8125rem] text-gray-500 outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-inset dark:text-gray-400 dark:focus-visible:ring-primary-400;
 }
-.hd-tab-icon { @apply rounded-full px-4 py-0.5; }
+.hd-tab-icon { @apply rounded-full px-4 py-1; }
 .hd-tab-active { @apply font-bold text-gray-950 dark:text-white; }
 .hd-tab-active .hd-tab-icon { @apply bg-primary-600 text-white dark:bg-primary-400 dark:text-gray-950; }
 
 @media (width < 64rem) {
-    .fi-body:has(.hd-tab-bar) { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+    .fi-body:has(.hd-tab-bar) { padding-bottom: calc(4.5rem + var(--hd-bottom)); }
     .fi-body:has(.hd-tab-bar) .fi-topbar-open-sidebar-btn { display: none; }
     .fi-body:has(.hd-tab-bar) :is(.fi-topbar-end, .fi-global-search-ctn) { @apply flex-1; }
 }
+/* The other edges of the screen: camera cut-out, also with the phone on its side. */
+.fi-topbar-ctn { padding-top: env(safe-area-inset-top); @apply bg-white dark:bg-gray-900; }
+@media (width < 64rem) {
+    .fi-topbar, .fi-main { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+    .fi-sidebar { padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left); }
+}
+.fi-no { padding-top: env(safe-area-inset-top); }
+
 @media print { .hd-tab-bar { display: none; } }
 
 /* Phones: the buttons below a form take the full width. */
