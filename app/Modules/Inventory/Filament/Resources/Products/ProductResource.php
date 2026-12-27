@@ -91,6 +91,7 @@ class ProductResource extends Resource
                 ->helperText(__('Optional. The number under the barcode (8 to 14 digits). Name, brand and size are looked up automatically.'))
                 ->inputMode('numeric')
                 ->regex('/^\d{8,14}$/')
+                ->validationMessages(['regex' => __('Please enter 8 to 14 digits.')])
                 ->maxLength(14)
                 ->live(onBlur: true)
                 ->afterStateUpdated(fn (?string $state, Get $get, Set $set) => static::lookUpBarcode($state, $get, $set, overwrite: false))
@@ -265,6 +266,7 @@ class ProductResource extends Resource
                     ->sortable()
                     ->alignEnd(),
             ])
+            ->searchPlaceholder(__('Name, brand or barcode'))
             ->defaultSort('name')
             ->filters([
                 SelectFilter::make('category_id')

@@ -5,7 +5,6 @@ namespace App\Modules\Inventory\Filament\Resources\Batches\Pages;
 use App\Modules\Inventory\Filament\Actions\TakeOutAction;
 use App\Modules\Inventory\Filament\Resources\Batches\BatchResource;
 use App\Modules\Inventory\Models\Batch;
-use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
 class EditBatch extends EditRecord
@@ -26,7 +25,7 @@ class EditBatch extends EditRecord
                 $this->record->refresh();
                 $this->refreshFormData(['quantity']);
             }),
-            DeleteAction::make(),
+            BatchResource::deleteAction(),
         ];
     }
 

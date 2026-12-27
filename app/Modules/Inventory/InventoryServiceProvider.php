@@ -47,6 +47,8 @@ class InventoryServiceProvider extends ServiceProvider
             $navigation->resource(self::MODULE, BatchResource::class);
             $navigation->resource(self::MODULE, LocationResource::class);
             $navigation->resource(self::MODULE, MovementResource::class);
+            $navigation->tab(ProductResource::class, 'Supply', sort: 10, also: [BatchResource::class]);
+            $navigation->tab(Scan::class, 'Scan', sort: 20);
         });
 
         $this->app->afterResolving(DashboardRegistry::class, function (DashboardRegistry $dashboard): void {

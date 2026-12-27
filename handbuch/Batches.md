@@ -4,7 +4,7 @@ A **batch** records how much of a [product](Products.md) you have: a number of p
 
 ## Adding a batch
 
-There are several ways:
+There are several ways. As long as there is no product yet, **Add batch** leads to the form for a new product, where the packages are entered on the same page.
 
 - On the **Batches** page, choose **Add batch** and pick the product.
 - On a product's page (tap it in the product list), choose **Add batch** in the **Batches** section.
@@ -30,17 +30,17 @@ Each batch gets a status from its best-before date and the household's ["eat soo
 | Fresh | the date is further away | olive |
 | No date | no best-before date recorded | grey |
 
-The date badge in the lists has the status colour; tap or hover it to see the status in words.
+The lists show the date with the status colour and an icon, and the status in words below it.
 
 ## The Batches page
 
 - All batches of the household, **earliest best-before date first**; batches without a date come last. What you should eat next is at the top.
-- On a phone, each row shows the product with the amount, location and note underneath (e.g. `4 × 500 g · Cellar shelf`), and the date on the right. Tap a row to edit the batch; delete it there. The **minus** icon [takes packages out](History.md).
+- On a phone, each row shows the product with the amount, location and note underneath (e.g. `4 × 500 g · Cellar shelf`), and the date on the right. Tap a row to edit the batch; delete it there. **Take out** [records packages leaving the supply](History.md).
 - Search finds the product name, brand and barcode. The filters narrow the list to one status (for example **Eat soon** or **Expired**) one [location](Locations.md) or one product.
 
 ## On the product page
 
-The **Batches** section below the product form lists the product's batches, with their location under the amount. Tap a row or the pencil to edit a batch in a dialog; the minus takes packages out, the bin deletes the batch. Deleting a product also deletes its batches.
+The **Batches** section below the product form lists the product's batches, with their location under the amount. Tap a row or the pencil to edit a batch in a dialog; **Take out** records packages leaving the supply, the bin deletes the batch (on a phone, tap the row to edit). Deleting a product also deletes its batches; the dialog says how many packages that affects.
 
 The product list shows **In stock**: the number of packages over all batches of each product.
 

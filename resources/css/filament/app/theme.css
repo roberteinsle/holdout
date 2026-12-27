@@ -25,3 +25,47 @@ html:not(.dark) .fi-ta-ctn {
 .dark .hd-level-missing { --hd-text: var(--danger-400); --hd-bar: var(--danger-500); }
 .hd-level-text { color: var(--hd-text); }
 .hd-level-bar { background-color: var(--hd-bar); }
+
+/* Placeholders: Filament's default is too faint in dark mode (about 2:1). */
+.fi-input::placeholder,
+.fi-select-input .fi-select-input-placeholder { color: var(--gray-500); }
+.dark .fi-input::placeholder,
+.dark .fi-select-input .fi-select-input-placeholder { color: var(--gray-300); }
+
+/* Icon above its word: a labelled action in a list row, wide enough for a thumb. */
+.hd-stacked-btn.fi-btn {
+    @apply min-h-11 min-w-11 grid-flow-row justify-items-center gap-0.5 bg-transparent px-1 py-1 text-xs font-medium text-primary-600 shadow-none ring-0 hover:bg-gray-50 dark:bg-transparent dark:text-primary-400 dark:hover:bg-white/5;
+
+    & > .fi-icon { @apply size-5 text-current; }
+}
+
+/* Tab bar on phones. The menu button in the top bar would only repeat "More". */
+.hd-tab-bar {
+    @apply fixed inset-x-0 bottom-0 z-20 flex border-t border-gray-300 bg-white lg:hidden dark:border-white/10 dark:bg-gray-900;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+.hd-tab {
+    @apply flex min-h-16 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-medium text-gray-500 outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-inset dark:text-gray-400 dark:focus-visible:ring-primary-400;
+}
+.hd-tab-icon { @apply rounded-full px-4 py-0.5; }
+.hd-tab-active { @apply font-bold text-gray-950 dark:text-white; }
+.hd-tab-active .hd-tab-icon { @apply bg-primary-600 text-white dark:bg-primary-400 dark:text-gray-950; }
+
+@media (width < 64rem) {
+    .fi-body:has(.hd-tab-bar) { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+    .fi-body:has(.hd-tab-bar) .fi-topbar-open-sidebar-btn { display: none; }
+    .fi-body:has(.hd-tab-bar) :is(.fi-topbar-end, .fi-global-search-ctn) { @apply flex-1; }
+}
+@media print { .hd-tab-bar { display: none; } }
+
+/* Phones: the buttons below a form take the full width. */
+@media (width < 40rem) {
+    .fi-page .fi-sc-form .fi-sc-actions .fi-ac { @apply grid w-full grid-cols-1 justify-stretch; }
+    .fi-page .fi-sc-form .fi-sc-actions .fi-btn { @apply min-h-11 w-full; }
+
+    /* List rows fit without scrolling sideways: tighter cells, and long names wrap. */
+    .fi-ta-cell .fi-ta-text { @apply px-2; }
+    .fi-ta-cell .fi-ta-actions { @apply px-1; }
+    .fi-ta-cell:has(.fi-ta-actions) { @apply p-0; }
+    .fi-ta-cell .fi-ta-text:not(.fi-ta-text-has-badges) :is(.fi-ta-text-item, .fi-ta-text-description) { @apply whitespace-normal; }
+}

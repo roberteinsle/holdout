@@ -26,7 +26,10 @@
             <p class="text-sm text-fg-muted">{!! __('How we handle your data is explained in the :link.', ['link' => '<a class="font-medium text-primary underline" href="'.e(route('legal.privacy')).'">'.e(__('Privacy policy')).'</a>']) !!}</p>
         @endif
 
-        <x-primary-button>{{ __('Create household') }}</x-primary-button>
+        <div>
+            <x-primary-button>{{ __('Create household') }}</x-primary-button>
+            <p class="mt-2 text-center text-sm text-fg-muted">{{ __('We then send you a sign-in link by email right away. You need no password.') }}</p>
+        </div>
     </form>
 
     @unless ($first)

@@ -4,6 +4,7 @@ namespace App\Filament\Widgets;
 
 use App\Filament\Pages\HouseholdSettings;
 use App\Filament\Pages\ShoppingListPage;
+use App\Support\CategoryStatus;
 use App\Support\StockLevel;
 use App\Support\SupplyStatus;
 use Filament\Widgets\Widget;
@@ -32,6 +33,8 @@ class SupplyStatusWidget extends Widget
             'target' => $household->target_days,
             'overall' => StockLevel::for($days, $household->target_days),
             'limitedBy' => SupplyStatus::limitedBy($status),
+            // Nothing recorded at all: no red "missing" for every category yet.
+            'empty' => $status->every(fn (CategoryStatus $item): bool => $item->stock <= 0 && $item->expired <= 0),
             'people' => $household->memberTotal(),
             'detailsUrl' => HouseholdSettings::getUrl(),
             'shoppingUrl' => ShoppingListPage::getUrl(),

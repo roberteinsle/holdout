@@ -29,6 +29,17 @@ The hero of the landing page always lies on a dark photo, in light and dark mode
 
 The photo is a 3D rendering made for Holdout: a pantry shelf in lantern light, with best before dates as the only text on the labels. It shows no brands and needs no photo credit.
 
+## App screenshots on the landing page
+
+`public/landing/app-<language>-<light|dark>.webp` show the real dashboard on a phone with sample data (390 × 844 px at double density, supply for 9 of 14 days, drinks run out first). Take them again when the dashboard or the tab bar changes visibly.
+
+## Phones
+
+- Tab bar at the bottom (`.hd-tab-bar` in the Filament theme): the current place has a filled icon background and bold text, never colour alone.
+- Actions in list rows have an icon and a word (`.hd-stacked-btn`), at least 44 px high. Lists fit without scrolling sideways.
+- Buttons below a form take the full width and name what they do (**Save product**).
+- Placeholders keep 4.5:1 contrast: `gray-500` in light mode, `gray-300` in dark mode.
+
 ## Logo and icons
 
 The mark is a storage tin with battlements: supplies and a stronghold in one. Sand `#CFC4B2` on olive `#4A5342`, with signal orange only as a narrow label. The word "holdout" is set in Inter Display ExtraBold, converted to outlines, so no web font is needed.

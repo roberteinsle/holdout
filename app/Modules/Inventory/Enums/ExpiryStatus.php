@@ -4,13 +4,15 @@ namespace App\Modules\Inventory\Enums;
 
 use Carbon\CarbonInterface;
 use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasIcon;
 use Filament\Support\Contracts\HasLabel;
+use Filament\Support\Icons\Heroicon;
 
 /**
  * Where a batch stands relative to its best-before date and the household's
- * "eat soon" window (households.eat_soon_days).
+ * "eat soon" window (households.eat_soon_days). Always shown with icon and label.
  */
-enum ExpiryStatus: string implements HasColor, HasLabel
+enum ExpiryStatus: string implements HasColor, HasIcon, HasLabel
 {
     case Expired = 'expired';
     case EatSoon = 'eat_soon';
@@ -47,6 +49,16 @@ enum ExpiryStatus: string implements HasColor, HasLabel
             self::EatSoon => 'warning',
             self::Fresh => 'success',
             self::NoDate => 'gray',
+        };
+    }
+
+    public function getIcon(): Heroicon
+    {
+        return match ($this) {
+            self::Expired => Heroicon::OutlinedExclamationCircle,
+            self::EatSoon => Heroicon::OutlinedClock,
+            self::Fresh => Heroicon::OutlinedCheckCircle,
+            self::NoDate => Heroicon::OutlinedMinusCircle,
         };
     }
 }

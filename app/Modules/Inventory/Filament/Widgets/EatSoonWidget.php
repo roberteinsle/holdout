@@ -42,7 +42,7 @@ class EatSoonWidget extends TableWidget
             ->defaultSort(fn (Builder $query): Builder => $query->orderByBestBefore())
             ->recordUrl(fn (Batch $record): string => BatchResource::getUrl('edit', ['record' => $record]))
             ->recordActions([
-                TakeOutAction::make()->iconButton(),
+                TakeOutAction::make()->button()->extraAttributes(['class' => 'hd-stacked-btn']),
             ])
             ->headerActions([
                 Action::make('all')

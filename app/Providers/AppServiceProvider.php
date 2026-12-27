@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Filament\Pages\ShoppingListPage;
 use App\Filament\Support\ButtonComponent;
 use App\Filament\Widgets\SupplyStatusWidget;
 use App\Http\Responses\PasskeyConfirmationResponse;
@@ -44,6 +45,11 @@ class AppServiceProvider extends ServiceProvider
 
         // The operator's details from the admin area, read once per request.
         $this->app->scoped(Operator::SAVED, fn (): object => Operator::load());
+
+        // Core's place in the tab bar on phones; "Start" and "More" are always there.
+        $this->app->afterResolving(NavigationRegistry::class, function (NavigationRegistry $navigation): void {
+            $navigation->tab(ShoppingListPage::class, 'Shopping', sort: 30);
+        });
 
         // Core's own dashboard widget: days of supply and stock against target.
         $this->app->afterResolving(DashboardRegistry::class, function (DashboardRegistry $dashboard): void {

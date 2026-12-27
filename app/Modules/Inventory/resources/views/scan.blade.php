@@ -67,9 +67,12 @@
                                 <div class="min-w-0">
                                     <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
                                         <span class="font-medium">{{ $batch->quantityLabel() }}</span>
-                                        <x-filament::badge :color="$status->getColor()" :tooltip="$status->getLabel()">
+                                        <x-filament::badge :color="$status->getColor()" :icon="$status->getIcon()">
                                             {{ $batch->best_before?->locale(app()->getLocale())->isoFormat('L') ?? __('No date') }}
                                         </x-filament::badge>
+                                        @if ($batch->best_before)
+                                            <span class="text-sm text-gray-500 dark:text-gray-400">{{ $status->getLabel() }}</span>
+                                        @endif
                                     </div>
                                     @if ($batch->location || $batch->note)
                                         <p class="truncate text-sm text-gray-500 dark:text-gray-400">{{ collect([$batch->location?->name, $batch->note])->filter()->implode(' · ') }}</p>

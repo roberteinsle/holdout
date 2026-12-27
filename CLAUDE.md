@@ -43,6 +43,8 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   Inventory quick actions / eat soon / recently; all full width, order by `$sort`; `HouseholdDataRegistry` for the data export (`/export`) and files to delete with a household: every module that stores data registers a `HouseholdData`; `PrintoutRegistry` for printout sections (`PrintSection`): core supply, Inventory eat first / stock by location). Core and other modules only read registries;
   `tests/Unit/ArchitectureTest.php` enforces it. A module owns its models, policies (`Gate::policy`), Filament
   resources and migrations (`loadMigrationsFrom`); factories stay in `database/factories`.
+- Phones: tab bar (`App\Support\TabBar`, `partials/tab-bar`) with Start page, tabs from `NavigationRegistry::tab()` (Inventory: Supply, Scan; core: Shopping) and More (opens the sidebar); at most five in total.
+  Status is always written out, list actions carry a word (`hd-stacked-btn`), delete dialogs say what is lost. Landing page shows real app screenshots (`public/landing/app-*.webp`, handbuch/Design.md): retake them when the dashboard changes.
 - Scan page (Inventory, `inventory::scan` view, `resources/js/scanner.js` with zxing; camera needs HTTPS, manual input
   always works): product in stock -> shown on the page (`productId`) with its batches, `takeOutAction` per batch (a batch
   gone meanwhile throws `ActionNotResolvableException`, which closes the dialog); known without stock -> BatchResource

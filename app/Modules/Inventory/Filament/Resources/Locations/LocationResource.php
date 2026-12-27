@@ -113,6 +113,7 @@ class LocationResource extends Resource
                     ->color('primary')
                     ->alignEnd(),
             ])
+            ->searchPlaceholder(__('Name of the location'))
             ->defaultSort('name')
             ->recordAction('edit')
             ->recordActions([

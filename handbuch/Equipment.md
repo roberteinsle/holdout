@@ -48,7 +48,7 @@ Every item shows one status, the most urgent one, always with an icon and a labe
 
 ## Checking and the check log
 
-Tap the check icon next to an item (or **Check** on its page) and choose the result:
+Tap **Check** next to an item or on its page and choose the result:
 
 - **OK, present and working**: the item counts as available; the next check is due after the interval.
 - **Needs attention**, e.g. "batteries empty": the item keeps this status until a later check says OK or replaced.
