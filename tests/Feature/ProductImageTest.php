@@ -138,6 +138,26 @@ class ProductImageTest extends TestCase
             ->assertHasFormErrors(['image_path']);
     }
 
+    public function test_only_the_products_own_photo_or_a_new_one_can_be_saved(): void
+    {
+        Storage::disk('data')->put('product-images/other.png', $this->png());
+        Storage::disk('data')->put('product-images/own.png', $this->png());
+        $product = Product::factory()->for($this->user->household)->create(['image_path' => 'product-images/own.png']);
+
+        Livewire::test(EditProduct::class, ['record' => $product->getRouteKey()])
+            ->set('data.image_path', ['a' => 'product-images/other.png'])
+            ->call('save')
+            ->assertHasFormErrors(['image_path']);
+        $this->assertSame('product-images/own.png', $product->refresh()->image_path);
+
+        // Saving without touching the photo keeps it.
+        Livewire::test(EditProduct::class, ['record' => $product->getRouteKey()])
+            ->fillForm(['name' => 'Rice'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+        $this->assertSame('product-images/own.png', $product->refresh()->image_path);
+    }
+
     public function test_deleting_a_product_deletes_its_photo(): void
     {
         Storage::disk('data')->put('product-images/a.png', $this->png());

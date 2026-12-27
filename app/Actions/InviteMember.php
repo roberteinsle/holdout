@@ -6,6 +6,7 @@ use App\Enums\Role;
 use App\Mail\InvitationMail;
 use App\Models\Invitation;
 use App\Models\User;
+use App\Support\MailLink;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
@@ -53,7 +54,7 @@ class InviteMember
         );
 
         Mail::to($email)->queue(
-            (new InvitationMail($invitation, route('invitations.show', $plain)))
+            (new InvitationMail($invitation, MailLink::to('invitations.show', $plain)))
                 ->locale(app()->getLocale())
         );
 

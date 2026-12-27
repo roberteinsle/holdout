@@ -125,4 +125,20 @@ class CodeLoginTest extends TestCase
 
         $this->post('/login/code', ['email' => $user->email, 'code' => '000000'])->assertStatus(429);
     }
+
+    public function test_code_sign_in_is_also_limited_per_address_and_day(): void
+    {
+        [$user] = $this->userWithTotp();
+
+        // Slow enough for the limits per minute and per hour.
+        for ($i = 0; $i < 50; $i++) {
+            $this->post('/login/code', ['email' => $user->email, 'code' => '000000'])->assertSessionHasErrors('code');
+            $this->travel(5)->minutes();
+        }
+
+        $this->post('/login/code', ['email' => $user->email, 'code' => '000000'])->assertStatus(429);
+
+        $this->travel(1)->days();
+        $this->post('/login/code', ['email' => $user->email, 'code' => '000000'])->assertSessionHasErrors('code');
+    }
 }

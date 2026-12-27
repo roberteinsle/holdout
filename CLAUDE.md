@@ -10,7 +10,7 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   webhook (POST) when `AUTO_DEPLOY=true`. PostgreSQL is a separate Coolify resource (never in the compose file),
   reached over the external `coolify` network. No secrets in the image; environment comes from Coolify. The
   container runs `migrate --seed` on every start. Product photos live on the `app-storage` volume. Proxies are
-  trusted (`X-Forwarded-*`) for HTTPS behind Coolify's proxy. Behind Cloudflare, `VisitorAddressBehindCloudflare` restores the visitor's IP for the rate limits.
+  trusted (`X-Forwarded-For`/`-Proto` only, never host or prefix) for HTTPS behind Coolify's proxy. Behind Cloudflare, `VisitorAddressBehindCloudflare` restores the visitor's IP for the rate limits.
 - Local: `docker compose up -d` (app on :8080 + PostgreSQL), then
   `docker compose exec app composer install` and `docker compose exec app php artisan migrate --seed`.
 - Tests use in-memory SQLite (`phpunit.xml`); CI also runs them against PostgreSQL. Before committing:
@@ -23,7 +23,7 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   keep the privacy policy true when data handling changes). Guests then get the landing page at `/` (`ShowLandingPage`, `landing/page.blade.php`, `/de` etc.). Households are strictly separated: every new resource, page and query is scoped by `household_id`
   (`HouseholdSeparationTest` checks every panel resource; add new models to its `recordsOf()`). Never reveal whether an
   address has an account. Names that go into emails use the `PlainName` rule. The person who registers (with household size) becomes owner; others
-  join by invitation (7 days). Roles owner/member via policies. Mail is queued (worker). Name, language and
+  join by invitation (7 days). Roles owner/member via policies. Mail is queued (worker); links in emails come from `MailLink::to()` (`APP_URL`), never `route()`. Name, language and
   sign-in methods are on one page, `App\Filament\Pages\Profile` (`/profile`, user menu, not in the navigation).
 - Admin area: second Filament panel `admin` at `/verwaltung` (`app/Filament/Admin/`), for accounts named in `HOLDOUT_ADMIN_EMAIL`
   (`User::isAdmin()`, confirmed address needed; unrelated to the household role) with a passkey used in this
