@@ -40,6 +40,10 @@ The photo is a 3D rendering made for Holdout: a pantry shelf in lantern light, w
 - Buttons below a form take the full width and name what they do (**Save product**).
 - Placeholders keep 4.5:1 contrast: `gray-500` in light mode, `gray-300` in dark mode.
 
+## Emails
+
+Emails use the light mode colours above: olive buttons with white text, dark text, a white card with a sand border on light sand `#F8F6F2`, and muted text in the footer. They contain no images, because most mail programs block them. The theme is `resources/views/vendor/mail/html/themes/default.css`; mail programs do not support CSS variables, so the hex values are written out there. When a colour changes in `Palette.php`, change it there too (`MailDesignTest` checks this).
+
 ## Logo and icons
 
 The mark is a storage tin with battlements: supplies and a stronghold in one. Sand `#CFC4B2` on olive `#4A5342`, with signal orange only as a narrow label. The word "holdout" is set in Inter Display ExtraBold, converted to outlines, so no web font is needed.
