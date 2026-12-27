@@ -72,11 +72,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Requesting sign-in links: per IP and per address, also per hour, so nobody's inbox can be flooded.
+        // Requesting sign-in links: per IP and per address, also per hour and day, so nobody's inbox can be flooded.
         RateLimiter::for('magic-link', fn (Request $request) => [
             Limit::perMinute(5)->by('ip:'.$request->ip()),
             Limit::perMinute(5)->by('email:'.mb_strtolower((string) $request->input('email'))),
             Limit::perHour(15)->by('email-hour:'.mb_strtolower((string) $request->input('email'))),
+            Limit::perDay(30)->by('email-day:'.mb_strtolower((string) $request->input('email'))),
+            Limit::perDay(50)->by('ip-day:'.$request->ip()),
         ]);
 
         // Creating a household: every attempt can send an email to an address nobody has confirmed yet.
@@ -85,6 +87,8 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(5)->by('ip:'.$request->ip()),
             Limit::perDay(20)->by('ip-day:'.$request->ip()),
             Limit::perHour(5)->by('email-hour:'.mb_strtolower((string) $request->input('email'))),
+            // Someone who already has an account gets a sign-in link instead.
+            Limit::perDay(10)->by('email-day:'.mb_strtolower((string) $request->input('email'))),
             Limit::perHour(100)->by('all'),
         ]);
 

@@ -17,7 +17,7 @@ Every user manages their methods on their **Profile** page (menu at the top righ
 
 - A link is valid for 15 minutes and works exactly once.
 - The answer is the same whether or not an account exists for the address, so the form cannot be used to find out who has an account.
-- At most 5 requests per minute per address and per IP address, and 15 per hour per address.
+- At most 5 requests per minute per address and per IP address, 15 per hour and 30 per day per address, and 50 per day per IP address.
 - Links in emails always start with `APP_URL`.
 - Opening the link only shows a button; the sign-in happens when you tap it. Email security scanners that open links automatically therefore cannot use it up.
 
