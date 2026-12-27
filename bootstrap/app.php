@@ -18,8 +18,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [SetLocale::class, SignOutBlocked::class]);
 
         // Behind a reverse proxy on the home network (e.g. Nginx Proxy Manager),
-        // trust its X-Forwarded-* headers so URLs use https.
-        $middleware->trustProxies(at: '*');
+        // trust its X-Forwarded-Proto and -For headers so URLs use https and limits see the visitor.
+        // Host, port and path prefix always come from the request itself.
+        $middleware->trustProxies(at: '*', headers: Request::HEADER_X_FORWARDED_FOR | Request::HEADER_X_FORWARDED_PROTO);
         $middleware->append(VisitorAddressBehindCloudflare::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

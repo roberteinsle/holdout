@@ -5,6 +5,7 @@ namespace App\Actions;
 use App\Mail\MagicLinkMail;
 use App\Models\LoginToken;
 use App\Models\User;
+use App\Support\MailLink;
 use Illuminate\Support\Facades\Mail;
 
 class SendMagicLink
@@ -31,7 +32,7 @@ class SendMagicLink
         $token = LoginToken::issueFor($user);
 
         Mail::to($user)->queue(
-            (new MagicLinkMail($user, route('login.confirm', $token)))
+            (new MagicLinkMail($user, MailLink::to('login.confirm', $token)))
                 ->locale($user->locale ?? app()->getLocale())
         );
     }

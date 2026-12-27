@@ -88,11 +88,12 @@ class AppServiceProvider extends ServiceProvider
             Limit::perHour(100)->by('all'),
         ]);
 
-        // Code sign-in: a 6-digit code must not be guessable, so limit per address per hour too.
+        // Code sign-in: a 6-digit code must not be guessable, so limit per address per hour and day too.
         RateLimiter::for('code-login', fn (Request $request) => [
             Limit::perMinute(10)->by('ip:'.$request->ip()),
             Limit::perMinute(5)->by('email:'.mb_strtolower((string) $request->input('email'))),
             Limit::perHour(20)->by('email-hour:'.mb_strtolower((string) $request->input('email'))),
+            Limit::perDay(50)->by('email-day:'.mb_strtolower((string) $request->input('email'))),
         ]);
 
         // Redeeming sign-in links and invitations.

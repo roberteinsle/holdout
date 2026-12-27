@@ -2,11 +2,14 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Actions\InviteMember;
+use App\Mail\InvitationMail;
 use App\Mail\MagicLinkMail;
 use App\Models\LoginToken;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -33,6 +36,19 @@ class MagicLinkTest extends TestCase
         });
 
         return basename(parse_url($url, PHP_URL_PATH));
+    }
+
+    public function test_links_in_emails_always_start_with_the_address_of_the_installation(): void
+    {
+        config(['app.url' => 'https://holdout.test']);
+        $user = User::factory()->owner()->create();
+
+        $this->post('http://other.example/login', ['email' => $user->email]);
+        Mail::assertQueued(MagicLinkMail::class, fn (MagicLinkMail $mail): bool => str_starts_with($mail->url, 'https://holdout.test/login/link/'));
+
+        URL::useOrigin('http://other.example');
+        app(InviteMember::class)($user, 'alex@example.com');
+        Mail::assertQueued(InvitationMail::class, fn (InvitationMail $mail): bool => str_starts_with($mail->url, 'https://holdout.test/invitations/'));
     }
 
     public function test_guests_are_sent_to_the_login_page(): void

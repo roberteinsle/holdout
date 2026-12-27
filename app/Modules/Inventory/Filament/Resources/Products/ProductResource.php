@@ -42,6 +42,9 @@ use Illuminate\Validation\Rules\Unique;
  */
 class ProductResource extends Resource
 {
+    /** Session key: photos from recent barcode lookups, which the form may save. */
+    private const LOOKUP_PHOTOS = 'inventory.lookup_photos';
+
     protected static ?string $model = Product::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArchiveBox;
@@ -113,6 +116,8 @@ class ProductResource extends Resource
                 ->disk(Product::IMAGE_DISK)
                 ->directory(Product::IMAGE_DIRECTORY)
                 ->visibility('private')
+                // Besides new uploads, only the product's own photo or one the barcode lookup just brought along.
+                ->preventFilePathTampering(allowFilePathUsing: fn (string $file): bool => in_array($file, (array) session(self::LOOKUP_PHOTOS, []), true))
                 ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                 ->maxSize(5120)
                 // Scaled down on the phone before upload.
@@ -223,6 +228,7 @@ class ProductResource extends Resource
         $target = Product::IMAGE_DIRECTORY.'/'.Str::uuid().'.'.pathinfo((string) $info->imagePath, PATHINFO_EXTENSION);
 
         if ($disk->exists((string) $info->imagePath) && $disk->copy((string) $info->imagePath, $target)) {
+            session()->put(self::LOOKUP_PHOTOS, array_slice([...(array) session(self::LOOKUP_PHOTOS, []), $target], -20));
             $set('image_path', [(string) Str::uuid() => $target]);
             $set('image_credit', $info->imageCredit);
         }
