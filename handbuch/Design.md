@@ -35,7 +35,7 @@ The photo is a 3D rendering made for Holdout: a pantry shelf in lantern light, w
 
 ## Phones
 
-- Tab bar at the bottom (`.hd-tab-bar` in the Filament theme): the current place has a filled icon background and bold text, never colour alone.
+- Tab bar at the bottom (`.hd-tab-bar` in the Filament theme): the current place has a filled icon background and bold text, never colour alone. It stays above the home indicator and out of the rounded corners of the screen (`viewport-fit=cover` and `safe-area-inset-*`).
 - Actions in list rows have an icon and a word (`.hd-stacked-btn`), at least 44 px high. Lists fit without scrolling sideways.
 - Buttons below a form take the full width and name what they do (**Save product**).
 - Placeholders keep 4.5:1 contrast: `gray-500` in light mode, `gray-300` in dark mode.

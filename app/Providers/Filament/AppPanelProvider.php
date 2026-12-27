@@ -42,6 +42,9 @@ class AppPanelProvider extends PanelProvider
             ->brandLogo(fn (): string => asset('logo.svg'))
             ->darkModeBrandLogo(fn (): string => asset('logo-dark.svg'))
             ->brandLogoHeight('2rem')
+            // Replaces Filament's viewport tag (the last one counts): on iPhones the page reaches into the rounded
+            // corners, and only viewport-fit=cover tells the CSS how much room to leave there.
+            ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">')
             // Favicons, the iOS home-screen icon, theme colour and the manifest.
             ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => view('partials.head-icons')->render())
             // Legal notice and privacy policy must be reachable from everywhere.

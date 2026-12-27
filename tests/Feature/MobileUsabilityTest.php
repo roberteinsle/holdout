@@ -52,6 +52,13 @@ class MobileUsabilityTest extends TestCase
         }
     }
 
+    public function test_the_page_leaves_room_for_the_rounded_corners_of_a_phone(): void
+    {
+        preg_match_all('/<meta name="viewport" content="([^"]+)"/', $this->get('/')->assertOk()->getContent(), $tags);
+
+        $this->assertStringContainsString('viewport-fit=cover', last($tags[1]));
+    }
+
     public function test_the_tab_bar_is_only_for_signed_in_people(): void
     {
         auth()->logout();
