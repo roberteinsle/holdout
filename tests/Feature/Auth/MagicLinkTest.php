@@ -114,6 +114,47 @@ class MagicLinkTest extends TestCase
         $this->post('/login', ['email' => $user->email])->assertStatus(429);
     }
 
+    public function test_requesting_links_is_also_limited_per_address_and_day(): void
+    {
+        $user = User::factory()->create();
+
+        // Slow enough for the limits per minute and per hour, from changing IP addresses.
+        for ($i = 0; $i < 30; $i++) {
+            $this->withServerVariables(['REMOTE_ADDR' => "198.51.100.{$i}"])->post('/login', ['email' => $user->email])->assertRedirect(route('login.sent'));
+            $this->travel(5)->minutes();
+        }
+
+        $this->withServerVariables(['REMOTE_ADDR' => '198.51.100.200'])->post('/login', ['email' => $user->email])->assertStatus(429);
+        Mail::assertQueued(MagicLinkMail::class, 30);
+
+        $this->travel(1)->days();
+        $this->post('/login', ['email' => $user->email])->assertRedirect(route('login.sent'));
+    }
+
+    public function test_requesting_links_is_also_limited_per_ip_address_and_day(): void
+    {
+        for ($i = 0; $i < 50; $i++) {
+            $this->post('/login', ['email' => "person{$i}@example.com"])->assertRedirect(route('login.sent'));
+            $this->travel(1)->minutes();
+        }
+
+        $this->post('/login', ['email' => 'another@example.com'])->assertStatus(429);
+    }
+
+    public function test_registering_a_known_address_cannot_flood_it_either(): void
+    {
+        config(['holdout.open_registration' => true]);
+        $user = User::factory()->create();
+        $input = ['household' => 'Miller', 'name' => 'Alex', 'email' => $user->email, 'adults' => 2, 'children' => 0];
+
+        for ($i = 0; $i < 10; $i++) {
+            $this->post('/register', $input);
+            $this->travel(15)->minutes();
+        }
+
+        $this->post('/register', $input)->assertStatus(429);
+    }
+
     /** @return array<string, array{string}> */
     public static function injectionPayloads(): array
     {
