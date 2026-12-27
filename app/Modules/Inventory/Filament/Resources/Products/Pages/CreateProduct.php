@@ -6,6 +6,7 @@ use App\Modules\Inventory\Filament\Resources\Batches\BatchResource;
 use App\Modules\Inventory\Filament\Resources\Products\ProductResource;
 use App\Modules\Inventory\Models\Product;
 use App\Support\Barcode;
+use Filament\Actions\Action;
 use Filament\Forms\Components\Toggle;
 use Filament\Resources\Pages\CreateRecord;
 use Filament\Schemas\Components\Group;
@@ -40,11 +41,15 @@ class CreateProduct extends CreateRecord
 
     /**
      * Coming from the scanner: ?barcode=<code> fills the barcode, looks it up
-     * and offers to put the packages into stock.
+     * and offers to put the packages into stock. ?stock=1 (empty supply) only offers the latter.
      */
     protected function fillForm(): void
     {
         parent::fillForm();
+
+        if (request()->boolean('stock')) {
+            $this->data['add_batch'] = true;
+        }
 
         $barcode = Barcode::normalize((string) request()->query('barcode'));
 
@@ -77,5 +82,15 @@ class CreateProduct extends CreateRecord
     protected function getRedirectUrl(): string
     {
         return static::getResource()::getUrl('edit', ['record' => $this->getRecord()]);
+    }
+
+    protected function getCreateFormAction(): Action
+    {
+        return parent::getCreateFormAction()->label(__('Save product'));
+    }
+
+    protected function getCreateAnotherFormAction(): Action
+    {
+        return parent::getCreateAnotherFormAction()->label(__('Save and add another'));
     }
 }

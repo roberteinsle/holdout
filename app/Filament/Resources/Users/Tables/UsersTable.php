@@ -25,6 +25,7 @@ class UsersTable
                     ->label(__('Role'))
                     ->badge(),
             ])
+            ->searchPlaceholder(__('Name'))
             ->defaultSort('name')
             ->paginated(false)
             ->recordActions([

@@ -7,6 +7,7 @@ use App\Models\Household;
 use App\Models\User;
 use App\Modules\Equipment\Support\Suggestions;
 use App\Registries\CategoryRegistry;
+use App\Registries\NavigationRegistry;
 use App\Support\Locales;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
@@ -149,6 +150,11 @@ class LocaleTest extends TestCase
 
         foreach (app(CategoryRegistry::class)->all() as $category) {
             $keys[] = $category->name;
+        }
+
+        // Labels of the tab bar on phones.
+        foreach (app(NavigationRegistry::class)->tabs() as $tab) {
+            $keys[] = $tab['label'];
         }
 
         // Names of the suggested equipment items (translated when they are added).

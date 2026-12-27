@@ -75,6 +75,7 @@ class MovementResource extends Resource
                     ->searchable(['name', 'brand', 'barcode']),
                 static::typeColumn(),
             ])
+            ->searchPlaceholder(__('Name, brand or barcode'))
             ->defaultSort(fn (Builder $query): Builder => $query->orderByDesc('created_at')->orderByDesc('id'))
             ->filters([
                 SelectFilter::make('type')

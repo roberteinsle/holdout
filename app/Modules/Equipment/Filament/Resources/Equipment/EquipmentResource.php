@@ -28,6 +28,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Grouping\Group;
 use Filament\Tables\Table;
+use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -146,20 +147,24 @@ class EquipmentResource extends Resource
     {
         return $table
             ->columns([
-                // Mobile first: quantity and location under the name.
+                // Mobile first: status, quantity and location under the name.
                 TextColumn::make('name')
                     ->label(__('Name'))
-                    ->description(fn (EquipmentItem $record): ?string => collect([
-                        $record->quantity !== null ? __('Quantity: :count', ['count' => $record->quantity]) : null,
-                        $record->location,
-                    ])->filter()->implode(' · ') ?: null)
+                    ->description(fn (EquipmentItem $record): View => view('equipment::details', [
+                        'status' => $record->status(),
+                        'details' => collect([
+                            $record->quantity !== null ? __('Quantity: :count', ['count' => $record->quantity]) : null,
+                            $record->location,
+                        ])->filter()->implode(' · '),
+                    ]))
                     ->searchable(['name', 'location', 'note'])
                     ->sortable()
                     ->wrap(),
                 TextColumn::make('status')
                     ->label(__('Status'))
                     ->state(fn (EquipmentItem $record): EquipmentStatus => $record->status())
-                    ->badge(),
+                    ->badge()
+                    ->visibleFrom('sm'),
                 TextColumn::make('expires_on')
                     ->label(__('Expires on'))
                     ->date()
@@ -181,6 +186,7 @@ class EquipmentResource extends Resource
                     ->orderQueryUsing(fn (Builder $query, string $direction): Builder => $query->orderByRaw(static::areaOrderSql().' '.($direction === 'desc' ? 'desc' : 'asc')))
                     ->collapsible(),
             )
+            ->searchPlaceholder(__('Name, location or note'))
             ->defaultSort('name')
             ->paginated(false)
             ->filters([
@@ -194,9 +200,8 @@ class EquipmentResource extends Resource
                         ? $query->withStatus(EquipmentStatus::from($data['value']))
                         : $query),
             ])
-            // Icon button in the list, so rows fit on a phone without scrolling sideways.
             ->recordActions([
-                static::checkAction()->iconButton()->size('lg'),
+                static::checkAction()->button()->extraAttributes(['class' => 'hd-stacked-btn']),
             ])
             ->toolbarActions([
                 BulkAction::make('checkedOk')

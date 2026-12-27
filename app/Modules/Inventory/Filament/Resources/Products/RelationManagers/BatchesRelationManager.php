@@ -6,7 +6,6 @@ use App\Modules\Inventory\Filament\Actions\TakeOutAction;
 use App\Modules\Inventory\Filament\Resources\Batches\BatchResource;
 use App\Modules\Inventory\Models\Batch;
 use Filament\Actions\CreateAction;
-use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
@@ -58,9 +57,10 @@ class BatchesRelationManager extends RelationManager
             // Tap a row to edit; the icons take out, edit or delete.
             ->recordAction('edit')
             ->recordActions([
-                TakeOutAction::make()->iconButton(),
-                EditAction::make()->iconButton(),
-                DeleteAction::make()->iconButton(),
+                TakeOutAction::make()->button()->extraAttributes(['class' => 'hd-stacked-btn']),
+                // On a phone tapping the row is enough, and the row fits the screen.
+                EditAction::make()->iconButton()->extraAttributes(['class' => 'max-sm:hidden!']),
+                BatchResource::deleteAction()->iconButton(),
             ])
             ->emptyStateHeading(__('No batches yet'))
             ->emptyStateDescription(__('Add how many packages you have and their best-before date.'));

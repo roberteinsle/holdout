@@ -11,6 +11,7 @@ use App\Modules\Inventory\Filament\Resources\Locations\LocationResource;
 use App\Modules\Inventory\Models\Batch;
 use App\Modules\Inventory\Models\Product;
 use BackedEnum;
+use Filament\Actions\DeleteAction;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -133,6 +134,7 @@ class BatchResource extends Resource
                     ->searchable(['name', 'brand', 'barcode']),
                 static::bestBeforeColumn(),
             ])
+            ->searchPlaceholder(__('Name, brand or barcode'))
             ->defaultSort(fn (Builder $query): Builder => $query->orderByBestBefore())
             ->filters([
                 static::statusFilter(),
@@ -145,13 +147,22 @@ class BatchResource extends Resource
             ])
             // Tap a row to edit; the minus takes packages out.
             ->recordActions([
-                TakeOutAction::make()->iconButton(),
+                TakeOutAction::make()->button()->extraAttributes(['class' => 'hd-stacked-btn']),
             ])
             ->emptyStateHeading(__('No batches yet'))
             ->emptyStateDescription(__('Record what you have in stock: how many packages of a product and their best-before date.'));
     }
 
-    /** Best-before date as a badge coloured by the expiry status. */
+    /** Says how many packages leave the supply; "take out" is the way to record eaten or discarded ones. */
+    public static function deleteAction(): DeleteAction
+    {
+        return DeleteAction::make()
+            ->modalHeading(__('Delete batch?'))
+            ->modalDescription(fn (Batch $record): string => trans_choice(':count package leaves the supply.|:count packages leave the supply.', $record->quantity).' '.__('To record what was eaten or thrown away, use "Take out" instead.'))
+            ->modalSubmitActionLabel(__('Delete batch'));
+    }
+
+    /** Best-before date as a badge with the expiry status as colour, icon and word. */
     public static function bestBeforeColumn(): TextColumn
     {
         return TextColumn::make('best_before')
@@ -159,7 +170,8 @@ class BatchResource extends Resource
             ->badge()
             ->getStateUsing(fn (Batch $record): string => $record->best_before?->locale(app()->getLocale())->isoFormat('L') ?? __('No date'))
             ->color(fn (Batch $record): string => $record->status(static::eatSoonDays())->getColor())
-            ->tooltip(fn (Batch $record): string => $record->status(static::eatSoonDays())->getLabel())
+            ->icon(fn (Batch $record): Heroicon => $record->status(static::eatSoonDays())->getIcon())
+            ->description(fn (Batch $record): ?string => $record->best_before === null ? null : $record->status(static::eatSoonDays())->getLabel())
             ->sortable(query: fn (Builder $query, string $direction): Builder => $query->orderByBestBefore($direction))
             ->alignEnd();
     }

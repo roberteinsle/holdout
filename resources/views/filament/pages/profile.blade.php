@@ -1,4 +1,12 @@
 <x-filament-panels::page>
+    @if ($welcome && $this->getPasskeys()->isEmpty())
+        <x-filament::section icon="heroicon-o-check-circle" icon-color="success">
+            <x-slot name="heading">{{ __('Welcome to :app!', ['app' => config('app.name')]) }}</x-slot>
+            <p>{{ __('Your account is ready.') }} {{ __('Set up a passkey now, and next time you sign in with your fingerprint, face or device PIN instead of waiting for an email.') }}</p>
+            <x-filament::button :href="url('/')" tag="a" color="gray" icon="heroicon-o-arrow-right" class="mt-4">{{ __('Later, go to the supply') }}</x-filament::button>
+        </x-filament::section>
+    @endif
+
     <x-filament::section>
         <form wire:submit="save" class="space-y-4">
             {{ $this->form }}
@@ -15,13 +23,6 @@
                 .catch(() => {})
         "
     ></div>
-
-    @if ($welcome && $this->getPasskeys()->isEmpty())
-        <x-filament::section>
-            <x-slot name="heading">{{ __('Welcome to :app!', ['app' => config('app.name')]) }}</x-slot>
-            {{ __('Set up a passkey now, and next time you sign in with your fingerprint, face or device PIN instead of waiting for an email.') }}
-        </x-filament::section>
-    @endif
 
     {{-- Own wrapper: x-filament::section already has an x-data, a second one on it is ignored. --}}
     <div

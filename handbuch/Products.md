@@ -18,7 +18,7 @@ Choose **Add product** and fill in:
 
 To record the packages at the same time, switch on **Put into stock right away** and enter packages, best-before date, location and note: they are saved as the product's first [batch](Batches.md). After [scanning](Scanning.md) an unknown barcode the switch is already on. Either everything is saved or nothing.
 
-After **Create**, the product's page opens with its batches. **Create & create another** keeps the form open for the next product instead.
+After **Save product**, the product's page opens with its batches. **Save and add another** keeps the form open for the next product instead.
 
 ## Looking up a barcode
 
@@ -51,4 +51,4 @@ The targets are in kg (food) or l (drinks). To count a product towards its categ
 - **In stock** shows the number of packages over all of the product's batches.
 - On wider screens, the category and package size also have their own columns.
 - Search finds name, brand and barcode; the filter narrows the list to one category.
-- To delete a product, open it and choose **Delete**. Its batches and its [history](History.md) are deleted too.
+- To delete a product, open it and choose **Delete**. Its batches and its [history](History.md) are deleted too; the dialog says how many packages are still in stock.

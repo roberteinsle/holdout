@@ -11,6 +11,7 @@ use App\Http\Middleware\SignOutBlocked;
 use App\Registries\DashboardRegistry;
 use App\Registries\NavigationRegistry;
 use App\Support\Palette;
+use App\Support\TabBar;
 use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -45,6 +46,8 @@ class AppPanelProvider extends PanelProvider
             ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => view('partials.head-icons')->render())
             // Legal notice and privacy policy must be reachable from everywhere.
             ->renderHook(PanelsRenderHook::FOOTER, fn (): string => view('partials.legal-links')->render())
+            // Tab bar on phones: the places used most, from the NavigationRegistry.
+            ->renderHook(PanelsRenderHook::BODY_END, fn (): string => auth()->check() ? view('partials.tab-bar', ['tabs' => TabBar::items()])->render() : '')
             // Passkeys on the profile page.
             ->renderHook(PanelsRenderHook::BODY_END, fn (): string => Blade::render("@vite('resources/js/passkeys.js')"))
             ->viteTheme('resources/css/filament/app/theme.css')

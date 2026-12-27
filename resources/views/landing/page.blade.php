@@ -160,17 +160,14 @@
             <div class="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24" data-reveal>
                 <h2 class="heading-2 max-w-[680px] text-balance">{{ __('A supply that stays fresh instead of forgotten') }}</h2>
                 <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr]">
-                <div role="img" aria-label="{{ __('Example: the supply lasts 9 of 14 days, and drinks run out first.') }}" class="flex flex-col justify-center rounded-3xl bg-olive p-6 md:p-10 sm:col-span-2 lg:col-span-1 lg:row-span-2 lg:p-6">
-                    <div aria-hidden="true" class="mx-auto w-full max-w-sm rounded-2xl bg-card p-6 text-fg">
-                        <p class="caption-4 text-fg-muted">{{ __('Example') }}</p>
-                        <p class="heading-6 mt-2 flex gap-2"><x-landing-icon name="warning" class="mt-1 size-5 shrink-0" /> {{ __('Your supply lasts :days of :target days.', ['days' => 9, 'target' => 14]) }}</p>
-                        <p class="body-6 mt-2 text-fg-muted">{{ __('Runs out first: :category', ['category' => __('Drinks')]) }}</p>
-                        @foreach ($categories->take(5) as $category)
-                            @php($percent = [64, 100, 86, 71, 100][$loop->index])
-                            <div class="body-6 mt-4 flex justify-between gap-4"><span>{{ __($category->name) }}</span><span class="flex shrink-0 items-center gap-1 whitespace-nowrap">@if ($percent < 80)<x-landing-icon name="warning" class="size-4" />@endif{{ $percent }} %</span></div>
-                            <div class="mt-1 h-2 rounded-full bg-surface/60"><div class="h-2 rounded-full {{ $percent < 80 ? 'bg-warn' : 'bg-ok' }}" style="width: {{ $percent }}%"></div></div>
-                        @endforeach
-                    </div>
+                <div class="flex flex-col justify-center rounded-3xl bg-olive p-6 md:p-10 sm:col-span-2 lg:col-span-1 lg:row-span-2 lg:p-6">
+                    <figure class="mx-auto w-full max-w-xs">
+                        <picture>
+                            <source srcset="{{ asset('landing/app-'.app()->getLocale().'-dark.webp') }}" media="(prefers-color-scheme: dark)">
+                            <img src="{{ asset('landing/app-'.app()->getLocale().'-light.webp') }}" alt="{{ __('Example: the supply lasts 9 of 14 days, and drinks run out first.') }}" width="780" height="1688" loading="lazy" class="h-auto w-full rounded-2xl">
+                        </picture>
+                        <figcaption class="body-6 mt-3 text-center text-white">{{ __('The app on a phone, with sample data') }}</figcaption>
+                    </figure>
                 </div>
                     @foreach ($benefits as [$icon, $heading, $text])
                         <div class="flex flex-col rounded-3xl border border-line bg-card p-6">
