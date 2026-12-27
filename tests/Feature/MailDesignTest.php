@@ -1,0 +1,60 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Mail\InvitationMail;
+use App\Mail\MagicLinkMail;
+use App\Models\Invitation;
+use App\Models\User;
+use App\Support\Locales;
+use App\Support\Palette;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Mail\Mailable;
+use Tests\TestCase;
+
+/**
+ * Emails look like the app: colours from the palette, no images, no leftovers of Laravel's theme.
+ */
+class MailDesignTest extends TestCase
+{
+    use RefreshDatabase;
+
+    /** @return list<Mailable> */
+    private function mails(): array
+    {
+        $owner = User::factory()->owner()->create();
+        $invitation = new Invitation(['email' => 'alex@example.com']);
+        $invitation->setRelation('household', $owner->household)->setRelation('inviter', $owner);
+
+        return [
+            new MagicLinkMail($owner, 'https://holdout.test/login/link/token'),
+            new InvitationMail($invitation, 'https://holdout.test/invitations/token'),
+        ];
+    }
+
+    public function test_emails_use_only_colours_of_the_palette(): void
+    {
+        $palette = array_merge(['#FFFFFF', '#FFF'], ...array_map(array_values(...), array_values(Palette::filament())));
+
+        foreach ($this->mails() as $mail) {
+            $html = $mail->render();
+            preg_match_all('/#[0-9a-f]{3,6}\b/i', $html, $colours);
+
+            $this->assertSame([], array_values(array_diff(array_map(strtoupper(...), array_unique($colours[0])), $palette)));
+            $this->assertMatchesRegularExpression('/class="button button-primary"[^>]*background-color: '.Palette::filament()['primary'][600].'/i', $html);
+        }
+    }
+
+    public function test_emails_have_no_images_and_do_not_reserve_rights(): void
+    {
+        foreach (Locales::codes() as $locale) {
+            foreach ($this->mails() as $mail) {
+                $mail->locale($locale);
+
+                $this->assertDoesNotMatchRegularExpression('/<img|url\(/i', $mail->render());
+                $mail->assertDontSeeInHtml(__('All rights reserved.', locale: $locale));
+                $mail->assertDontSeeInText(__('All rights reserved.', locale: $locale));
+            }
+        }
+    }
+}
