@@ -47,7 +47,7 @@ class AppPanelProvider extends PanelProvider
             ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">')
             // Favicons, the iOS home-screen icon, theme colour and the manifest.
             ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => view('partials.head-icons')->render())
-            // Legal notice and privacy policy must be reachable from everywhere.
+            // Legal notice, terms of use and privacy policy must be reachable from everywhere.
             ->renderHook(PanelsRenderHook::FOOTER, fn (): string => view('partials.legal-links')->render())
             // Tab bar on phones: the places used most, from the NavigationRegistry.
             ->renderHook(PanelsRenderHook::BODY_END, fn (): string => auth()->check() ? view('partials.tab-bar', ['tabs' => TabBar::items()])->render() : '')

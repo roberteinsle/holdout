@@ -20,7 +20,7 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   needs a recent sign-in (`auth.password_confirmed_at`); passkey, magic-link and code sign-ins all set it.
   One household per installation by default; `HOLDOUT_OPEN_REGISTRATION=true` (`App\Support\Registration`) lets anyone create
   their own, but only with the operator's details (`App\Support\Operator`: saved on the admin page `LegalDetails` in the `settings` table, until then from the environment; own texts are Markdown without HTML; legal pages in `resources/views/legal/`:
-  keep the privacy policy true when data handling changes). Guests then get the landing page at `/` (`ShowLandingPage`, `landing/page.blade.php`, `/de` etc.). Households are strictly separated: every new resource, page and query is scoped by `household_id`
+  keep the privacy policy true when data handling changes, and the terms when features or conditions change). Registration and invitation show `partials/agreement` (terms, minimum age `Registration::MINIMUM_AGE`, privacy); no date of birth is asked. Guests then get the landing page at `/` (`ShowLandingPage`, `landing/page.blade.php`, `/de` etc.). Households are strictly separated: every new resource, page and query is scoped by `household_id`
   (`HouseholdSeparationTest` checks every panel resource; add new models to its `recordsOf()`). Never reveal whether an
   address has an account. Names that go into emails use the `PlainName` rule. The person who registers (with household size) becomes owner; others
   join by invitation (7 days). Roles owner/member via policies. Mail is queued (worker); links in emails come from `MailLink::to()` (`APP_URL`), never `route()`. Name, language and

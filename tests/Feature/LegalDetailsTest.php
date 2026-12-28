@@ -100,6 +100,16 @@ class LegalDetailsTest extends TestCase
         $this->get('/privacy', ['Accept-Language' => 'de'])->assertSee('Alle Zugriffe laufen über das Netz von Cloudflare');
     }
 
+    public function test_the_terms_take_the_operators_own_text_too(): void
+    {
+        $this->openRegistration();
+
+        $this->save(['terms_extra_en' => 'One more rule'])->assertHasNoFormErrors();
+        $this->asGuest();
+
+        $this->get('/terms', ['Accept-Language' => 'en'])->assertOk()->assertSeeInOrder(['Example Operator', 'One more rule']);
+    }
+
     public function test_own_texts_surround_the_standard_text_without_html(): void
     {
         $this->openRegistration();

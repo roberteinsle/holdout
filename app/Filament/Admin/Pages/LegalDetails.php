@@ -19,7 +19,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 
-/** Everything the legal notice and the privacy policy need to know about the operator. */
+/** Everything the legal notice, the terms of use and the privacy policy need to know about the operator. */
 class LegalDetails extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedScale;
@@ -38,7 +38,7 @@ class LegalDetails extends Page
 
     public function getTitle(): string
     {
-        return __('Legal notice and privacy policy');
+        return __('Legal notice, terms of use and privacy policy');
     }
 
     public function getSubheading(): string
@@ -60,7 +60,7 @@ class LegalDetails extends Page
             ->statePath('data')
             ->components([
                 Section::make(__('Operator'))
-                    ->description(__('Shown in the legal notice and as the controller in the privacy policy.'))
+                    ->description(__('Shown in the legal notice, in the terms of use and as the controller in the privacy policy.'))
                     ->columns(2)
                     ->schema([
                         TextInput::make('name')->label(__('Name or organisation'))->required()->maxLength(200),
@@ -84,6 +84,7 @@ class LegalDetails extends Page
                             ->suffix(__('days')),
                     ]),
                 $this->ownText('notice', __('Your own text in the legal notice')),
+                $this->ownText('terms', __('Your own text in the terms of use')),
                 $this->ownText('privacy', __('Your own text in the privacy policy')),
             ]);
     }
@@ -134,7 +135,7 @@ class LegalDetails extends Page
             ->visible(fn (): bool => Operator::isComplete())
             ->url(fn (): string => route("legal.{$name}"), shouldOpenInNewTab: true);
 
-        return [$view('notice', __('Legal notice')), $view('privacy', __('Privacy policy'))];
+        return [$view('notice', __('Legal notice')), $view('terms', __('Terms of use')), $view('privacy', __('Privacy policy'))];
     }
 
     public function save(): void

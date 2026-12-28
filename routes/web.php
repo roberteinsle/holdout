@@ -75,6 +75,7 @@ Route::middleware('guest')
     ->name('goodbye');
 
 Route::get('/legal-notice', [LegalController::class, 'notice'])->name('legal.notice');
+Route::get('/terms', [LegalController::class, 'terms'])->name('legal.terms');
 Route::get('/privacy', [LegalController::class, 'privacy'])->name('legal.privacy');
 
 Route::get('/robots.txt', [DiscoveryController::class, 'robots']);

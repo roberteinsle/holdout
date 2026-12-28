@@ -20,7 +20,7 @@ This has nothing to do with the owner role: owners manage their own household on
 
 ## Legal
 
-The **Legal** page fills the legal notice (`/legal-notice`) and the privacy policy (`/privacy`):
+The **Legal** page fills the legal notice (`/legal-notice`), the terms of use (`/terms`) and the privacy policy (`/privacy`):
 
 - **Operator:** name, postal address, email address and, optionally, a phone number.
 - **Providers:** hosting and sending emails, with company name and address. The **Cloudflare** switch adds a paragraph to the privacy policy; use it when the domain runs through the Cloudflare proxy. The number of days for database backups must match your backup settings.

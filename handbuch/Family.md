@@ -15,14 +15,14 @@ The person who creates the household becomes its owner. Owners cannot remove the
 
 On a fresh installation, every page leads to **Set up your household**: enter a name for the household, your own name, your email address and how many adults and children live in the household (see [Household](Household.md)). You receive a sign-in link by email. Afterwards, registration is closed; everyone else joins by invitation.
 
-With open registration, the sign-in page offers **New here? Set up your household** to everyone. Every registration creates a separate household. An address that is already registered simply receives a sign-in link, so the form does not reveal who has an account.
+With open registration, the sign-in page offers **New here? Set up your household** to everyone. Every registration creates a separate household. An address that is already registered simply receives a sign-in link, so the form does not reveal who has an account. Above the button, the form links the terms of use and the privacy policy and states the minimum age of 16.
 
 ## Inviting someone
 
 1. Open **Family** and choose **Invite**.
 2. Enter the email address and, optionally, the name.
 3. The person receives an email with a link that is valid for 7 days.
-4. They open the link, confirm their name and choose **Accept invitation**. They are signed in right away and Holdout suggests setting up a passkey.
+4. They open the link, confirm their name and choose **Accept invitation**. On an installation with [legal pages](Administration.md#legal), the page links the terms of use and the privacy policy and states the minimum age of 16. They are signed in right away and Holdout suggests setting up a passkey.
 
 - Each invitation link works once.
 - Inviting the same address again sends a new link and restarts the 7 days.

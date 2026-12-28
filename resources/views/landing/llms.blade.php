@@ -4,6 +4,7 @@
 > Free web app to build and maintain a family emergency food and water supply. Scan barcodes with the phone camera, track best-before dates, and see how many days the supply lasts for the household and which category runs out first. Mobile first, sign-in without passwords, interface in English, German, Spanish, Portuguese and French. In an emergency it works without a server through a paper printout and an offline copy on every phone.
 
 - Website and registration: {!! url('/') !!}
+- Terms of use (minimum age {{ \App\Support\Registration::MINIMUM_AGE }}): {!! route('legal.terms') !!}
 - Privacy policy: {!! route('legal.privacy') !!}
 @if ($source)
 - Source code (AGPL-3.0), can be self-hosted: {!! $source !!}

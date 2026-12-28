@@ -18,7 +18,7 @@ class LandingPageTest extends TestCase
         $this->get('/', ['Accept-Language' => 'de-DE'])->assertOk()
             ->assertSee('Kostenloses Konto anlegen')
             ->assertSee(route('register'))->assertSee(route('login'))
-            ->assertSee(route('legal.notice'))->assertSee(route('legal.privacy'))
+            ->assertSee(route('legal.notice'))->assertSee(route('legal.terms'))->assertSee(route('legal.privacy'))
             ->assertSee('55 l')
             ->assertSee('hreflang="fr"', false);
         $this->get('/fr', ['Accept-Language' => 'de-DE'])->assertOk()->assertSee('Créer un compte gratuit');
@@ -58,7 +58,8 @@ class LandingPageTest extends TestCase
         $this->get('/')->assertRedirect('/login');
         $this->get('/de')->assertRedirect('/');
         $this->get('/privacy')->assertNotFound();
-        $this->get('/login')->assertDontSee('/privacy');
+        $this->get('/terms')->assertNotFound();
+        $this->get('/login')->assertDontSee('/privacy')->assertDontSee('/terms');
     }
 
     public function test_registration_stays_closed_without_the_operators_details(): void
@@ -76,13 +77,14 @@ class LandingPageTest extends TestCase
     {
         $this->openRegistration();
 
-        foreach (['/legal-notice' => ['Impressum', 'Legal notice'], '/privacy' => ['Datenschutzerklärung', 'Privacy policy']] as $url => [$german, $english]) {
+        foreach (['/legal-notice' => ['Impressum', 'Legal notice'], '/terms' => ['Nutzungsbedingungen', 'Terms of use'], '/privacy' => ['Datenschutzerklärung', 'Privacy policy']] as $url => [$german, $english]) {
             $this->get($url, ['Accept-Language' => 'de'])->assertOk()->assertSee($german)->assertSee('12345 Example Town')->assertSee('operator@example.com');
             $this->get($url, ['Accept-Language' => 'es'])->assertOk()->assertSee($english);
         }
 
         $this->get('/privacy')->assertSee('Example Hosting, Germany')->assertSee('Example Mail, Germany')->assertSee('Art. 28');
-        $this->get('/register')->assertSee(route('legal.privacy'));
-        $this->actingAs(User::factory()->create())->get('/profile')->assertSee(route('legal.privacy'));
+        $this->get('/terms')->assertSee('at least 16 years old');
+        $this->get('/register')->assertSee(route('legal.privacy'))->assertSee(route('legal.terms'))->assertSee('at least 16 years old');
+        $this->actingAs(User::factory()->create())->get('/profile')->assertSee(route('legal.privacy'))->assertSee(route('legal.terms'));
     }
 }
