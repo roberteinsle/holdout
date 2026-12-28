@@ -57,6 +57,19 @@ class InvitationTest extends TestCase
         $this->assertDatabaseCount('invitations', 0);
     }
 
+    public function test_the_invitation_page_states_terms_minimum_age_and_privacy_policy(): void
+    {
+        $token = $this->inviteAs(User::factory()->owner()->create(), 'alex@example.com');
+
+        // A private installation has no legal pages to link to.
+        $this->get(route('invitations.show', $token))->assertOk()->assertDontSee('/terms')->assertDontSee('/privacy');
+
+        $this->openRegistration();
+
+        $this->get(route('invitations.show', $token))->assertOk()
+            ->assertSeeInOrder([route('legal.terms'), 'at least 16 years old', route('legal.privacy'), 'Accept invitation'], false);
+    }
+
     public function test_an_invitation_works_only_once_and_expires(): void
     {
         $owner = User::factory()->owner()->create();

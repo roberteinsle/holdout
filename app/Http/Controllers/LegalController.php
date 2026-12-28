@@ -5,12 +5,17 @@ namespace App\Http\Controllers;
 use App\Support\Operator;
 use Illuminate\View\View;
 
-/** Legal notice and privacy policy: German for German readers, English for everyone else. */
+/** Legal notice, terms of use and privacy policy: German for German readers, English for everyone else. */
 class LegalController extends Controller
 {
     public function notice(): View
     {
         return $this->page('notice');
+    }
+
+    public function terms(): View
+    {
+        return $this->page('terms');
     }
 
     public function privacy(): View

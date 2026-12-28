@@ -19,7 +19,7 @@ return [
     ))),
 
     /*
-    | Who runs the installation: shown in the legal notice and the privacy policy.
+    | Who runs the installation: shown in the legal notice, the terms of use and the privacy policy.
     | Open registration only works when name, address, email, hosting and mail
     | provider are filled in. Separate the lines of an address with "|".
     */

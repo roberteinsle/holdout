@@ -65,7 +65,7 @@ By default, registration closes after the first household. With `HOLDOUT_OPEN_RE
 
 - Visitors see a landing page at `/` instead of the sign-in page. It follows the browser's language; `/de`, `/en`, `/es`, `/pt` and `/fr` are fixed.
 
-Running a service for others comes with legal duties. Holdout therefore only opens registration when it knows who runs it. Enter these details in the [admin area](Administration.md#legal) or set the variables below; what is saved in the admin area wins. They fill the legal notice (`/legal-notice`) and the privacy policy (`/privacy`), which are linked on every page:
+Running a service for others comes with legal duties. Holdout therefore only opens registration when it knows who runs it. Enter these details in the [admin area](Administration.md#legal) or set the variables below; what is saved in the admin area wins. They fill the legal notice (`/legal-notice`), the terms of use (`/terms`) and the privacy policy (`/privacy`), which are linked on every page:
 
 | Variable | Description |
 |---|---|
@@ -83,6 +83,8 @@ The legal texts (German and English, `resources/views/legal/`) are templates for
 - data leaves the EU only with an adequacy decision or standard contractual clauses: check this for both providers.
 - visits are not logged with IP addresses: nginx in the image writes no access log. Keep the access log of your reverse proxy off, too (in Coolify it is off unless you enable it).
 - error logs have a maximum size: limit Docker's logs (`max-size`, `max-file`; Coolify's installer sets this up).
+- the service is free of charge, German law applies, and you announce a shutdown by email at least 30 days ahead (terms of use).
+- people must be at least 16 years old. The age is `Registration::MINIMUM_AGE` in the code. The registration and invitation pages state it above the button; Holdout does not ask for a date of birth.
 
 To pause registration for a while without touching the environment, use the [admin area](Administration.md). To have your own account ready before anyone else can register, deploy with `HOLDOUT_OPEN_REGISTRATION=false`, create your household, then set it to `true` and deploy again.
 

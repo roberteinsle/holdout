@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\DB;
 /** Who may create a household: everyone (public installation) or only the very first person. */
 class Registration
 {
+    /** Stated in the terms of use and above the button; nobody is asked for a date of birth. */
+    public const MINIMUM_AGE = 16;
+
     private const PAUSED = 'registration_paused';
 
     /**

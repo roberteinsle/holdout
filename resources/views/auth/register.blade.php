@@ -22,9 +22,7 @@
             <input type="text" name="website" tabindex="-1" autocomplete="off">
         </div>
 
-        @if (! $first)
-            <p class="text-sm text-fg-muted">{!! __('How we handle your data is explained in the :link.', ['link' => '<a class="font-medium text-primary underline" href="'.e(route('legal.privacy')).'">'.e(__('Privacy policy')).'</a>']) !!}</p>
-        @endif
+        @include('partials.agreement')
 
         <div>
             <x-primary-button>{{ __('Create household') }}</x-primary-button>

@@ -262,6 +262,7 @@
         <div class="body-6 mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 text-fg-muted md:px-8 md:flex-row md:justify-between">
             <nav class="flex flex-wrap gap-x-6 gap-y-3" aria-label="{{ __('Legal') }}">
                 <a class="underline" href="{{ route('legal.notice') }}">{{ __('Legal notice') }}</a>
+                <a class="underline" href="{{ route('legal.terms') }}">{{ __('Terms of use') }}</a>
                 <a class="underline" href="{{ route('legal.privacy') }}">{{ __('Privacy policy') }}</a>
                 @if ($source)
                     <a class="underline" href="{{ $source }}">{{ __('Source code') }}</a>

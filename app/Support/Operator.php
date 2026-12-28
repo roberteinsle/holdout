@@ -7,7 +7,7 @@ use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 
 /**
- * Who runs this installation, for the legal notice and the privacy policy. Edited in the
+ * Who runs this installation, for the legal notice, the terms of use and the privacy policy. Edited in the
  * admin area; until something is saved there, the details come from the environment.
  * Never from the code.
  */

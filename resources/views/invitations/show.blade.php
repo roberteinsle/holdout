@@ -12,6 +12,7 @@
         <form method="POST" action="{{ route('invitations.accept', $token) }}" class="space-y-4">
             @csrf
             <x-field name="name" :label="__('Your name')" :value="$invitation->name" autocomplete="name" required maxlength="100" />
+            @include('partials.agreement')
             <x-primary-button>{{ __('Accept invitation') }}</x-primary-button>
         </form>
     @else
