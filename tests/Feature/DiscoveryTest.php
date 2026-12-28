@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Support\Locales;
+use App\Support\Operator;
 use Database\Seeders\CategorySeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -48,6 +49,10 @@ class DiscoveryTest extends TestCase
             $this->assertSame(['@context', '@graph'], array_keys($data));
             $this->assertSame('https://schema.org', $data['@context']);
             $this->assertSame(['WebApplication', 'FAQPage'], array_column($data['@graph'], '@type'));
+
+            // Of the operator, only the name.
+            $this->assertSame(['@type' => ['Person', 'Organization'], 'name' => Operator::get('name')], $data['@graph'][0]['provider']);
+            $this->assertStringNotContainsString('operator@example.com', $match[1]);
         }
     }
 
