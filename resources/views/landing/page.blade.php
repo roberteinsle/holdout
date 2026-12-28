@@ -1,5 +1,6 @@
 @php
     use App\Support\Locales;
+    use App\Support\Operator;
     use Illuminate\Support\Number;
 
     $amount = fn (float $value, string $unit): string => Number::format($value, maxPrecision: $value < 0.1 ? 3 : 2, locale: app()->getLocale()).' '.$unit;
@@ -42,7 +43,7 @@
         [__('Can I take my data with me or delete it?'), __('Yes. On your profile page you download everything as a file or delete your account and household right away.')],
         [__('Can I run Holdout on my own server?'), __('Yes. The source code is open under the AGPL 3.0 license.')],
     ];
-    $title = __('Holdout: the emergency supply app for your family');
+    $title = __('Emergency supply app for families | Holdout');
     $description = __('Plan your family emergency supply: scan food, keep an eye on best before dates and see how many days it lasts. Free, with a printout for power cuts.');
 @endphp
 <!DOCTYPE html>
@@ -65,11 +66,11 @@
     <meta property="og:url" content="{{ $canonical }}">
     <meta property="og:image" content="{{ asset('og.png') }}">
     <meta name="twitter:card" content="summary_large_image">
-    {{-- @@ because @context is a Blade directive. --}}
+    {{-- @@ because @context is a Blade directive. The operator can be a person or an organization; only the name belongs in here. --}}
     <script type="application/ld+json">{!! json_encode([
         '@@context' => 'https://schema.org',
         '@graph' => [
-            ['@type' => 'WebApplication', 'name' => 'Holdout', 'url' => url('/'), 'description' => $description, 'applicationCategory' => 'LifestyleApplication', 'operatingSystem' => 'Web', 'inLanguage' => Locales::codes(), 'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'EUR']],
+            ['@type' => 'WebApplication', 'name' => 'Holdout', 'url' => url('/'), 'description' => $description, 'applicationCategory' => 'LifestyleApplication', 'operatingSystem' => 'Web', 'inLanguage' => Locales::codes(), 'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'EUR'], 'provider' => ['@type' => ['Person', 'Organization'], 'name' => Operator::get('name')]],
             ['@type' => 'FAQPage', 'mainEntity' => array_map(fn (array $q): array => ['@type' => 'Question', 'name' => $q[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $q[1]]], $questions)],
         ],
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
