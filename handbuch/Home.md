@@ -14,6 +14,7 @@ Holdout is a mobile-first web app that helps families build and keep an emergenc
 - [Categories](Categories.md): food and water categories and the daily need per person (BLE values)
 - [Scanning](Scanning.md): scan a barcode with the phone camera to take packages out, add a batch or add a new product
 - [Products](Products.md): the products in your supply, with category and package size
+- [Fill in from photos](Photo-assistant.md): let an AI model read the package and its best-before date, with your own OpenRouter key
 - [Shopping list](Shopping-list.md): what is still missing to reach the target, to share or copy
 - [Batches](Batches.md): how many packages you have and when they expire
 - [Printout](Printout.md): the paper emergency copy for a power or network outage

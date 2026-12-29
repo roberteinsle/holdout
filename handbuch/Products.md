@@ -30,6 +30,10 @@ Enter the barcode first. When you leave the field, Holdout looks the product up 
 - Only the barcode is sent to Open Food Facts, with a generic identification of the app and no personal data. At most 30 lookups per minute leave your installation.
 - Product data from Open Food Facts is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
 
+## Filling in from photos
+
+Instead of typing, **Fill in from photos** at the top of the form reads name, brand, size, category and best-before date from up to three photos of the package. It needs your own OpenRouter account, see [Fill in from photos](Photo-assistant.md).
+
 ## Photos
 
 A photo makes products easier to recognise at the shelf. The list shows it as a small picture next to the name.

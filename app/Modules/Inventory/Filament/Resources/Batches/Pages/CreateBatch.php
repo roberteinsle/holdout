@@ -2,8 +2,10 @@
 
 namespace App\Modules\Inventory\Filament\Resources\Batches\Pages;
 
+use App\Modules\Inventory\Filament\Actions\ReadPhotosAction;
 use App\Modules\Inventory\Filament\Resources\Batches\BatchResource;
 use App\Modules\Inventory\Filament\Resources\Products\ProductResource;
+use App\Registries\PhotoReading;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
@@ -40,6 +42,29 @@ class CreateBatch extends CreateRecord
         if ($productId > 0 && array_key_exists($productId, BatchResource::productOptions())) {
             $this->data['product_id'] = $productId;
         }
+    }
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            ReadPhotosAction::make(
+                __('Take a close, sharp photo of the best-before date.'),
+                function (PhotoReading $reading): array {
+                    $label = [__('Best before')];
+
+                    if (filled($this->data['best_before'] ?? null)) {
+                        return ['filled' => [], 'missing' => []];
+                    }
+                    if ($reading->bestBefore === null) {
+                        return ['filled' => [], 'missing' => $label];
+                    }
+
+                    $this->data['best_before'] = $reading->bestBefore;
+
+                    return ['filled' => $label, 'missing' => []];
+                },
+            ),
+        ];
     }
 
     protected function getRedirectUrl(): string

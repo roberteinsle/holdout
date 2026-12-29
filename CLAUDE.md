@@ -39,7 +39,7 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   who use the app; target days and the "eat soon" window are on `households` (no language there).
 - Modules live in `app/Modules/<Name>/` (service provider in `bootstrap/providers.php`) and register into the
   registries in `app/Registries/` (`CategoryRegistry`, `NavigationRegistry` for Filament resources/pages,
-  `ProductLookupRegistry` for barcode data sources, `StockRegistry` for stock per category, `DashboardRegistry` for dashboard widgets: core `SupplyStatusWidget`,
+  `ProductLookupRegistry` for barcode data sources, `PhotoReaderRegistry` for reading photos, `StockRegistry` for stock per category, `DashboardRegistry` for dashboard widgets: core `SupplyStatusWidget`,
   Inventory quick actions / eat soon / recently; all full width, order by `$sort`; `HouseholdDataRegistry` for the data export (`/export`) and files to delete with a household: every module that stores data registers a `HouseholdData`; `PrintoutRegistry` for printout sections (`PrintSection`): core supply, Inventory eat first / stock by location). Core and other modules only read registries;
   `tests/Unit/ArchitectureTest.php` enforces it. A module owns its models, policies (`Gate::policy`), Filament
   resources and migrations (`loadMigrationsFrom`); factories stay in `database/factories`.
@@ -56,6 +56,11 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   openfoodfacts.org only, real images ≤ 2 MB, 15 s timeout). Files: private `data` disk = `storage/app/data` (app-storage volume), signed
   temporary URLs at `/files`; products keep their own photo copy in `product-images/` (+ `image_credit`). Barcodes: 13 digits (`App\Support\Barcode`). Package units
   g/kg/ml/l, converted to kg or l with 1 l = 1 kg. Lists are mobile first (details in the name column).
+- OpenRouter module (fill in from photos): every person connects their own OpenRouter key and picks a model (`PhotoAssistant`, `/photo-assistant`, linked from the
+  Profile page; `openrouter_connections`, key encrypted, never shown, logged or exported). Never add a key for the whole installation. It registers a `PhotoReader` in the
+  `PhotoReaderRegistry`; Inventory's `ReadPhotosAction` (create product, create batch) re-encodes the photos (`PackagePhoto`, no metadata), asks the reader and fills only
+  empty fields, saving stays with the person. The answer is untrusted: `OpenRouterPhotoReader` checks every value. Requests demand `zdr` and `data_collection: deny`, which the
+  privacy policy promises; first connection needs consent (`consented_at`).
 - Equipment module (non-food): `EquipmentItem` per household with area (BBK: pharmacy, power, hygiene, documents,
   cash, grab bag, fire, information, other), available, quantity, location, expiry, check interval (`next_check_on`
   computed on save), `attention`; status = most urgent of Missing/Expired/NeedsAttention/CheckDue/ExpiresSoon (60 d)/OK,

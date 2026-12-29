@@ -12,6 +12,7 @@ use App\Registries\CategoryRegistry;
 use App\Registries\DashboardRegistry;
 use App\Registries\HouseholdDataRegistry;
 use App\Registries\NavigationRegistry;
+use App\Registries\PhotoReaderRegistry;
 use App\Registries\PrintoutRegistry;
 use App\Registries\ProductLookupRegistry;
 use App\Registries\StockRegistry;
@@ -38,6 +39,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(CategoryRegistry::class);
         $this->app->singleton(NavigationRegistry::class);
         $this->app->singleton(ProductLookupRegistry::class);
+        $this->app->singleton(PhotoReaderRegistry::class);
         $this->app->singleton(StockRegistry::class);
         $this->app->singleton(DashboardRegistry::class);
         $this->app->singleton(PrintoutRegistry::class);
