@@ -8,6 +8,7 @@ use App\Models\LoginToken;
 use App\Models\User;
 use App\Support\Registration;
 use Illuminate\Console\Command;
+use Livewire\Features\SupportFileUploads\FileUploadConfiguration;
 
 /** Runs daily (routes/console.php) and removes personal data nobody needs any more. */
 class Cleanup extends Command
@@ -18,7 +19,7 @@ class Cleanup extends Command
 
     protected $signature = 'holdout:cleanup';
 
-    protected $description = 'Delete unconfirmed accounts, expired sign-in links and old invitations';
+    protected $description = 'Delete unconfirmed accounts, expired sign-in links, old invitations and abandoned uploads';
 
     public function handle(DiscardUnconfirmedAccount $discard): int
     {
@@ -37,8 +38,25 @@ class Cleanup extends Command
         $links = LoginToken::query()->where('expires_at', '<=', now())->delete();
         $invitations = Invitation::query()->where('expires_at', '<', now()->subDays(self::INVITATION_DAYS))->delete();
 
-        $this->info("Deleted: {$accounts} unconfirmed accounts, {$links} sign-in links, {$invitations} invitations.");
+        $uploads = $this->deleteAbandonedUploads();
+
+        $this->info("Deleted: {$accounts} unconfirmed accounts, {$links} sign-in links, {$invitations} invitations, {$uploads} abandoned uploads.");
 
         return self::SUCCESS;
+    }
+
+    /** Photos chosen in a form that was never saved. Livewire only removes them when someone uploads again. */
+    private function deleteAbandonedUploads(): int
+    {
+        $storage = FileUploadConfiguration::storage();
+        $deleted = 0;
+
+        foreach ($storage->allFiles(FileUploadConfiguration::path()) as $file) {
+            if ($storage->exists($file) && $storage->lastModified($file) < now()->subDay()->timestamp) {
+                $deleted += (int) $storage->delete($file);
+            }
+        }
+
+        return $deleted;
     }
 }

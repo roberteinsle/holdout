@@ -50,4 +50,14 @@ return [
         'not_found_cache_days' => 7,
     ],
 
+    // Reading photos with the person's own OpenRouter key. There is no key for the
+    // installation: whoever wants it enters their own on the profile page.
+    'openrouter' => [
+        'enabled' => (bool) env('OPENROUTER_ENABLED', true),
+        'base_url' => env('OPENROUTER_URL', 'https://openrouter.ai/api/v1'),
+        'timeout' => (int) env('OPENROUTER_TIMEOUT', 45),
+        'requests_per_minute_per_person' => 6,
+        'requests_per_day_per_person' => 200,
+    ],
+
 ];

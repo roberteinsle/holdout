@@ -46,6 +46,7 @@ Holdout consists of a **core** and **modules** that plug in through registries, 
 | [Dashboard](handbuch/Dashboard.md) | Days of supply, what to eat soon, recent activity, quick scan |
 | [Household](handbuch/Household.md) | Household size, target days, stock against target per category |
 | [Products](handbuch/Products.md) & [Scanning](handbuch/Scanning.md) | Products with package size and photo, barcode lookup via Open Food Facts |
+| [Fill in from photos](handbuch/Photo-assistant.md) | Optional: an AI model reads the package and its best-before date, with each person's own OpenRouter key |
 | [Batches](handbuch/Batches.md) | How many packages you have and when they expire |
 | [Locations](handbuch/Locations.md) | Where the supply is kept: cellar, kitchen, garage |
 | [History](handbuch/History.md) | Taking packages out (eaten, thrown away) and who changed what |
@@ -58,7 +59,7 @@ Everything else — every page, every setting — is in the **[wiki](../../wiki)
 
 ## Privacy & security
 
-There is no telemetry and no advertising. On your own server, your data goes to nobody else; on an installation run for others, every household is kept separate and its operator's privacy policy applies. Everyone can download their data and delete their account at any time. The only outside call is the barcode lookup at Open Food Facts, which sends just the barcode with a generic identification and can be turned off. There are no passwords to leak: sign-in uses passkeys, single-use email links and an authenticator app as a backup.
+There is no telemetry and no advertising. On your own server, your data goes to nobody else; on an installation run for others, every household is kept separate and its operator's privacy policy applies. Everyone can download their data and delete their account at any time. The only outside call Holdout makes on its own is the barcode lookup at Open Food Facts, which sends just the barcode with a generic identification and can be turned off. Photos go to OpenRouter only for people who have connected their own account there. There are no passwords to leak: sign-in uses passkeys, single-use email links and an authenticator app as a backup.
 
 Every change runs through code style checks and the full test suite against SQLite and PostgreSQL before an image is built. Please report security issues privately to the maintainer instead of opening a public issue.
 

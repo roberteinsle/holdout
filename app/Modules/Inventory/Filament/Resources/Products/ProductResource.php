@@ -10,6 +10,7 @@ use App\Modules\Inventory\Filament\Resources\Products\Pages\ListProducts;
 use App\Modules\Inventory\Filament\Resources\Products\RelationManagers\BatchesRelationManager;
 use App\Modules\Inventory\Filament\Resources\Products\RelationManagers\MovementsRelationManager;
 use App\Modules\Inventory\Models\Product;
+use App\Modules\Inventory\Support\PackagePhoto;
 use App\Registries\ProductInfo;
 use App\Registries\ProductLookupRegistry;
 use App\Registries\ProductLookupUnavailable;
@@ -42,7 +43,7 @@ use Illuminate\Validation\Rules\Unique;
  */
 class ProductResource extends Resource
 {
-    /** Session key: photos from recent barcode lookups, which the form may save. */
+    /** Session key: photos from recent barcode lookups and photo readings, which the form may save. */
     private const LOOKUP_PHOTOS = 'inventory.lookup_photos';
 
     protected static ?string $model = Product::class;
@@ -116,7 +117,7 @@ class ProductResource extends Resource
                 ->disk(Product::IMAGE_DISK)
                 ->directory(Product::IMAGE_DIRECTORY)
                 ->visibility('private')
-                // Besides new uploads, only the product's own photo or one the barcode lookup just brought along.
+                // Besides new uploads, only the product's own photo or one the barcode lookup or the photo reading just brought along.
                 ->preventFilePathTampering(allowFilePathUsing: fn (string $file): bool => in_array($file, (array) session(self::LOOKUP_PHOTOS, []), true))
                 ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                 ->maxSize(5120)
@@ -228,10 +229,30 @@ class ProductResource extends Resource
         $target = Product::IMAGE_DIRECTORY.'/'.Str::uuid().'.'.pathinfo((string) $info->imagePath, PATHINFO_EXTENSION);
 
         if ($disk->exists((string) $info->imagePath) && $disk->copy((string) $info->imagePath, $target)) {
-            session()->put(self::LOOKUP_PHOTOS, array_slice([...(array) session(self::LOOKUP_PHOTOS, []), $target], -20));
-            $set('image_path', [(string) Str::uuid() => $target]);
+            $set('image_path', self::photoState($target));
             $set('image_credit', $info->imageCredit);
         }
+    }
+
+    /**
+     * Keep a photo taken for "Fill in from photos" as the product photo.
+     *
+     * @return array<string, string>|null state for the photo field
+     */
+    public static function storePhoto(string $contents): ?array
+    {
+        $jpeg = PackagePhoto::jpeg($contents, 800);
+        $target = Product::IMAGE_DIRECTORY.'/'.Str::uuid().'.jpg';
+
+        return $jpeg !== null && Storage::disk(Product::IMAGE_DISK)->put($target, $jpeg) ? self::photoState($target) : null;
+    }
+
+    /** @return array<string, string> state for the photo field; the form may save this file */
+    private static function photoState(string $path): array
+    {
+        session()->put(self::LOOKUP_PHOTOS, array_slice([...(array) session(self::LOOKUP_PHOTOS, []), $path], -20));
+
+        return [(string) Str::uuid() => $path];
     }
 
     public static function table(Table $table): Table

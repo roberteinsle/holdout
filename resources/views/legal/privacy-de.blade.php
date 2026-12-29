@@ -16,6 +16,9 @@
     <h2>Welche Daten wir verarbeiten und warum</h2>
     <ul>
         <li><strong>Konto:</strong> Name, E-Mail-Adresse, Sprache und deine Anmeldearten (öffentlicher Schlüssel deiner Passkeys, verschlüsseltes Geheimnis der Authenticator-App). Wir brauchen sie, damit du dich anmelden kannst.</li>
+        @if (config('services.openrouter.enabled'))
+            <li><strong>Ausfüllen aus Fotos (freiwillig):</strong> Wenn du dein eigenes OpenRouter-Konto verbindest, speichern wir deinen API-Schlüssel verschlüsselt, das gewählte Modell und den Zeitpunkt deiner Einwilligung. Andere in deinem Haushalt sehen das nicht.</li>
+        @endif
         <li><strong>Haushalt und Vorrat:</strong> Name und Größe des Haushalts, Produkte, Fotos, Haltbarkeitsdaten, Lagerorte, Ausrüstung, Notizen und der Verlauf mit dem Namen der Person, die etwas geändert hat. Das ist der Inhalt der App. Alle Personen in deinem Haushalt sehen diese Daten und die Namen und E-Mail-Adressen der anderen.</li>
         <li><strong>Verwaltung:</strong> Um den Dienst zu betreiben und Missbrauch zu stoppen, sehen wir Namen und E-Mail-Adressen der Konten, den Namen des Haushalts und wann er angelegt wurde. Wir können Konten sperren oder löschen. Die Verwaltung zeigt euren Vorrat nicht an.</li>
         <li><strong>Einladungen:</strong> E-Mail-Adresse und, falls angegeben, der Name der eingeladenen Person. Wir verschicken damit die Einladung.</li>
@@ -35,12 +38,18 @@
             <li><strong>Cloudflare:</strong> Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA. Alle Zugriffe laufen über das Netz von Cloudflare. Es liefert die App aus und wehrt Angriffe ab. Dabei verarbeitet Cloudflare deine IP-Adresse und technische Angaben deines Browsers, kann sie kurz protokollieren und zum Schutz vor Angriffen ein technisch notwendiges Cookie setzen. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 Buchst. f DSGVO).</li>
         @endif
         <li><strong>Open Food Facts:</strong> Wenn du einen unbekannten Barcode scannst, fragt unser Server dort nach dem Produkt. Übertragen wird nur der Barcode, keine Angabe zu dir.</li>
+        @if (config('services.openrouter.enabled'))
+            <li><strong>OpenRouter:</strong> Nur wenn du dein eigenes OpenRouter-Konto verbunden hast und „Aus Fotos ausfüllen“ benutzt. Dann sendet unser Server die dafür aufgenommenen Fotos mit deinem Schlüssel an OpenRouter, Inc. (USA) und von dort an den Anbieter des Modells, das du gewählt hast. Name, E-Mail-Adresse und Vorrat senden wir nicht mit. Wir verlangen dabei Anbieter, die Anfragen nicht speichern und nicht zum Training verwenden. Für dein Konto dort gelten die Bedingungen und die <a href="https://openrouter.ai/privacy" rel="noopener">Datenschutzerklärung von OpenRouter</a>. Rechtsgrundlage ist deine Einwilligung, auch für die Übermittlung in die USA und in das Land des Anbieters, in denen der Datenschutz schwächer sein kann als in der EU (Art. 6 Abs. 1 Buchst. a und Art. 49 Abs. 1 Buchst. a DSGVO). Du widerrufst sie, indem du den Schlüssel auf deiner Profilseite entfernst. Was bis dahin geschah, bleibt rechtmäßig.</li>
+        @endif
     </ul>
     <p>Die Anbieter für Hosting{{ Operator::get('cloudflare') ? ', Auslieferung' : '' }} und E-Mail-Versand verarbeiten die Daten nur in unserem Auftrag und nach unserer Weisung (Art. 28 DSGVO). Gelangen dabei Daten in Länder außerhalb der EU und des Europäischen Wirtschaftsraums, dann nur auf Grundlage eines Angemessenheitsbeschlusses der EU-Kommission oder der EU-Standardvertragsklauseln (Art. 45 und 46 DSGVO).</p>
 
     <h2>Wie lange wir Daten speichern</h2>
     <ul>
         <li>Konto, Haushalt und Vorrat: bis du sie löschst.</li>
+        @if (config('services.openrouter.enabled'))
+            <li>OpenRouter-Schlüssel: bis du ihn entfernst oder dein Konto löschst. Fotos zum Auslesen löschen wir gleich nach dem Auslesen, abgebrochene spätestens nach zwei Tagen. Nur das Foto der Vorderseite bleibt als Produktfoto, wenn noch keins da ist.</li>
+        @endif
         <li>Konten, deren E-Mail-Adresse nicht bestätigt wurde: {{ Cleanup::UNCONFIRMED_DAYS }} Tage.</li>
         <li>Anmeldelinks: gültig für {{ LoginToken::LIFETIME_MINUTES }} Minuten, danach werden sie spätestens am nächsten Tag gelöscht.</li>
         <li>Einladungen: gültig für {{ Invitation::LIFETIME_DAYS }} Tage, {{ Cleanup::INVITATION_DAYS }} Tage nach dem Ablauf werden sie gelöscht.</li>

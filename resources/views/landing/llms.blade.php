@@ -23,6 +23,9 @@
 - Household: number of adults and children, target days (default 14; the German BBK recommends 10), "eat soon" window, stock against target per category
 - Target amounts: (adults × need per adult + children × need per child) × target days, with the daily values per person from the stock calculator of the German Federal Office for Agriculture and Food (BLE)
 - Products and scanning: barcode lookup via Open Food Facts, product photos, package sizes in g/kg/ml/l
+@if (config('services.openrouter.enabled'))
+- Filling in from photos (optional): an AI model reads name, size, category and best-before date from photos of the package; each person connects their own OpenRouter account and pays it directly
+@endif
 - Batches: number of packages and best-before date; expired food is shown but never counted
 - Storage locations, and a history of what was added, eaten, thrown away or corrected, and by whom
 - Shopping list: what is missing per category to reach the target, to share or copy

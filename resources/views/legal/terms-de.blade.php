@@ -8,7 +8,7 @@
     <h2>Worum es geht</h2>
     <p>Diese Bedingungen gelten zwischen dir und dem Betreiber dieser Installation von Holdout:</p>
     @include('legal.contact')
-    <p>Holdout hilft dir, den privaten Notvorrat deines Haushalts zu planen und zu verwalten. Die Nutzung ist kostenlos. Es gibt keine Abos und keine kostenpflichtigen Funktionen.</p>
+    <p>Holdout hilft dir, den privaten Notvorrat deines Haushalts zu planen und zu verwalten. Die Nutzung ist kostenlos. Es gibt keine Abos und keine kostenpflichtigen Funktionen. Wenn du freiwillig dein eigenes OpenRouter-Konto verbindest, bezahlst du dessen Nutzung direkt bei OpenRouter.</p>
 
     <h2>Dein Konto</h2>
     <ul>
@@ -30,7 +30,7 @@
     </ul>
 
     <h2>Mengen und Hinweise sind Richtwerte</h2>
-    <p>Die empfohlenen Mengen beruhen auf Angaben von Behörden und sind Richtwerte. Sie berücksichtigen keine Krankheiten, Allergien oder besondere Ernährung. Produktdaten zu Barcodes stammen von Open Food Facts und können falsch sein. Prüfe deshalb Haltbarkeit und Inhalt immer am Produkt selbst. In einem Notfall gelten die Hinweise der Behörden.</p>
+    <p>Die empfohlenen Mengen beruhen auf Angaben von Behörden und sind Richtwerte. Sie berücksichtigen keine Krankheiten, Allergien oder besondere Ernährung. Produktdaten zu Barcodes stammen von Open Food Facts und können falsch sein, ebenso Angaben, die ein KI-Modell aus deinen Fotos liest. Prüfe deshalb Haltbarkeit und Inhalt immer am Produkt selbst. In einem Notfall gelten die Hinweise der Behörden.</p>
 
     <h2>Verfügbarkeit</h2>
     <p>Wir betreiben Holdout sorgfältig, können aber nicht zusagen, dass die App jederzeit erreichbar ist. Verlass dich in einem Notfall nicht auf die Webseite: Drucke die Notfallkopie aus und lade deine Daten ab und zu herunter.</p>

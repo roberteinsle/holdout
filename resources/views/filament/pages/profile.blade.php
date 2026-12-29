@@ -160,6 +160,24 @@
         @endif
     </x-filament::section>
 
+    {{-- Only when a module can read photos (PhotoReaderRegistry). --}}
+    @if ($photoReader = app(\App\Registries\PhotoReaderRegistry::class)->reader())
+        <x-filament::section>
+            <x-slot name="heading">{{ __('Fill in from photos') }}</x-slot>
+            <x-slot name="description">{{ __('Photograph a package instead of typing: an AI model fills in the form. For this you connect your own :service account.', ['service' => $photoReader->service()]) }}</x-slot>
+
+            @if ($photoReader->isReadyFor(auth()->user()))
+                <p class="mb-4 flex items-center gap-2 text-sm">
+                    <x-filament::icon icon="heroicon-o-check-circle" class="size-5 text-success-600 dark:text-success-400" />
+                    {{ __('Your account is connected.') }}
+                </p>
+            @endif
+            <x-filament::button tag="a" :href="$photoReader->setupUrl()" color="gray" icon="heroicon-o-camera">
+                {{ $photoReader->isReadyFor(auth()->user()) ? __('Change key or model') : __('Connect account') }}
+            </x-filament::button>
+        </x-filament::section>
+    @endif
+
     <x-filament::section>
         <x-slot name="heading">{{ __('Your data') }}</x-slot>
         <x-slot name="description">{{ __('Download everything Holdout stores about you and your household as a file (JSON, without the photos).') }}</x-slot>

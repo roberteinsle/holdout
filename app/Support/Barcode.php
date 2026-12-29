@@ -27,6 +27,21 @@ final class Barcode
         return str_pad($digits, 13, '0', STR_PAD_LEFT);
     }
 
+    /** Whether the last digit fits the others; catches digits misread from a photo. */
+    public static function hasValidCheckDigit(string $barcode): bool
+    {
+        if (! preg_match('/^\d{13}$/', $barcode)) {
+            return false;
+        }
+
+        $sum = 0;
+        for ($i = 0; $i < 12; $i++) {
+            $sum += (int) $barcode[$i] * ($i % 2 === 0 ? 1 : 3);
+        }
+
+        return (10 - $sum % 10) % 10 === (int) $barcode[12];
+    }
+
     /** The barcode as typed (digits only), for sources that know the short form. */
     public static function digits(?string $input): string
     {

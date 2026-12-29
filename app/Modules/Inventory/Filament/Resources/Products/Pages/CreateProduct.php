@@ -2,9 +2,12 @@
 
 namespace App\Modules\Inventory\Filament\Resources\Products\Pages;
 
+use App\Models\Category;
+use App\Modules\Inventory\Filament\Actions\ReadPhotosAction;
 use App\Modules\Inventory\Filament\Resources\Batches\BatchResource;
 use App\Modules\Inventory\Filament\Resources\Products\ProductResource;
 use App\Modules\Inventory\Models\Product;
+use App\Registries\PhotoReading;
 use App\Support\Barcode;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Toggle;
@@ -58,6 +61,64 @@ class CreateProduct extends CreateRecord
             $this->data['add_batch'] = true;
             $this->form->callAfterStateUpdated('data.barcode');
         }
+    }
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            ReadPhotosAction::make(
+                __('Take the front first, then the size and the best-before date if they are printed elsewhere.'),
+                fn (PhotoReading $reading, array $photos): array => $this->fillFromPhotos($reading, $photos),
+            ),
+        ];
+    }
+
+    /**
+     * Only empty fields are filled, so nothing typed or looked up is lost.
+     *
+     * @param  list<string>  $photos
+     * @return array{filled: list<string>, missing: list<string>}
+     */
+    private function fillFromPhotos(PhotoReading $reading, array $photos): array
+    {
+        $filled = $missing = [];
+        $fill = function (string $field, string $label, mixed $value) use (&$filled, &$missing): bool {
+            if (filled(data_get($this->data, $field))) {
+                return false;
+            }
+            if ($value === null) {
+                $missing[] = $label;
+
+                return false;
+            }
+            data_set($this->data, $field, $value);
+            $filled[] = $label;
+
+            return true;
+        };
+
+        $fill('name', __('Name'), $reading->name);
+        $fill('brand', __('Brand'), $reading->brand);
+        $fill('category_id', __('Category'), $reading->categoryKey === null ? null : Category::query()->where('key', $reading->categoryKey)->value('id'));
+        if ($fill('package_value', __('Package size'), $reading->packageValue)) {
+            $this->data['package_unit'] = $reading->packageUnit;
+        }
+        $fill('batch.best_before', __('Best before'), $reading->bestBefore);
+        if (filled(data_get($this->data, 'batch.best_before'))) {
+            $this->data['add_batch'] = true;
+        }
+        // Optional, so not worth a mention when it is not in the picture.
+        if ($reading->barcode !== null) {
+            $fill('barcode', __('Barcode'), $reading->barcode);
+        }
+        // The upload order says nothing: the photos arrive as they finish uploading.
+        $front = $photos[$reading->frontPhoto ?? -1] ?? null;
+        if ($front !== null && blank($this->data['image_path'] ?? null) && ($photo = ProductResource::storePhoto($front)) !== null) {
+            $this->data['image_path'] = $photo;
+            $filled[] = __('Photo');
+        }
+
+        return ['filled' => $filled, 'missing' => $missing];
     }
 
     /** household_id is not mass assignable; set it from the current person. */

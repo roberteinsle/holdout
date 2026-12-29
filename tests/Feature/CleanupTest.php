@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\LoginToken;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Features\SupportFileUploads\FileUploadConfiguration;
 use Tests\TestCase;
 
 class CleanupTest extends TestCase
@@ -50,5 +51,18 @@ class CleanupTest extends TestCase
         $this->assertSame(['open@example.com', 'recent@example.com'], $user->household->invitations()->orderBy('email')->pluck('email')->all());
         $this->assertDatabaseMissing('login_tokens', ['token_hash' => 'expired']);
         $this->assertDatabaseCount('login_tokens', 1);
+    }
+
+    public function test_abandoned_uploads_go_after_a_day(): void
+    {
+        $storage = FileUploadConfiguration::storage();
+        $storage->put(FileUploadConfiguration::path('old.jpg'), 'x');
+        $storage->put(FileUploadConfiguration::path('new.jpg'), 'x');
+        touch($storage->path(FileUploadConfiguration::path('old.jpg')), now()->subDays(2)->timestamp);
+
+        $this->artisan('holdout:cleanup')->assertSuccessful();
+
+        $storage->assertMissing(FileUploadConfiguration::path('old.jpg'));
+        $storage->assertExists(FileUploadConfiguration::path('new.jpg'));
     }
 }

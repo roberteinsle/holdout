@@ -8,7 +8,7 @@
     <h2>What this is about</h2>
     <p>These terms apply between you and the operator of this Holdout installation:</p>
     @include('legal.contact')
-    <p>Holdout helps you plan and manage your household's private emergency supply. It is free of charge. There are no subscriptions and no paid features.</p>
+    <p>Holdout helps you plan and manage your household's private emergency supply. It is free of charge. There are no subscriptions and no paid features. If you choose to connect your own OpenRouter account, you pay for its use directly to OpenRouter.</p>
 
     <h2>Your account</h2>
     <ul>
@@ -30,7 +30,7 @@
     </ul>
 
     <h2>Amounts and advice are guide values</h2>
-    <p>The recommended amounts are based on figures from public authorities and are guide values. They do not take illnesses, allergies or special diets into account. Product data for barcodes comes from Open Food Facts and can be wrong. Always check the best-before date and the contents on the product itself. In an emergency, follow the instructions of the authorities.</p>
+    <p>The recommended amounts are based on figures from public authorities and are guide values. They do not take illnesses, allergies or special diets into account. Product data for barcodes comes from Open Food Facts and can be wrong, and so can details that an AI model reads from your photos. Always check the best-before date and the contents on the product itself. In an emergency, follow the instructions of the authorities.</p>
 
     <h2>Availability</h2>
     <p>We run Holdout with care but cannot promise that the app is available at all times. Do not rely on the website in an emergency: print the emergency copy and download your data from time to time.</p>

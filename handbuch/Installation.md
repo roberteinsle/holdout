@@ -36,6 +36,8 @@ Product photos are stored on the `app-storage` volume. The database is not part 
 | `HOLDOUT_ADMIN_EMAIL` | no | Email address of the account that may open the [admin area](Administration.md); several separated by commas |
 | `HOLDOUT_SOURCE_URL` | no | Link to your copy of the source code; shown on the landing page and added to the identification Holdout sends to Open Food Facts |
 
+Optional setting for [filling in from photos](Photo-assistant.md): `OPENROUTER_ENABLED=false` turns it off for everyone. The installation needs no key; every person uses their own.
+
 Optional settings for the barcode lookup: `OPENFOODFACTS_ENABLED=false` turns it off; `OPENFOODFACTS_TIMEOUT` (default 5) and `OPENFOODFACTS_IMAGE_TIMEOUT` (default 15) are the waiting times in seconds.
 
 ## Setup in Coolify
