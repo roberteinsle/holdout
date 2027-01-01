@@ -40,9 +40,10 @@ Every address in `HOLDOUT_ADMIN_EMAIL` gets an email with the person's name and 
 | **Send invitation** | The person gets a link by email, in the language they used. It is valid for 7 days and works once. With it they create their account and household. |
 | **Resend** | Sends a new link for another 7 days. The old one stops working. |
 | **Decline** | The person is not told. A link that was already sent stops working. Until the request is deleted, you can still change your mind. |
+| **Delete** | Removes the request right away, after a confirmation. A link that was already sent stops working, and the same address can ask again immediately. An existing account stays. |
 
 - A request disappears as soon as the account exists. Declined requests, and invitations nobody used, are deleted after 30 days.
-- Asking again with the same address changes nothing while the first request is waiting for your answer, invited or declined. If the address is not confirmed yet, a new request replaces the first and sends a new link. Someone who already has an account gets a sign-in link instead. The page always gives the same answer.
+- Asking again with the same address changes nothing while the first request is waiting for your answer, invited or declined. If the address is not confirmed yet, a new request replaces the first and sends a new link, so there is nothing to delete. Someone who already has an account gets a sign-in link instead. The page always gives the same answer.
 - Requests are limited to 5 per minute and 10 per day per IP address, 5 per hour and 10 per day per email address and 30 per hour in total. A hidden form field catches simple bots.
 
 ## Legal

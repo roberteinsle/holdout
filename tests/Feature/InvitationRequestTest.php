@@ -243,6 +243,32 @@ class InvitationRequestTest extends TestCase
         Mail::assertQueued(RegistrationInvitationMail::class, 1);
     }
 
+    public function test_after_deleting_a_request_the_address_can_ask_again_right_away(): void
+    {
+        $token = $this->invitedToken();
+        $account = User::factory()->owner()->create();
+        // Use up the limit per address.
+        for ($i = 0; $i < 4; $i++) {
+            $this->ask()->assertRedirect();
+        }
+        $this->travel(2)->minutes();
+        $this->ask()->assertTooManyRequests();
+
+        $this->decide('deleteRequest', InvitationRequest::query()->sole());
+
+        $this->assertDatabaseCount('invitation_requests', 0);
+        $this->assertModelExists($account);
+        $this->get("/register/{$token}")->assertSee('This invitation no longer works');
+        $this->askAndConfirm();
+        $this->assertSame(RequestStatus::Open, InvitationRequest::query()->sole()->status());
+
+        // Declined ones, too.
+        $this->decide('decline', InvitationRequest::query()->sole());
+        $this->decide('deleteRequest', InvitationRequest::query()->sole());
+        $this->askAndConfirm();
+        $this->assertSame(RequestStatus::Open, InvitationRequest::query()->sole()->status());
+    }
+
     public function test_asking_twice_keeps_the_first_request(): void
     {
         $this->askAndConfirm();
