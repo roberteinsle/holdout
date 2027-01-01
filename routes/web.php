@@ -55,6 +55,14 @@ Route::middleware('guest')->group(function () {
         ->middleware('throttle:invitation-request')
         ->name('invitation-request.store');
     Route::get('/invitation-request/sent', [InvitationRequestController::class, 'sent'])->name('invitation-request.sent');
+    Route::get('/invitation-request/confirm/{token}', [InvitationRequestController::class, 'confirm'])
+        ->where('token', '[A-Za-z0-9]{64}')
+        ->name('invitation-request.confirm');
+    Route::post('/invitation-request/confirm/{token}', [InvitationRequestController::class, 'storeConfirmation'])
+        ->where('token', '[A-Za-z0-9]{64}')
+        ->middleware('throttle:token')
+        ->name('invitation-request.confirm.store');
+    Route::get('/invitation-request/confirmed', [InvitationRequestController::class, 'confirmed'])->name('invitation-request.confirmed');
 
     Route::get('/invitations/{token}', [InvitationController::class, 'show'])
         ->where('token', '[A-Za-z0-9]{64}')

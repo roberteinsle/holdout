@@ -62,15 +62,17 @@ class CleanupTest extends TestCase
             'unused' => ['expires_at' => now()->subDays(31)],
             'invited' => ['expires_at' => now()->addDay()],
             'open' => ['created_at' => now()->subYear()],
+            'unconfirmed' => ['confirmed_at' => null, 'created_at' => now()->subDays(8)],
+            'unconfirmed-new' => ['confirmed_at' => null],
         ] as $name => $state) {
             (new InvitationRequest)->forceFill([
-                'first_name' => $name, 'last_name' => 'Miller', 'email' => "{$name}@example.com", 'message' => 'Hi', 'locale' => 'en', ...$state,
+                'first_name' => $name, 'last_name' => 'Miller', 'email' => "{$name}@example.com", 'message' => 'Hi', 'locale' => 'en', 'confirmed_at' => now(), ...$state,
             ])->save();
         }
 
         $this->artisan('holdout:cleanup')->assertSuccessful();
 
-        $this->assertSame(['declined-recently', 'invited', 'open'], InvitationRequest::query()->orderBy('first_name')->pluck('first_name')->all());
+        $this->assertSame(['declined-recently', 'invited', 'open', 'unconfirmed-new'], InvitationRequest::query()->orderBy('first_name')->pluck('first_name')->all());
     }
 
     public function test_abandoned_uploads_go_after_a_day(): void

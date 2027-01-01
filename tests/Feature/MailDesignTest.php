@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Mail\ConfirmInvitationRequestMail;
 use App\Mail\InvitationMail;
 use App\Mail\InvitationRequestedMail;
+use App\Mail\InvitationRequestReceivedMail;
 use App\Mail\MagicLinkMail;
 use App\Mail\RegistrationInvitationMail;
 use App\Models\Invitation;
@@ -31,7 +33,9 @@ class MailDesignTest extends TestCase
         return [
             new MagicLinkMail($owner, 'https://holdout.test/login/link/token'),
             new InvitationMail($invitation, 'https://holdout.test/invitations/token'),
+            new ConfirmInvitationRequestMail('Alex', 'https://holdout.test/invitation-request/confirm/token'),
             new InvitationRequestedMail('Alex Miller', 'https://holdout.test/verwaltung/requests'),
+            new InvitationRequestReceivedMail('Alex', 'Example Operator'),
             new RegistrationInvitationMail('Alex', 'https://holdout.test/register/token'),
         ];
     }
@@ -45,7 +49,11 @@ class MailDesignTest extends TestCase
             preg_match_all('/#[0-9a-f]{3,6}\b/i', $html, $colours);
 
             $this->assertSame([], array_values(array_diff(array_map(strtoupper(...), array_unique($colours[0])), $palette)));
-            $this->assertMatchesRegularExpression('/class="button button-primary"[^>]*background-color: '.Palette::filament()['primary'][600].'/i', $html);
+
+            // The thank-you email has nothing to click.
+            if (! $mail instanceof InvitationRequestReceivedMail) {
+                $this->assertMatchesRegularExpression('/class="button button-primary"[^>]*background-color: '.Palette::filament()['primary'][600].'/i', $html);
+            }
         }
     }
 

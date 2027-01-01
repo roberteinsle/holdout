@@ -1,6 +1,7 @@
 @php
     use App\Console\Commands\Cleanup;
     use App\Models\Invitation;
+    use App\Models\InvitationRequest;
     use App\Models\LoginToken;
     use App\Support\Operator;
     use App\Support\Registration;
@@ -24,7 +25,7 @@
         <li><strong>Administration:</strong> to run the service and stop abuse, we see the names and email addresses of the accounts, the name of the household and when it was created. We can block or delete accounts. The administration does not show your supply.</li>
         <li><strong>Invitations:</strong> email address and, if given, the name of the invited person. We use them to send the invitation.</li>
         @if (Registration::isPublic())
-            <li><strong>Request for an invitation:</strong> first name, last name, email address, your answer to how you know us, the language and, if you give it, your phone number. We use them to decide whether we send you an invitation and to get back to you with questions.</li>
+            <li><strong>Request for an invitation:</strong> first name, last name, email address, your answer to how you know us, the language and, if you give it, your phone number. You first confirm your email address with a link; only then do we receive the request. We use them to decide whether we send you an invitation and to get back to you with questions.</li>
         @endif
         <li><strong>Technical data:</strong> IP address, browser identification and time of access, in your session and, when an error occurs, in the server's error log. We need them to deliver the app, find errors and prevent abuse such as mass registrations.</li>
     </ul>
@@ -58,7 +59,7 @@
         <li>Sign-in links: valid for {{ LoginToken::LIFETIME_MINUTES }} minutes, then deleted by the next day at the latest.</li>
         <li>Invitations: valid for {{ Invitation::LIFETIME_DAYS }} days, deleted {{ Cleanup::INVITATION_DAYS }} days after they expire.</li>
         @if (Registration::isPublic())
-            <li>Requests for an invitation: until we have decided. We delete declined requests after {{ Cleanup::REQUEST_DAYS }} days, accepted ones as soon as your account exists, and unused ones {{ Cleanup::REQUEST_DAYS }} days after the invitation expired.</li>
+            <li>Requests for an invitation: {{ InvitationRequest::CONFIRMATION_DAYS }} days if the email address is not confirmed, otherwise until we have decided. We delete declined requests after {{ Cleanup::REQUEST_DAYS }} days, accepted ones as soon as your account exists, and unused ones {{ Cleanup::REQUEST_DAYS }} days after the invitation expired.</li>
         @endif
         <li>Sessions: until shortly after they expire.</li>
         <li>Server logs: we do not log visits with IP addresses. Error messages can contain an IP address. They are overwritten once the log reaches its maximum size and deleted with every update of the app.</li>

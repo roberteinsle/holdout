@@ -1,6 +1,7 @@
 @php
     use App\Console\Commands\Cleanup;
     use App\Models\Invitation;
+    use App\Models\InvitationRequest;
     use App\Models\LoginToken;
     use App\Support\Operator;
     use App\Support\Registration;
@@ -24,7 +25,7 @@
         <li><strong>Verwaltung:</strong> Um den Dienst zu betreiben und Missbrauch zu stoppen, sehen wir Namen und E-Mail-Adressen der Konten, den Namen des Haushalts und wann er angelegt wurde. Wir können Konten sperren oder löschen. Die Verwaltung zeigt euren Vorrat nicht an.</li>
         <li><strong>Einladungen:</strong> E-Mail-Adresse und, falls angegeben, der Name der eingeladenen Person. Wir verschicken damit die Einladung.</li>
         @if (Registration::isPublic())
-            <li><strong>Anfrage für eine Einladung:</strong> Vorname, Nachname, E-Mail-Adresse, deine Antwort auf die Frage, woher du uns kennst, die Sprache und, wenn du sie angibst, deine Telefonnummer. Wir entscheiden damit, ob wir dir eine Einladung schicken, und melden uns bei Rückfragen.</li>
+            <li><strong>Anfrage für eine Einladung:</strong> Vorname, Nachname, E-Mail-Adresse, deine Antwort auf die Frage, woher du uns kennst, die Sprache und, wenn du sie angibst, deine Telefonnummer. Zuerst bestätigst du über einen Link deine E-Mail-Adresse, erst dann bekommen wir die Anfrage. Wir entscheiden damit, ob wir dir eine Einladung schicken, und melden uns bei Rückfragen.</li>
         @endif
         <li><strong>Technische Daten:</strong> IP-Adresse, Browserkennung und Zeitpunkt des Zugriffs, in deiner Sitzung und, wenn ein Fehler auftritt, im Fehlerprotokoll des Servers. Wir brauchen sie, um die App auszuliefern, Fehler zu finden und Missbrauch abzuwehren, zum Beispiel massenhafte Registrierungen.</li>
     </ul>
@@ -58,7 +59,7 @@
         <li>Anmeldelinks: gültig für {{ LoginToken::LIFETIME_MINUTES }} Minuten, danach werden sie spätestens am nächsten Tag gelöscht.</li>
         <li>Einladungen: gültig für {{ Invitation::LIFETIME_DAYS }} Tage, {{ Cleanup::INVITATION_DAYS }} Tage nach dem Ablauf werden sie gelöscht.</li>
         @if (Registration::isPublic())
-            <li>Anfragen für eine Einladung: bis wir entschieden haben. Abgelehnte Anfragen löschen wir nach {{ Cleanup::REQUEST_DAYS }} Tagen, angenommene, sobald dein Konto besteht, und nicht genutzte {{ Cleanup::REQUEST_DAYS }} Tage nach Ablauf der Einladung.</li>
+            <li>Anfragen für eine Einladung: ohne Bestätigung der E-Mail-Adresse {{ InvitationRequest::CONFIRMATION_DAYS }} Tage, sonst bis wir entschieden haben. Abgelehnte Anfragen löschen wir nach {{ Cleanup::REQUEST_DAYS }} Tagen, angenommene, sobald dein Konto besteht, und nicht genutzte {{ Cleanup::REQUEST_DAYS }} Tage nach Ablauf der Einladung.</li>
         @endif
         <li>Sitzungen: bis kurz nach ihrem Ablauf.</li>
         <li>Serverprotokolle: Wir protokollieren Zugriffe nicht mit IP-Adressen. Fehlermeldungen können eine IP-Adresse enthalten. Sie werden überschrieben, sobald das Protokoll seine Höchstgröße erreicht, und bei jeder Aktualisierung der App gelöscht.</li>

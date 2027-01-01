@@ -31,7 +31,7 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   their supply: modules must not register anything there. Blocking = `blocked_at` on households/users, enforced on every request by
   `SignOutBlocked` (web group and both panels). Who can register on a public installation is chosen there (`RegistrationMode` in the `settings` table: open, invitation = default, closed): `Registration::isPublic()` = public
   installation (landing page, cleanup), `isOpenToEveryone()`, `takesRequests()` (by invitation, needs an admin address). By invitation: `/invitation-request` stores an `InvitationRequest` (separate from a
-  household's `Invitation`), the admin sends or declines at `/verwaltung/requests`, `/register/{token}` creates the household and deletes the request. No other way may create an account. The email to the admin carries only the name.
+  household's `Invitation`), the person confirms their address (`confirmed_at`; hidden from the admin until then, 7 days), the admin sends or declines at `/verwaltung/requests`, `/register/{token}` creates the household and deletes the request. No other way may create an account. The email to the admin carries only the name.
 - Deleting: accounts and households on the Profile page (recent sign-in needed); `DeleteHousehold` goes through the
   `HouseholdDataRegistry`, `User::deleted` ends sessions. Sign out before deleting the own account (logout saves the user).
 - In an emergency only offline processes count (printout, offline copy on phones); the live app is for managing

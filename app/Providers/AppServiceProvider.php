@@ -94,7 +94,7 @@ class AppServiceProvider extends ServiceProvider
             Limit::perHour(100)->by('all'),
         ]);
 
-        // Asking for an invitation: every request stores personal data and sends the admin an email.
+        // Asking for an invitation: every request stores personal data and sends an email to an address nobody has confirmed yet.
         RateLimiter::for('invitation-request', fn (Request $request) => [
             Limit::perMinute(5)->by('ip:'.$request->ip()),
             Limit::perDay(10)->by('ip-day:'.$request->ip()),

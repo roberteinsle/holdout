@@ -9,6 +9,7 @@ use App\Models\LoginToken;
 use App\Models\User;
 use App\Support\Registration;
 use Illuminate\Console\Command;
+use Illuminate\Database\Eloquent\Builder;
 use Livewire\Features\SupportFileUploads\FileUploadConfiguration;
 
 /** Runs daily (routes/console.php) and removes personal data nobody needs any more. */
@@ -42,9 +43,11 @@ class Cleanup extends Command
         $links = LoginToken::query()->where('expires_at', '<=', now())->delete();
         $invitations = Invitation::query()->where('expires_at', '<', now()->subDays(self::INVITATION_DAYS))->delete();
 
-        // Declined, or invited but never used.
+        // Address never confirmed, declined, or invited but never used.
+        $unconfirmedSince = now()->subDays(InvitationRequest::CONFIRMATION_DAYS);
         $requests = InvitationRequest::query()
-            ->where('rejected_at', '<', now()->subDays(self::REQUEST_DAYS))
+            ->where(fn (Builder $query) => $query->whereNull('confirmed_at')->where('created_at', '<', $unconfirmedSince))
+            ->orWhere('rejected_at', '<', now()->subDays(self::REQUEST_DAYS))
             ->orWhere('expires_at', '<', now()->subDays(self::REQUEST_DAYS))
             ->delete();
 
