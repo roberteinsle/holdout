@@ -85,3 +85,13 @@ html:not(.dark) .fi-ta-ctn {
     .fi-ta-cell:has(.fi-ta-actions) { @apply p-0; }
     .fi-ta-cell .fi-ta-text:not(.fi-ta-text-has-badges) :is(.fi-ta-text-item, .fi-ta-text-description) { @apply whitespace-normal; }
 }
+
+/* "Leave without saving?" (partials/unsaved-changes), looks like Filament's dialogs. */
+.hd-dialog {
+    @apply m-auto w-[calc(100%-2rem)] max-w-md rounded-xl bg-white p-6 text-gray-950 shadow-xl ring-1 ring-gray-950/5 backdrop:bg-gray-950/50 dark:bg-gray-900 dark:text-white dark:ring-white/10 dark:backdrop:bg-gray-950/75;
+
+    h2 { @apply text-base font-semibold; }
+    p { @apply mt-2 text-sm text-gray-500 dark:text-gray-400; }
+    form { @apply mt-6 flex flex-wrap justify-end gap-3; }
+    .fi-btn { @apply min-h-11; }
+}

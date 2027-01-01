@@ -11,6 +11,7 @@ use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
+use Filament\Pages\Concerns\HasUnsavedDataChangesAlert;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\EmbeddedSchema;
@@ -27,6 +28,8 @@ use Illuminate\Validation\ValidationException;
  */
 class PhotoAssistant extends Page
 {
+    use HasUnsavedDataChangesAlert;
+
     protected static bool $shouldRegisterNavigation = false;
 
     protected static ?string $slug = 'photo-assistant';

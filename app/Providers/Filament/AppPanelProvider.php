@@ -53,6 +53,9 @@ class AppPanelProvider extends PanelProvider
             ->renderHook(PanelsRenderHook::BODY_END, fn (): string => auth()->check() ? view('partials.tab-bar', ['tabs' => TabBar::items()])->render() : '')
             // Passkeys on the profile page.
             ->renderHook(PanelsRenderHook::BODY_END, fn (): string => Blade::render("@vite('resources/js/passkeys.js')"))
+            // Warn before unsaved entries are lost: Filament on reload and close, our dialog on links (iPhones only know the latter).
+            ->unsavedChangesAlerts()
+            ->renderHook(PanelsRenderHook::BODY_END, fn (): string => auth()->check() ? view('partials.unsaved-changes')->render() : '')
             ->viteTheme('resources/css/filament/app/theme.css')
             ->colors(Palette::filament())
             ->defaultAvatarProvider(InitialsAvatarProvider::class)

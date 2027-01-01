@@ -11,6 +11,7 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
+use Filament\Pages\Concerns\HasUnsavedDataChangesAlert;
 use Filament\Pages\Page;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Collection;
@@ -25,6 +26,8 @@ use Livewire\Attributes\Url;
  */
 class Profile extends Page
 {
+    use HasUnsavedDataChangesAlert;
+
     protected string $view = 'filament.pages.profile';
 
     protected static bool $shouldRegisterNavigation = false;
@@ -86,6 +89,7 @@ class Profile extends Page
 
         $user->update(['name' => $data['name'], 'locale' => $data['locale']]);
 
+        $this->rememberData();
         Notification::make()->title(__('Saved.'))->success()->send();
 
         if ($user->wasChanged('locale')) {

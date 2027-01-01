@@ -41,7 +41,11 @@ class UsersTable
 
                         Notification::make()->title(__('Saved.'))->success()->send();
                     }),
-                DeleteAction::make()->label(__('Remove')),
+                DeleteAction::make()
+                    ->label(__('Remove'))
+                    ->modalHeading(fn (User $record): string => __('Remove :name?', ['name' => $record->name]))
+                    ->modalDescription(fn (User $record): string => __('The account of :name (:email) and its sign-in methods are deleted right away. The supply stays with the household; entries in the history lose the name. This cannot be undone.', ['name' => $record->name, 'email' => $record->email]))
+                    ->modalSubmitActionLabel(__('Remove and delete account')),
             ]);
     }
 }

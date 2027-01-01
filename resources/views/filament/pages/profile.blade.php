@@ -54,9 +54,11 @@
         <x-slot name="heading">{{ __('Add a passkey') }}</x-slot>
         <x-slot name="description">{{ __('Give it a name so you can recognise the device later.') }}</x-slot>
 
+        <label for="passkey-name" class="mb-1 block text-sm font-medium">{{ __('Name of the device') }}</label>
         <form x-on:submit.prevent="add" class="flex flex-col gap-3 sm:flex-row">
             <x-filament::input.wrapper class="flex-1">
                 <x-filament::input
+                    id="passkey-name"
                     type="text"
                     x-model="name"
                     required
@@ -141,10 +143,11 @@
                 {{ __('Cannot scan? Enter this key instead:') }}
                 <span class="font-mono text-gray-950 select-all dark:text-white">{{ $totpSecretForDisplay }}</span>
             </p>
+            <label for="totp-code" class="mb-1 block text-sm font-medium">{{ __('6-digit code') }}</label>
             <form wire:submit="confirmTotpSetup" class="flex flex-col gap-3 sm:flex-row sm:items-start">
                 <div class="flex-1">
                     <x-filament::input.wrapper :valid="! $errors->has('totpCode')">
-                        <x-filament::input type="text" wire:model="totpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required :placeholder="__('6-digit code')" />
+                        <x-filament::input id="totp-code" type="text" wire:model="totpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required :placeholder="__('e.g. 123456')" />
                     </x-filament::input.wrapper>
                     @error('totpCode')
                         <p class="mt-2 text-sm text-danger-600 dark:text-danger-400">{{ $message }}</p>

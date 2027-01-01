@@ -25,6 +25,7 @@ The connection is personal: others in your household neither see nor use it. Eac
 | Add product | up to 3: the front first, then size and best-before date if they are printed elsewhere | name, brand, category, package size, best-before date, barcode |
 | Add batch | the best-before date, close and sharp | best-before date |
 
+- While the photos are read, the dialog says so; this can take a moment.
 - Only **empty** fields are filled in. What you typed, or what the barcode lookup found, stays.
 - The photo of the front becomes the product photo if there is none yet.
 - If only month and year are printed, the last day of that month is used.

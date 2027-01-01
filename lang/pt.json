@@ -904,5 +904,18 @@
     "If you have already confirmed your address, there is nothing left to do. Otherwise, please send your request again.": "Se já confirmaste o teu endereço, não tens de fazer mais nada. Caso contrário, envia o pedido novamente.",
     "Delete the request by :name?": "Eliminar o pedido de :name?",
     "The request is gone for good, and a link that was already sent stops working. :email can ask for an invitation again right away. An existing account stays.": "O pedido é eliminado definitivamente e uma ligação já enviada deixa de funcionar. :email pode pedir logo um novo convite. Uma conta existente mantém-se.",
-    "Request deleted.": "Pedido eliminado."
+    "Request deleted.": "Pedido eliminado.",
+    "One moment …": "Um momento …",
+    "Sending …": "A enviar …",
+    "Leave without saving?": "Sair sem guardar?",
+    "What you entered on this page is not saved yet and will be lost.": "O que introduziu nesta página ainda não foi guardado e será perdido.",
+    "Keep editing": "Continuar a editar",
+    "Leave without saving": "Sair sem guardar",
+    "Photos are being read. This can take a moment …": "As fotos estão a ser lidas. Pode demorar um momento …",
+    "Remove :name?": "Remover :name?",
+    "The account of :name (:email) and its sign-in methods are deleted right away. The supply stays with the household; entries in the history lose the name. This cannot be undone.": "A conta de :name (:email) e os seus métodos de início de sessão são eliminados de imediato. O stock fica no agregado; o nome deixa de aparecer no histórico. Não é possível anular.",
+    "Remove and delete account": "Remover e eliminar conta",
+    "Name of the device": "Nome do dispositivo",
+    "e.g. 123456": "p. ex. 123456",
+    "Number under the barcode": "Número por baixo do código de barras"
 }
