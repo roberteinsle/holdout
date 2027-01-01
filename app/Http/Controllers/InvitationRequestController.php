@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Actions\SendMagicLink;
 use App\Enums\RequestStatus;
+use App\Mail\ConfirmInvitationRequestMail;
 use App\Mail\InvitationRequestedMail;
+use App\Mail\InvitationRequestReceivedMail;
 use App\Models\InvitationRequest;
 use App\Models\User;
 use App\Rules\PlainName;
@@ -18,7 +20,10 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
-/** Visitors of a public installation ask for an invitation; the admin answers in the admin area. */
+/**
+ * Visitors of a public installation ask for an invitation. They confirm their email address first; only then the
+ * admin is told and answers in the admin area.
+ */
 class InvitationRequestController extends Controller
 {
     public function show(): View|RedirectResponse
@@ -27,7 +32,7 @@ class InvitationRequestController extends Controller
             return redirect()->route('login');
         }
 
-        return view('invitation-requests.create', ['operator' => Operator::get('name')]);
+        return view('invitation-requests.create', ['operator' => $this->operator()]);
     }
 
     public function store(Request $request, SendMagicLink $sendMagicLink): RedirectResponse
@@ -61,22 +66,25 @@ class InvitationRequestController extends Controller
             return $answer;
         }
 
-        $new = Cache::lock('holdout:invitation-request', 10)->block(5, function () use ($data, $request): bool {
+        $unconfirmed = Cache::lock('holdout:invitation-request', 10)->block(5, function () use ($data, $request): ?InvitationRequest {
             $earlier = InvitationRequest::query()->where('email', $data['email'])->first();
 
-            // Waiting, invited or declined: asking again changes nothing. After an expired invitation it starts over.
-            if ($earlier !== null && $earlier->status() !== RequestStatus::Expired) {
-                return false;
+            // Waiting, invited or declined: asking again changes nothing. Not confirmed yet (perhaps the email got
+            // lost) or an expired invitation: it starts over.
+            if ($earlier !== null && ! in_array($earlier->status(), [RequestStatus::Unconfirmed, RequestStatus::Expired], true)) {
+                return null;
             }
 
             $earlier?->delete();
-            InvitationRequest::query()->create([...$data, 'locale' => Locales::fromBrowser($request)]);
 
-            return true;
+            return InvitationRequest::query()->create([...$data, 'locale' => Locales::fromBrowser($request)]);
         });
 
-        if ($new) {
-            $this->tellAdmins("{$data['first_name']} {$data['last_name']}");
+        if ($unconfirmed !== null) {
+            Mail::to($unconfirmed->email)->queue(
+                (new ConfirmInvitationRequestMail($unconfirmed->first_name, MailLink::to('invitation-request.confirm', $unconfirmed->askForConfirmation())))
+                    ->locale($unconfirmed->locale)
+            );
         }
 
         return $answer;
@@ -85,6 +93,38 @@ class InvitationRequestController extends Controller
     public function sent(): View
     {
         return view('invitation-requests.sent');
+    }
+
+    /** Opening the link only shows a button, so mail scanners that prefetch links confirm nothing. */
+    public function confirm(string $token): View
+    {
+        return view('invitation-requests.confirm', ['token' => $token, 'request' => InvitationRequest::findUnconfirmed($token)]);
+    }
+
+    public function storeConfirmation(string $token): RedirectResponse
+    {
+        $request = InvitationRequest::findUnconfirmed($token);
+
+        if ($request === null || ! $request->confirm()) {
+            return redirect()->route('invitation-request.confirm', $token);
+        }
+
+        $this->tellAdmins($request->name());
+        Mail::to($request->email)->queue(
+            (new InvitationRequestReceivedMail($request->first_name, $this->operator()))->locale($request->locale)
+        );
+
+        return redirect()->route('invitation-request.confirmed');
+    }
+
+    public function confirmed(): View
+    {
+        return view('invitation-requests.confirmed', ['operator' => $this->operator()]);
+    }
+
+    private function operator(): string
+    {
+        return Operator::get('name') ?? (string) config('app.name');
     }
 
     private function tellAdmins(string $name): void

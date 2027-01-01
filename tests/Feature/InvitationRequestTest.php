@@ -6,8 +6,11 @@ use App\Enums\MemberType;
 use App\Enums\RegistrationMode;
 use App\Enums\RequestStatus;
 use App\Enums\Role;
+use App\Filament\Admin\Resources\InvitationRequests\InvitationRequestResource;
 use App\Filament\Admin\Resources\InvitationRequests\Pages\ListInvitationRequests;
+use App\Mail\ConfirmInvitationRequestMail;
 use App\Mail\InvitationRequestedMail;
+use App\Mail\InvitationRequestReceivedMail;
 use App\Mail\MagicLinkMail;
 use App\Mail\RegistrationInvitationMail;
 use App\Models\Invitation;
@@ -54,6 +57,17 @@ class InvitationRequestTest extends TestCase
         ]);
     }
 
+    private function confirmationToken(): string
+    {
+        return basename((string) parse_url(Mail::queued(ConfirmInvitationRequestMail::class)->last()->url, PHP_URL_PATH));
+    }
+
+    private function askAndConfirm(): void
+    {
+        $this->ask();
+        $this->post('/invitation-request/confirm/'.$this->confirmationToken())->assertRedirect(route('invitation-request.confirmed'));
+    }
+
     private function decide(string $action, InvitationRequest $request): void
     {
         $this->actingAs($this->admin);
@@ -67,7 +81,7 @@ class InvitationRequestTest extends TestCase
 
     private function invitedToken(): string
     {
-        $this->ask();
+        $this->askAndConfirm();
         $this->decide('sendInvitation', InvitationRequest::query()->sole());
 
         return $this->lastToken();
@@ -85,22 +99,79 @@ class InvitationRequestTest extends TestCase
         $this->get('/login')->assertOk()->assertSee(route('invitation-request'));
     }
 
-    public function test_a_request_reaches_the_admin_but_creates_no_account(): void
+    public function test_the_admin_hears_about_a_request_only_after_the_address_is_confirmed(): void
     {
         $this->ask(['phone' => '0123 456'])->assertRedirect(route('invitation-request.sent'));
-        $this->get(route('invitation-request.sent'))->assertOk();
+        $this->get(route('invitation-request.sent'))->assertOk()->assertSee('Please confirm your email address');
 
         $request = InvitationRequest::query()->sole();
-        $this->assertSame(['sam@example.com', '0123 456', RequestStatus::Open], [$request->email, $request->phone, $request->status()]);
+        $this->assertSame(['sam@example.com', '0123 456', RequestStatus::Unconfirmed], [$request->email, $request->phone, $request->status()]);
+        Mail::assertQueued(ConfirmInvitationRequestMail::class, fn (ConfirmInvitationRequestMail $mail): bool => $mail->hasTo('sam@example.com'));
+        Mail::assertQueuedCount(1);
+        $this->assertSame(0, InvitationRequestResource::getEloquentQuery()->count());
+        $this->assertNull(InvitationRequestResource::getNavigationBadge());
+
+        // Opening the link (mail scanners do that, too) confirms nothing yet.
+        $url = '/invitation-request/confirm/'.$this->confirmationToken();
+        $this->get($url)->assertOk()->assertSee('Sam Miller');
+        Mail::assertQueuedCount(1);
+
+        $this->post($url)->assertRedirect(route('invitation-request.confirmed'));
+        $this->get(route('invitation-request.confirmed'))->assertOk()->assertSee('as soon as Example Operator has approved it');
+        $this->assertSame(RequestStatus::Open, $request->fresh()->status());
+        $this->assertSame('1', InvitationRequestResource::getNavigationBadge());
         $this->assertDatabaseCount('users', 1);
         Mail::assertQueued(InvitationRequestedMail::class, fn (InvitationRequestedMail $mail): bool => $mail->hasTo('admin@example.com')
             && $mail->locale === 'de' && str_ends_with($mail->url, '/verwaltung/requests'));
-        Mail::assertQueuedCount(1);
+        Mail::assertQueued(InvitationRequestReceivedMail::class, fn (InvitationRequestReceivedMail $mail): bool => $mail->hasTo('sam@example.com')
+            && $mail->operator === 'Example Operator');
+        Mail::assertQueuedCount(3);
 
-        // The email carries only the name.
+        // A second click sends nothing again.
+        $this->post($url)->assertRedirect($url);
+        $this->get($url)->assertSee('This link no longer works');
+        Mail::assertQueuedCount(3);
+
+        // The admin's email carries only the name.
         $html = Mail::queued(InvitationRequestedMail::class)->first()->render();
         $this->assertStringContainsString('Sam Miller', $html);
         $this->assertStringNotContainsString('sam@example.com', $html);
+    }
+
+    public function test_the_confirmation_link_expires(): void
+    {
+        $this->ask();
+        $this->travel(InvitationRequest::CONFIRMATION_DAYS)->days();
+        $this->travel(1)->minutes();
+
+        $this->post('/invitation-request/confirm/'.$this->confirmationToken());
+
+        $this->assertNull(InvitationRequest::query()->sole()->confirmed_at);
+        Mail::assertNotQueued(InvitationRequestedMail::class);
+    }
+
+    public function test_asking_again_before_confirming_sends_a_new_link(): void
+    {
+        $this->ask();
+        $old = $this->confirmationToken();
+        $this->ask(['message' => 'Corrected']);
+
+        $this->assertSame('Corrected', InvitationRequest::query()->sole()->message);
+        $this->get("/invitation-request/confirm/{$old}")->assertSee('This link no longer works');
+        $this->get('/invitation-request/confirm/'.$this->confirmationToken())->assertSee('Sam Miller');
+    }
+
+    public function test_requests_from_before_the_confirmation_step_stay_visible(): void
+    {
+        $migration = require database_path('migrations/2027_01_01_110000_confirm_invitation_requests.php');
+        $migration->down();
+        \DB::table('invitation_requests')->insert([
+            'first_name' => 'Old', 'last_name' => 'Request', 'email' => 'old@example.com', 'message' => 'Hi', 'locale' => 'de', 'created_at' => now()->subDay(),
+        ]);
+        $migration->up();
+
+        $this->assertSame(RequestStatus::Open, InvitationRequest::query()->sole()->status());
+        $this->assertSame('1', InvitationRequestResource::getNavigationBadge());
     }
 
     public function test_without_an_invitation_no_way_leads_to_an_account(): void
@@ -174,7 +245,7 @@ class InvitationRequestTest extends TestCase
 
     public function test_asking_twice_keeps_the_first_request(): void
     {
-        $this->ask();
+        $this->askAndConfirm();
         $this->ask(['message' => 'Something else'])->assertRedirect(route('invitation-request.sent'));
 
         $this->assertSame('We are neighbours.', InvitationRequest::query()->sole()->message);
@@ -247,6 +318,7 @@ class InvitationRequestTest extends TestCase
     public function test_the_admin_sees_the_message_as_plain_text(): void
     {
         $this->ask(['message' => '<script>alert(1)</script>']);
+        $this->post('/invitation-request/confirm/'.$this->confirmationToken());
         $this->actingAs($this->admin);
         PasskeyProof::give($this->admin);
 

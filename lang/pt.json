@@ -880,8 +880,6 @@
     "New request for an invitation": "Novo pedido de convite",
     ":name would like to use :app. Read the request and decide in the admin area.": ":name gostaria de usar o :app. Lê o pedido e decide na administração.",
     "View request": "Ver o pedido",
-    "Thank you, your request has arrived": "Obrigado, o teu pedido chegou",
-    "If you receive an invitation, it comes by email with a link to create your account. Please also check your spam folder.": "Se receberes um convite, ele chega por e-mail com uma ligação para criares a tua conta. Vê também a pasta de spam.",
     "Back to the start page": "Voltar à página inicial",
     "You get the invitation by email, with a link to create your account. Free of charge.": "O convite chega por e-mail, com uma ligação para criares a tua conta. A utilização é gratuita.",
     "First name": "Nome próprio",
@@ -894,5 +892,14 @@
     "Landing page": "Página inicial",
     "Guide for setting up a server (optional)": "Guia para configurar um servidor (opcional)",
     "A web address, shown on the landing page under \"Host it yourself\".": "Um endereço web. Aparece na página inicial em «Alojar por conta própria».",
-    "Set up a server": "Configurar um servidor"
+    "Set up a server": "Configurar um servidor",
+    "Please confirm your email address": "Confirma o teu e-mail",
+    "Thank you for your request": "Obrigado pelo teu pedido",
+    "You asked for an invitation to :app. Please confirm that this email address belongs to you. Only then is your request passed on.": "Pediste um convite para :app. Confirma que este e-mail te pertence. Só depois o teu pedido é encaminhado.",
+    "Confirm email address": "Confirmar e-mail",
+    "Your email address is confirmed. You get the link for your invitation as soon as :operator has approved it.": "O teu e-mail está confirmado. Recebes a ligação do convite assim que :operator o aprovar.",
+    "We have sent you an email with a link. Your request is only passed on once you have confirmed it. Please also check your spam folder.": "Enviámos-te um e-mail com uma ligação. O teu pedido só é encaminhado depois de o confirmares. Vê também a pasta de spam.",
+    "If you have already confirmed a request, you do not get another email.": "Se já confirmaste um pedido, não recebes outro e-mail.",
+    "Request by :name (:email). Tap the button to pass it on.": "Pedido de :name (:email). Toca no botão para o encaminhar.",
+    "If you have already confirmed your address, there is nothing left to do. Otherwise, please send your request again.": "Se já confirmaste o teu endereço, não tens de fazer mais nada. Caso contrário, envia o pedido novamente."
 }

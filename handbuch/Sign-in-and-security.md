@@ -78,4 +78,4 @@ The offline copy on the device you use is cleared as well. On other devices, rem
 
 ## Automatic cleanup
 
-Once a day, Holdout deletes expired sign-in links and invitations that expired more than 30 days ago, and photos that were uploaded in a form but never saved, after one day. Requests for an invitation go 30 days after they were declined or their invitation expired. On a [public installation](Installation.md#public-installation), it also deletes accounts whose email address was not confirmed within 7 days.
+Once a day, Holdout deletes expired sign-in links and invitations that expired more than 30 days ago, and photos that were uploaded in a form but never saved, after one day. Requests for an invitation go after 7 days if the email address was not confirmed, otherwise 30 days after they were declined or their invitation expired. On a [public installation](Installation.md#public-installation), it also deletes accounts whose email address was not confirmed within 7 days.

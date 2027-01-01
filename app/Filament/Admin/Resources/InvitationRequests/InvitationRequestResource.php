@@ -19,6 +19,7 @@ use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 /** People who asked for an invitation. They get an account only after "Send invitation". */
 class InvitationRequestResource extends Resource
@@ -44,6 +45,12 @@ class InvitationRequestResource extends Resource
     public static function canAccess(): bool
     {
         return (bool) auth()->user()?->isAdmin();
+    }
+
+    /** Unconfirmed requests stay hidden: nobody knows yet whether the address is real. */
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()->confirmed();
     }
 
     public static function getNavigationBadge(): ?string

@@ -29,6 +29,10 @@ This has nothing to do with the owner role: owners manage their own household on
 
 With **By invitation only**, the landing page and the sign-in page lead to a form at `/invitation-request`: first name, last name, email address, phone number (optional) and how the person knows you. The form uses the operator's name from the [Legal](#legal) page. Nobody gets an account by sending it.
 
+1. The person gets an email and confirms their address with the link in it. Until then, you neither see the request nor hear about it. The link is valid for 7 days; then the request is deleted.
+2. You get an email, and the person gets one, too: thanks, and the invitation follows as soon as you have approved it.
+3. You send the invitation or decline.
+
 Every address in `HOLDOUT_ADMIN_EMAIL` gets an email with the person's name and a link to **Requests**. Everything else is only shown in the admin area. The number in the navigation counts new requests.
 
 | Action | Effect |
@@ -38,7 +42,7 @@ Every address in `HOLDOUT_ADMIN_EMAIL` gets an email with the person's name and 
 | **Decline** | The person is not told. A link that was already sent stops working. Until the request is deleted, you can still change your mind. |
 
 - A request disappears as soon as the account exists. Declined requests, and invitations nobody used, are deleted after 30 days.
-- Asking again with the same address changes nothing while the first request is waiting, invited or declined. Someone who already has an account gets a sign-in link instead. The page always gives the same answer.
+- Asking again with the same address changes nothing while the first request is waiting for your answer, invited or declined. If the address is not confirmed yet, a new request replaces the first and sends a new link. Someone who already has an account gets a sign-in link instead. The page always gives the same answer.
 - Requests are limited to 5 per minute and 10 per day per IP address, 5 per hour and 10 per day per email address and 30 per hour in total. A hidden form field catches simple bots.
 
 ## Legal

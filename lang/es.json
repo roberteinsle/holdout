@@ -880,8 +880,6 @@
     "New request for an invitation": "Nueva solicitud de invitación",
     ":name would like to use :app. Read the request and decide in the admin area.": ":name quiere usar :app. Lee la solicitud y decide en la administración.",
     "View request": "Ver la solicitud",
-    "Thank you, your request has arrived": "Gracias, tu solicitud ha llegado",
-    "If you receive an invitation, it comes by email with a link to create your account. Please also check your spam folder.": "Si recibes una invitación, llega por correo con un enlace para crear tu cuenta. Revisa también la carpeta de spam.",
     "Back to the start page": "Volver a la página de inicio",
     "You get the invitation by email, with a link to create your account. Free of charge.": "La invitación llega por correo, con un enlace para crear tu cuenta. El uso es gratuito.",
     "First name": "Nombre",
@@ -894,5 +892,14 @@
     "Landing page": "Página de inicio",
     "Guide for setting up a server (optional)": "Guía para configurar un servidor (opcional)",
     "A web address, shown on the landing page under \"Host it yourself\".": "Una dirección web. Aparece en la página de inicio, en «Alojarlo tú mismo».",
-    "Set up a server": "Configurar un servidor"
+    "Set up a server": "Configurar un servidor",
+    "Please confirm your email address": "Confirma tu correo electrónico",
+    "Thank you for your request": "Gracias por tu solicitud",
+    "You asked for an invitation to :app. Please confirm that this email address belongs to you. Only then is your request passed on.": "Has solicitado una invitación a :app. Confirma que este correo electrónico es tuyo. Solo entonces se transmite tu solicitud.",
+    "Confirm email address": "Confirmar correo electrónico",
+    "Your email address is confirmed. You get the link for your invitation as soon as :operator has approved it.": "Tu correo electrónico está confirmado. Recibirás el enlace de invitación en cuanto :operator la haya aprobado.",
+    "We have sent you an email with a link. Your request is only passed on once you have confirmed it. Please also check your spam folder.": "Te hemos enviado un correo con un enlace. Tu solicitud solo se transmite cuando la hayas confirmado. Revisa también la carpeta de spam.",
+    "If you have already confirmed a request, you do not get another email.": "Si ya has confirmado una solicitud, no recibirás otro correo.",
+    "Request by :name (:email). Tap the button to pass it on.": "Solicitud de :name (:email). Toca el botón para transmitirla.",
+    "If you have already confirmed your address, there is nothing left to do. Otherwise, please send your request again.": "Si ya has confirmado tu dirección, no tienes que hacer nada más. Si no, envía la solicitud de nuevo."
 }

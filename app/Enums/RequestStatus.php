@@ -10,6 +10,8 @@ use Filament\Support\Icons\Heroicon;
 /** Where a request for an invitation stands. */
 enum RequestStatus implements HasColor, HasIcon, HasLabel
 {
+    /** Not shown to the admin. */
+    case Unconfirmed;
     case Open;
     case Invited;
     case Expired;
@@ -18,6 +20,7 @@ enum RequestStatus implements HasColor, HasIcon, HasLabel
     public function getLabel(): string
     {
         return match ($this) {
+            self::Unconfirmed => __('Not confirmed'),
             self::Open => __('New'),
             self::Invited => __('Invited'),
             self::Expired => __('Invitation expired'),
@@ -30,7 +33,7 @@ enum RequestStatus implements HasColor, HasIcon, HasLabel
         return match ($this) {
             self::Open => Heroicon::OutlinedInbox,
             self::Invited => Heroicon::OutlinedPaperAirplane,
-            self::Expired => Heroicon::OutlinedClock,
+            self::Unconfirmed, self::Expired => Heroicon::OutlinedClock,
             self::Rejected => Heroicon::OutlinedNoSymbol,
         };
     }
@@ -40,7 +43,7 @@ enum RequestStatus implements HasColor, HasIcon, HasLabel
         return match ($this) {
             self::Open => 'warning',
             self::Invited => 'success',
-            self::Expired, self::Rejected => 'gray',
+            self::Unconfirmed, self::Expired, self::Rejected => 'gray',
         };
     }
 }
