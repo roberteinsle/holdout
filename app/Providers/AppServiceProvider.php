@@ -99,6 +99,7 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(5)->by('ip:'.$request->ip()),
             Limit::perDay(10)->by('ip-day:'.$request->ip()),
             // Someone who already has an account gets a sign-in link instead.
+            // InvitationRequest::forget() resets these two.
             Limit::perHour(5)->by('email-hour:'.mb_strtolower((string) $request->input('email'))),
             Limit::perDay(10)->by('email-day:'.mb_strtolower((string) $request->input('email'))),
             Limit::perHour(30)->by('all'),

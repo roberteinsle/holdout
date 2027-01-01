@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 
 /**
@@ -101,6 +102,17 @@ class InvitationRequest extends Model
     public function reject(): void
     {
         $this->forceFill(['token_hash' => null, 'expires_at' => null, 'rejected_at' => now()])->save();
+    }
+
+    /** Deletes the request and its link, and the address can ask again right away. An existing account stays. */
+    public function forget(): void
+    {
+        $this->delete();
+
+        // The limits per address in the AppServiceProvider; the middleware hashes name and key like this.
+        foreach (['email-hour:', 'email-day:'] as $limit) {
+            RateLimiter::clear(md5('invitation-request'.$limit.$this->email));
+        }
     }
 
     public static function findValid(string $plain): ?self

@@ -98,6 +98,7 @@ class InvitationRequestResource extends Resource
             ->recordActions([
                 self::sendAction(),
                 self::declineAction(),
+                self::deleteAction(),
             ]);
     }
 
@@ -140,6 +141,24 @@ class InvitationRequestResource extends Resource
                 $record->reject();
                 AdminLog::write('request declined', $record);
                 Notification::make()->title(__('Request declined.'))->success()->send();
+            });
+    }
+
+    private static function deleteAction(): Action
+    {
+        return Action::make('deleteRequest')
+            ->label(__('Delete'))
+            ->icon(Heroicon::OutlinedTrash)
+            ->color('danger')
+            ->button()
+            ->extraAttributes(['class' => 'hd-stacked-btn'])
+            ->requiresConfirmation()
+            ->modalHeading(fn (InvitationRequest $record): string => __('Delete the request by :name?', ['name' => $record->name()]))
+            ->modalDescription(fn (InvitationRequest $record): string => __('The request is gone for good, and a link that was already sent stops working. :email can ask for an invitation again right away. An existing account stays.', ['email' => $record->email]))
+            ->action(function (InvitationRequest $record): void {
+                $record->forget();
+                AdminLog::write('request deleted', $record);
+                Notification::make()->title(__('Request deleted.'))->success()->send();
             });
     }
 

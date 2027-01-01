@@ -901,5 +901,8 @@
     "We have sent you an email with a link. Your request is only passed on once you have confirmed it. Please also check your spam folder.": "Nous t’avons envoyé un e-mail avec un lien. Ta demande n’est transmise qu’une fois confirmée. Pense aussi à vérifier tes spams.",
     "If you have already confirmed a request, you do not get another email.": "Si tu as déjà confirmé une demande, tu ne reçois pas d’autre e-mail.",
     "Request by :name (:email). Tap the button to pass it on.": "Demande de :name (:email). Appuie sur le bouton pour la transmettre.",
-    "If you have already confirmed your address, there is nothing left to do. Otherwise, please send your request again.": "Si tu as déjà confirmé ton adresse, tu n’as plus rien à faire. Sinon, renvoie ta demande."
+    "If you have already confirmed your address, there is nothing left to do. Otherwise, please send your request again.": "Si tu as déjà confirmé ton adresse, tu n’as plus rien à faire. Sinon, renvoie ta demande.",
+    "Delete the request by :name?": "Supprimer la demande de :name ?",
+    "The request is gone for good, and a link that was already sent stops working. :email can ask for an invitation again right away. An existing account stays.": "La demande est supprimée définitivement et un lien déjà envoyé ne fonctionne plus. :email peut redemander une invitation tout de suite. Un compte existant est conservé.",
+    "Request deleted.": "Demande supprimée."
 }
