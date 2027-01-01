@@ -88,7 +88,7 @@ services:
     depends_on:
       - app
 
-  # Daily cleanup: unconfirmed accounts, expired sign-in links, old invitations.
+  # Daily cleanup: unconfirmed accounts, expired sign-in links, old invitations and requests.
   scheduler:
     image: ${APP_IMAGE}:${APP_TAG:-latest}
     pull_policy: always

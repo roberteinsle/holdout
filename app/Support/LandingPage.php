@@ -19,6 +19,7 @@ class LandingPage
         return response()
             ->view('landing.page', [
                 'canRegister' => Registration::isOpenToEveryone(),
+                'canRequest' => Registration::takesRequests(),
                 'canonical' => $locale === null ? url('/') : url('/'.$locale),
                 'categories' => app(CategoryRegistry::class)->all()->filter(fn (CategoryDefinition $category): bool => $category->hasTarget())->values(),
             ])

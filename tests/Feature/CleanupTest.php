@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\InvitationRequest;
 use App\Models\LoginToken;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -51,6 +52,25 @@ class CleanupTest extends TestCase
         $this->assertSame(['open@example.com', 'recent@example.com'], $user->household->invitations()->orderBy('email')->pluck('email')->all());
         $this->assertDatabaseMissing('login_tokens', ['token_hash' => 'expired']);
         $this->assertDatabaseCount('login_tokens', 1);
+    }
+
+    public function test_declined_and_unused_requests_go_after_30_days_and_open_ones_stay(): void
+    {
+        foreach ([
+            'declined' => ['rejected_at' => now()->subDays(31)],
+            'declined-recently' => ['rejected_at' => now()->subDays(29)],
+            'unused' => ['expires_at' => now()->subDays(31)],
+            'invited' => ['expires_at' => now()->addDay()],
+            'open' => ['created_at' => now()->subYear()],
+        ] as $name => $state) {
+            (new InvitationRequest)->forceFill([
+                'first_name' => $name, 'last_name' => 'Miller', 'email' => "{$name}@example.com", 'message' => 'Hi', 'locale' => 'en', ...$state,
+            ])->save();
+        }
+
+        $this->artisan('holdout:cleanup')->assertSuccessful();
+
+        $this->assertSame(['declined-recently', 'invited', 'open'], InvitationRequest::query()->orderBy('first_name')->pluck('first_name')->all());
     }
 
     public function test_abandoned_uploads_go_after_a_day(): void

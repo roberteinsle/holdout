@@ -1,6 +1,6 @@
 # Family
 
-By default, one installation serves one household. With [open registration](Installation.md#open-registration), many households share an installation; each one only ever sees its own data. Everyone in the household works on the same supply, each with their own account. Nobody has a password: people sign in with a passkey, an email link or an authenticator app (see [Sign-in and security](Sign-in-and-security.md)).
+By default, one installation serves one household. On a [public installation](Installation.md#public-installation), many households share it; each one only ever sees its own data. Everyone in the household works on the same supply, each with their own account. Nobody has a password: people sign in with a passkey, an email link or an authenticator app (see [Sign-in and security](Sign-in-and-security.md)).
 
 ## Roles
 
@@ -15,7 +15,9 @@ The person who creates the household becomes its owner. Owners cannot remove the
 
 On a fresh installation, every page leads to **Set up your household**: enter a name for the household, your own name, your email address and how many adults and children live in the household (see [Household](Household.md)). You receive a sign-in link by email. Afterwards, registration is closed; everyone else joins by invitation.
 
-With open registration, the sign-in page offers **New here? Set up your household** to everyone. Every registration creates a separate household. An address that is already registered simply receives a sign-in link, so the form does not reveal who has an account. Above the button, the form links the terms of use and the privacy policy and states the minimum age of 16.
+On a public installation, the operator chooses who can create a household. **By invitation only:** the sign-in page offers **New here? Request an invitation**; see [Administration](Administration.md#requests-for-an-invitation). The link in the invitation opens the same form, with your name filled in and your email address fixed, and signs you in right away. You can then invite your own family as described below.
+
+**Open to everyone:** the sign-in page offers **New here? Set up your household**. Every registration creates a separate household. An address that is already registered simply receives a sign-in link, so the form does not reveal who has an account. Above the button, the form links the terms of use and the privacy policy and states the minimum age of 16.
 
 ## Inviting someone
 

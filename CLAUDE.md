@@ -18,8 +18,8 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
 - Sign-in without passwords: passkeys (`laravel/passkeys`), magic link (15 min, single use, hashed tokens, same
   answer for unknown addresses), authenticator app (TOTP) as backup with recovery codes. Changing sign-in methods
   needs a recent sign-in (`auth.password_confirmed_at`); passkey, magic-link and code sign-ins all set it.
-  One household per installation by default; `HOLDOUT_OPEN_REGISTRATION=true` (`App\Support\Registration`) lets anyone create
-  their own, but only with the operator's details (`App\Support\Operator`: saved on the admin page `LegalDetails` in the `settings` table, until then from the environment; own texts are Markdown without HTML; legal pages in `resources/views/legal/`:
+  One household per installation by default; `HOLDOUT_OPEN_REGISTRATION=true` (`App\Support\Registration`) makes it public
+  (many households, landing page), but only with the operator's details (`App\Support\Operator`: saved on the admin page `LegalDetails` in the `settings` table, until then from the environment; own texts are Markdown without HTML; legal pages in `resources/views/legal/`:
   keep the privacy policy true when data handling changes, and the terms when features or conditions change). Registration and invitation show `partials/agreement` (terms, minimum age `Registration::MINIMUM_AGE`, privacy); no date of birth is asked. Guests then get the landing page at `/` (`ShowLandingPage`, `landing/page.blade.php`, `/de` etc.). Households are strictly separated: every new resource, page and query is scoped by `household_id`
   (`HouseholdSeparationTest` checks every panel resource; add new models to its `recordsOf()`). Never reveal whether an
   address has an account. Names that go into emails use the `PlainName` rule. The person who registers (with household size) becomes owner; others
@@ -29,8 +29,9 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   (`User::isAdmin()`, confirmed address needed; unrelated to the household role) with a passkey used in this
   session (`RequirePasskey`, `PasskeyProof`, 3 h; the app itself stays signed in). Shows households and accounts across the installation, never
   their supply: modules must not register anything there. Blocking = `blocked_at` on households/users, enforced on every request by
-  `SignOutBlocked` (web group and both panels). Registration can be paused there (`settings` table): `Registration::isPublic()` = public
-  installation (landing page, cleanup), `isOpenToEveryone()` = public and not paused.
+  `SignOutBlocked` (web group and both panels). Who can register on a public installation is chosen there (`RegistrationMode` in the `settings` table: open, invitation = default, closed): `Registration::isPublic()` = public
+  installation (landing page, cleanup), `isOpenToEveryone()`, `takesRequests()` (by invitation, needs an admin address). By invitation: `/invitation-request` stores an `InvitationRequest` (separate from a
+  household's `Invitation`), the admin sends or declines at `/verwaltung/requests`, `/register/{token}` creates the household and deletes the request. No other way may create an account. The email to the admin carries only the name.
 - Deleting: accounts and households on the Profile page (recent sign-in needed); `DeleteHousehold` goes through the
   `HouseholdDataRegistry`, `User::deleted` ends sessions. Sign out before deleting the own account (logout saves the user).
 - In an emergency only offline processes count (printout, offline copy on phones); the live app is for managing

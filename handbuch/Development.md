@@ -61,11 +61,11 @@ CI runs Pint in test mode and the test suite on every push and pull request.
 
 ## Landing page
 
-On an installation with [open registration](Installation.md#open-registration), visitors see the landing page at `/`. It introduces Holdout to new users.
+On a [public installation](Installation.md#public-installation), visitors see the landing page at `/`. It introduces Holdout to new users and ends with two ways to start: an invitation (or an account, depending on who can register) and hosting it yourself.
 
 - **App screenshots:** real screens with sample data, per language and colour scheme; see [Design](Design.md#app-screenshots-on-the-landing-page).
 - **Files:** `resources/views/landing/page.blade.php`, `resources/js/landing.js`, texts in `lang/*.json`.
 - **Navigation:** lies over the photo and gets a solid background once the page is scrolled. On small screens the sections are in a full-screen menu, a native popover that works without JavaScript.
 - **Hero:** full-screen photo in `public/landing/`, a wide one and a tall one for phones and upright tablets, each as AVIF and WebP in two widths. The position of the flickering light is set in the coordinates of the photos; when a photo changes, adjust the two `hero-glow` circles in `page.blade.php`. The three facts (days, drinks, price) are part of the hero on every screen size; the tall photo ends 5rem above the bottom to make room for them.
 - **Content:** benefits, three steps, the daily amounts per person from the `CategoryRegistry` and an FAQ. When a feature changes, update the page and `llms.blade.php` together with the handbook.
-- **SEO and GEO:** one address per language with `hreflang`, Open Graph image (`public/og.png`), JSON-LD built from the visible FAQ and naming the operator (only the name, from the legal details in the admin area), `/robots.txt`, `/sitemap.xml` and `/llms.txt`, a plain-text summary for AI assistants with links to every language, the daily amounts and their sources (plus source code and handbook when `HOLDOUT_SOURCE_URL` is set). Installations without open registration have no sitemap and no `llms.txt`.
+- **SEO and GEO:** one address per language with `hreflang`, Open Graph image (`public/og.png`), JSON-LD built from the visible FAQ and naming the operator (only the name, from the legal details in the admin area), `/robots.txt`, `/sitemap.xml` and `/llms.txt`, a plain-text summary for AI assistants with links to every language, the daily amounts and their sources (plus source code and handbook when `HOLDOUT_SOURCE_URL` is set). Private installations have no sitemap and no `llms.txt`.

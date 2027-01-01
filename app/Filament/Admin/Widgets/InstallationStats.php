@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Widgets;
 
+use App\Enums\RegistrationMode;
 use App\Models\Household;
 use App\Models\User;
 use App\Support\Registration;
@@ -17,11 +18,14 @@ class InstallationStats extends StatsOverviewWidget
 
     protected function getStats(): array
     {
-        [$state, $explanation, $icon] = match (true) {
-            Registration::isOpenToEveryone() => [__('Open to everyone'), __('Anyone can create a household.'), Heroicon::OutlinedCheckCircle],
-            Registration::isPublic() => [__('Paused'), __('Nobody new can create a household.'), Heroicon::OutlinedPause],
-            default => [__('Off'), __('Turned off in the server settings, or details about the operator are missing.'), Heroicon::OutlinedNoSymbol],
-        };
+        $mode = Registration::mode();
+        [$state, $explanation, $icon] = Registration::isPublic()
+            ? [$mode->getLabel(), $mode->getDescription(), match ($mode) {
+                RegistrationMode::Open => Heroicon::OutlinedCheckCircle,
+                RegistrationMode::Invitation => Heroicon::OutlinedEnvelope,
+                RegistrationMode::Closed => Heroicon::OutlinedPause,
+            }]
+            : [__('Off'), __('Turned off in the server settings, or details about the operator are missing.'), Heroicon::OutlinedNoSymbol];
 
         return [
             Stat::make(__('Registration'), $state)->description($explanation)->descriptionIcon($icon),

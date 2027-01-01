@@ -94,6 +94,16 @@ class AppServiceProvider extends ServiceProvider
             Limit::perHour(100)->by('all'),
         ]);
 
+        // Asking for an invitation: every request stores personal data and sends the admin an email.
+        RateLimiter::for('invitation-request', fn (Request $request) => [
+            Limit::perMinute(5)->by('ip:'.$request->ip()),
+            Limit::perDay(10)->by('ip-day:'.$request->ip()),
+            // Someone who already has an account gets a sign-in link instead.
+            Limit::perHour(5)->by('email-hour:'.mb_strtolower((string) $request->input('email'))),
+            Limit::perDay(10)->by('email-day:'.mb_strtolower((string) $request->input('email'))),
+            Limit::perHour(30)->by('all'),
+        ]);
+
         // Code sign-in: a 6-digit code must not be guessable, so limit per address per hour and day too.
         RateLimiter::for('code-login', fn (Request $request) => [
             Limit::perMinute(10)->by('ip:'.$request->ip()),

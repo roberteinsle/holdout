@@ -3,6 +3,7 @@
     use App\Models\Invitation;
     use App\Models\LoginToken;
     use App\Support\Operator;
+    use App\Support\Registration;
 @endphp
 <x-legal-layout title="Datenschutzerklärung">
     {{ Operator::text('privacy', 'intro') }}
@@ -22,9 +23,12 @@
         <li><strong>Haushalt und Vorrat:</strong> Name und Größe des Haushalts, Produkte, Fotos, Haltbarkeitsdaten, Lagerorte, Ausrüstung, Notizen und der Verlauf mit dem Namen der Person, die etwas geändert hat. Das ist der Inhalt der App. Alle Personen in deinem Haushalt sehen diese Daten und die Namen und E-Mail-Adressen der anderen.</li>
         <li><strong>Verwaltung:</strong> Um den Dienst zu betreiben und Missbrauch zu stoppen, sehen wir Namen und E-Mail-Adressen der Konten, den Namen des Haushalts und wann er angelegt wurde. Wir können Konten sperren oder löschen. Die Verwaltung zeigt euren Vorrat nicht an.</li>
         <li><strong>Einladungen:</strong> E-Mail-Adresse und, falls angegeben, der Name der eingeladenen Person. Wir verschicken damit die Einladung.</li>
+        @if (Registration::isPublic())
+            <li><strong>Anfrage für eine Einladung:</strong> Vorname, Nachname, E-Mail-Adresse, deine Antwort auf die Frage, woher du uns kennst, die Sprache und, wenn du sie angibst, deine Telefonnummer. Wir entscheiden damit, ob wir dir eine Einladung schicken, und melden uns bei Rückfragen.</li>
+        @endif
         <li><strong>Technische Daten:</strong> IP-Adresse, Browserkennung und Zeitpunkt des Zugriffs, in deiner Sitzung und, wenn ein Fehler auftritt, im Fehlerprotokoll des Servers. Wir brauchen sie, um die App auszuliefern, Fehler zu finden und Missbrauch abzuwehren, zum Beispiel massenhafte Registrierungen.</li>
     </ul>
-    <p>Rechtsgrundlage für Konto, Haushalt und Vorrat ist die Nutzung der App, die du mit uns vereinbarst (Art. 6 Abs. 1 Buchst. b DSGVO). Für Verwaltung, Einladungen und technische Daten ist es unser berechtigtes Interesse, Familien gemeinsam planen zu lassen und die App sicher zu betreiben (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+    <p>Rechtsgrundlage für Konto, Haushalt und Vorrat ist die Nutzung der App, die du mit uns vereinbarst (Art. 6 Abs. 1 Buchst. b DSGVO).@if (Registration::isPublic()) Das gilt auch für deine Anfrage für eine Einladung, mit der du diese Nutzung anbahnst.@endif Für Verwaltung, Einladungen und technische Daten ist es unser berechtigtes Interesse, Familien gemeinsam planen zu lassen und die App sicher zu betreiben (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
     <p>Bitte trage in Notizen und bei der Hausapotheke keine Angaben zu Krankheiten oder anderen besonders sensiblen Dingen ein. Die App braucht sie nicht.</p>
 
     <h2>Cookies und Speicher auf deinem Gerät</h2>
@@ -53,6 +57,9 @@
         <li>Konten, deren E-Mail-Adresse nicht bestätigt wurde: {{ Cleanup::UNCONFIRMED_DAYS }} Tage.</li>
         <li>Anmeldelinks: gültig für {{ LoginToken::LIFETIME_MINUTES }} Minuten, danach werden sie spätestens am nächsten Tag gelöscht.</li>
         <li>Einladungen: gültig für {{ Invitation::LIFETIME_DAYS }} Tage, {{ Cleanup::INVITATION_DAYS }} Tage nach dem Ablauf werden sie gelöscht.</li>
+        @if (Registration::isPublic())
+            <li>Anfragen für eine Einladung: bis wir entschieden haben. Abgelehnte Anfragen löschen wir nach {{ Cleanup::REQUEST_DAYS }} Tagen, angenommene, sobald dein Konto besteht, und nicht genutzte {{ Cleanup::REQUEST_DAYS }} Tage nach Ablauf der Einladung.</li>
+        @endif
         <li>Sitzungen: bis kurz nach ihrem Ablauf.</li>
         <li>Serverprotokolle: Wir protokollieren Zugriffe nicht mit IP-Adressen. Fehlermeldungen können eine IP-Adresse enthalten. Sie werden überschrieben, sobald das Protokoll seine Höchstgröße erreicht, und bei jeder Aktualisierung der App gelöscht.</li>
         <li>Sicherungen der Datenbank: {{ Operator::get('backup_days') }} Tage. So lange können gelöschte Daten dort noch enthalten sein.</li>

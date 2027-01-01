@@ -27,5 +27,9 @@
         <a href="{{ route('register') }}" class="mt-3 block text-center text-sm font-medium text-primary underline">
             {{ __('New here? Set up your household') }}
         </a>
+    @elseif ($canRequest)
+        <a href="{{ route('invitation-request') }}" class="mt-3 block text-center text-sm font-medium text-primary underline">
+            {{ __('New here? Request an invitation') }}
+        </a>
     @endif
 </x-guest-layout>

@@ -20,7 +20,10 @@ class LoginController extends Controller
             return redirect()->route('register');
         }
 
-        return view('auth.login', ['canRegister' => Registration::isOpenToEveryone()]);
+        return view('auth.login', [
+            'canRegister' => Registration::isOpenToEveryone(),
+            'canRequest' => Registration::takesRequests(),
+        ]);
     }
 
     public function sendLink(Request $request, SendMagicLink $sendMagicLink): RedirectResponse
