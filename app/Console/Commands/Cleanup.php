@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Actions\DiscardUnconfirmedAccount;
 use App\Models\Invitation;
+use App\Models\InvitationRequest;
 use App\Models\LoginToken;
 use App\Models\User;
 use App\Support\Registration;
@@ -17,15 +18,18 @@ class Cleanup extends Command
 
     public const INVITATION_DAYS = 30;
 
+    /** After a request was declined or its invitation expired. */
+    public const REQUEST_DAYS = 30;
+
     protected $signature = 'holdout:cleanup';
 
-    protected $description = 'Delete unconfirmed accounts, expired sign-in links, old invitations and abandoned uploads';
+    protected $description = 'Delete unconfirmed accounts, expired sign-in links, old invitations and requests, and abandoned uploads';
 
     public function handle(DiscardUnconfirmedAccount $discard): int
     {
         $accounts = 0;
 
-        // With one household per installation this would reopen registration, so only on a public installation.
+        // With one household per installation this would let a stranger register first, so only on a public installation.
         if (Registration::isPublic()) {
             User::query()
                 ->whereNull('email_verified_at')
@@ -38,9 +42,15 @@ class Cleanup extends Command
         $links = LoginToken::query()->where('expires_at', '<=', now())->delete();
         $invitations = Invitation::query()->where('expires_at', '<', now()->subDays(self::INVITATION_DAYS))->delete();
 
+        // Declined, or invited but never used.
+        $requests = InvitationRequest::query()
+            ->where('rejected_at', '<', now()->subDays(self::REQUEST_DAYS))
+            ->orWhere('expires_at', '<', now()->subDays(self::REQUEST_DAYS))
+            ->delete();
+
         $uploads = $this->deleteAbandonedUploads();
 
-        $this->info("Deleted: {$accounts} unconfirmed accounts, {$links} sign-in links, {$invitations} invitations, {$uploads} abandoned uploads.");
+        $this->info("Deleted: {$accounts} unconfirmed accounts, {$links} sign-in links, {$invitations} invitations, {$requests} requests for an invitation, {$uploads} abandoned uploads.");
 
         return self::SUCCESS;
     }

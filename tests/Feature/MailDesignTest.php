@@ -3,7 +3,9 @@
 namespace Tests\Feature;
 
 use App\Mail\InvitationMail;
+use App\Mail\InvitationRequestedMail;
 use App\Mail\MagicLinkMail;
+use App\Mail\RegistrationInvitationMail;
 use App\Models\Invitation;
 use App\Models\User;
 use App\Support\Locales;
@@ -29,6 +31,8 @@ class MailDesignTest extends TestCase
         return [
             new MagicLinkMail($owner, 'https://holdout.test/login/link/token'),
             new InvitationMail($invitation, 'https://holdout.test/invitations/token'),
+            new InvitationRequestedMail('Alex Miller', 'https://holdout.test/verwaltung/requests'),
+            new RegistrationInvitationMail('Alex', 'https://holdout.test/register/token'),
         ];
     }
 

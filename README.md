@@ -20,7 +20,7 @@ Holdout helps a family build an emergency food and water supply, keep it up to d
 
 ## Installation & quick start
 
-You can create an account on the [public site](https://holdout.einsle.app) or run Holdout yourself, for one household or for many ([open registration](handbuch/Installation.md#open-registration)).
+You can request an invitation on the [public site](https://holdout.einsle.app) or run Holdout yourself, for one household or for many ([public installation](handbuch/Installation.md#public-installation)).
 
 Holdout ships as a ready-made Docker image, built by GitHub Actions and pushed to the GitHub Container Registry, with a PostgreSQL database. You need a small server, a domain with HTTPS and an SMTP account for sign-in links and invitations. No programming required.
 

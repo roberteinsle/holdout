@@ -25,6 +25,20 @@ class LandingPageTest extends TestCase
         $this->get('/it')->assertNotFound();
     }
 
+    public function test_by_invitation_the_page_offers_a_request_and_hosting_it_yourself(): void
+    {
+        $this->makePublic();
+        config(['holdout.admin_emails' => ['admin@example.com'], 'holdout.source_url' => 'https://git.example.com/holdout']);
+
+        $this->get('/de')->assertOk()
+            ->assertSee('href="'.route('invitation-request').'"', false)->assertSee('Einladung anfragen')->assertSee('Wie bekomme ich ein Konto?')
+            ->assertSee('Selbst hosten')->assertSee('href="https://git.example.com/holdout/blob/main/handbuch/Installation.md"', false)
+            ->assertDontSee('Kostenloses Konto anlegen')->assertDontSee('href="'.route('register').'"', false);
+        $this->get('/login')->assertRedirect('/register');
+        $this->get('/llms.txt')->assertSee('request an invitation at '.route('invitation-request'), false);
+        $this->get('/privacy')->assertSee('Request for an invitation')->assertSee('declined requests after 30 days');
+    }
+
     public function test_the_navigation_leads_to_sections_that_exist(): void
     {
         $this->openRegistration();

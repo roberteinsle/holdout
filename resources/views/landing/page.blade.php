@@ -10,7 +10,13 @@
     $focusOnPhoto = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand';
     $primaryOnPhoto = 'button-md inline-flex items-center justify-center gap-2 rounded-full bg-sand text-ink transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white active:scale-[0.98] '.$focusOnPhoto;
     $link = 'text-primary underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
-    $source = config('holdout.source_url');
+    $source = rtrim((string) config('holdout.source_url'), '/');
+    // The one thing a visitor can do here, as chosen in the admin area; null while nobody new can join.
+    $join = match (true) {
+        $canRegister => ['url' => route('register'), 'label' => __('Create a free account')],
+        $canRequest => ['url' => route('invitation-request'), 'label' => __('Request an invitation')],
+        default => null,
+    };
 
     $sections = [
         '#features' => __('Features'),
@@ -36,6 +42,7 @@
         [__('Fill the gaps'), __('The shopping list shows what is still missing for your target days.')],
     ];
     $questions = [
+        ...($canRequest ? [[__('How do I get an account?'), __('Request an invitation with the short form. You then get a link by email to create your account. Or run Holdout on your own server.')]] : []),
         [__('What does Holdout cost?'), __('Nothing. Holdout is free software without ads, and you never enter payment details.')],
         [__('Who can see our supply?'), __('In the app, only the people in your household. Every household is kept separate from all others.')],
         [__('Does it work without power or internet?'), __('The printout and the offline copy on your phone do. To change your supply you need a connection.')],
@@ -95,8 +102,8 @@
             </nav>
             <div class="flex items-center gap-2 md:gap-4">
                 <a href="{{ route('login') }}" class="button-md inline-flex min-h-11 items-center rounded-full px-3 whitespace-nowrap transition-colors duration-300 hover:text-sand {{ $focusOnPhoto }}">{{ __('Sign in') }}</a>
-                @if ($canRegister)
-                    <a href="{{ route('register') }}" class="{{ $primaryOnPhoto }} min-h-11 px-5 max-md:hidden">{{ __('Get started') }}</a>
+                @if ($join)
+                    <a href="{{ $join['url'] }}" class="{{ $primaryOnPhoto }} min-h-11 px-5 whitespace-nowrap max-md:hidden">{{ $canRegister ? __('Get started') : $join['label'] }}</a>
                 @endif
                 <button type="button" popovertarget="menu" aria-label="{{ __('Open menu') }}" class="menu-toggle lg:hidden {{ $focusOnPhoto }}"><span></span><span></span></button>
             </div>
@@ -113,8 +120,8 @@
             @foreach ($sections as $anchor => $label)
                 <a href="{{ $anchor }}" class="heading-3 border-b border-white/15 py-4 {{ $focusOnPhoto }}">{{ $label }}</a>
             @endforeach
-            @if ($canRegister)
-                <a href="{{ route('register') }}" class="{{ $primaryOnPhoto }} mt-8 min-h-12 px-6">{{ __('Create a free account') }}</a>
+            @if ($join)
+                <a href="{{ $join['url'] }}" class="{{ $primaryOnPhoto }} mt-8 min-h-12 px-6">{{ $join['label'] }}</a>
             @endif
         </nav>
     </div>
@@ -138,8 +145,8 @@
                     <h1 class="display-1">{{ __('Power out.') }} <span class="block text-sand">{{ __('Pantry full.') }}</span></h1>
                     <p class="title-2 mt-6 max-w-[34rem] text-pretty text-white/90 md:text-xl">{{ __('Holdout shows your family how many days your emergency supply lasts, what expires soon and what is still missing.') }}</p>
                     <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                        @if ($canRegister)
-                            <a href="{{ route('register') }}" class="{{ $primaryOnPhoto }} min-h-12 px-6 md:min-h-14 md:px-8">{{ __('Create a free account') }} <x-landing-icon name="arrow-right" class="size-5" /></a>
+                        @if ($join)
+                            <a href="{{ $join['url'] }}" class="{{ $primaryOnPhoto }} min-h-12 px-6 md:min-h-14 md:px-8">{{ $join['label'] }} <x-landing-icon name="arrow-right" class="size-5" /></a>
                         @else
                             <p class="body-2">{{ __('New accounts are paused at the moment. Please try again later.') }}</p>
                         @endif
@@ -250,12 +257,28 @@
             </div>
         </section>
 
-        <section class="mx-auto max-w-3xl px-4 py-16 text-center md:py-24" data-reveal>
-            <h2 class="heading-2 text-balance">{{ __('Start with what is already in your kitchen') }}</h2>
-            <p class="title-2 mt-4 text-pretty text-fg-muted">{{ __('Free of charge, and you can delete everything at any time.') }}</p>
-            @if ($canRegister)
-                <a href="{{ route('register') }}" class="{{ $primary }} mt-8">{{ __('Create a free account') }}</a>
-            @endif
+        <section id="start" class="mx-auto max-w-5xl scroll-mt-16 px-4 py-16 md:px-8 md:py-24" data-reveal>
+            <h2 class="heading-2 text-center text-balance">{{ __('Start with what is already in your kitchen') }}</h2>
+            <p class="title-2 mt-4 text-center text-pretty text-fg-muted">{{ __('Free of charge, and you can delete everything at any time.') }}</p>
+            <div @class(['mx-auto mt-10 grid gap-4', 'md:grid-cols-2' => $join && $source, 'max-w-xl' => ! $join || ! $source])>
+                @if ($join)
+                    <div class="flex flex-col items-start rounded-3xl border border-line bg-card p-6 md:p-8">
+                        <h3 class="heading-6">{{ __('Use Holdout here') }}</h3>
+                        <p class="body-3 mt-2 mb-6 text-pretty text-fg-muted">{{ $canRegister ? __('Create your account and your household in a minute.') : __('Fill in the short form. You get the invitation by email and then create your household.') }}</p>
+                        <a href="{{ $join['url'] }}" class="{{ $primary }} mt-auto">{{ $join['label'] }}</a>
+                    </div>
+                @endif
+                @if ($source)
+                    <div class="flex flex-col items-start rounded-3xl border border-line bg-card p-6 md:p-8">
+                        <h3 class="heading-6">{{ __('Host it yourself') }}</h3>
+                        <p class="body-3 mt-2 mb-6 text-pretty text-fg-muted">{{ __('Holdout is free software. Run it on your own server, for your household or for others.') }}</p>
+                        <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2">
+                            <a href="{{ $source }}/blob/main/handbuch/Installation.md" class="{{ $button }} border-2 border-primary text-primary hover:bg-primary/10">{{ __('Installation guide') }}</a>
+                            <a href="{{ $source }}" class="{{ $link }} inline-flex min-h-11 items-center">{{ __('Source code') }}</a>
+                        </div>
+                    </div>
+                @endif
+            </div>
         </section>
     </main>
 

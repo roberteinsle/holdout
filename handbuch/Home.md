@@ -1,6 +1,6 @@
 # Holdout handbook
 
-Holdout is a mobile-first web app that helps families build and keep an emergency food and water supply, and eat it before it expires. It is self-hosted: one installation serves one household, with an account per person and no passwords. In an emergency it works offline through the paper printout and the offline copy on every phone.
+Holdout is a mobile-first web app that helps families build and keep an emergency food and water supply, and eat it before it expires. One installation serves one household or, as a [public installation](Installation.md#public-installation), many; everyone has their own account and there are no passwords. In an emergency it works offline through the paper printout and the offline copy on every phone.
 
 > This handbook is the source of the project wiki. Edit the files in `handbuch/`; the wiki is rebuilt automatically after the merge. Never edit the wiki by hand.
 
@@ -8,7 +8,7 @@ Holdout is a mobile-first web app that helps families build and keep an emergenc
 
 - [Dashboard](Dashboard.md): the start page with days of supply, "eat soon" and recent activity
 - [Installation](Installation.md): run Holdout with Docker and Coolify, PostgreSQL, environment variables, updates, backups
-- [Administration](Administration.md): manage households and accounts on an installation for others, block, delete, pause registration
+- [Administration](Administration.md): manage households and accounts on an installation for others, answer requests for an invitation, block, delete, choose who can register
 - [Sign-in and security](Sign-in-and-security.md): passkeys, email links, authenticator app, recovery codes
 - [Household](Household.md): household size, target days, "eat soon" window, stock against target
 - [Categories](Categories.md): food and water categories and the daily need per person (BLE values)

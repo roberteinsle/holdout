@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\RegistrationMode;
 use App\Filament\Admin\Pages\Overview;
 use App\Filament\Admin\Resources\Accounts\Pages\ListAccounts;
 use App\Filament\Admin\Resources\Households\Pages\ListHouseholds;
@@ -53,7 +54,7 @@ class AdminAreaTest extends TestCase
     /** @return array<string, array{string}> */
     public static function pages(): array
     {
-        return ['overview' => ['/verwaltung'], 'households' => ['/verwaltung/households'], 'accounts' => ['/verwaltung/accounts'], 'legal' => ['/verwaltung/legal']];
+        return ['overview' => ['/verwaltung'], 'households' => ['/verwaltung/households'], 'accounts' => ['/verwaltung/accounts'], 'legal' => ['/verwaltung/legal'], 'requests' => ['/verwaltung/requests']];
     }
 
     #[DataProvider('pages')]
@@ -272,31 +273,33 @@ class AdminAreaTest extends TestCase
         $this->assertModelExists($user);
     }
 
-    public function test_registration_can_be_paused_and_opened(): void
+    public function test_the_admin_chooses_who_can_register(): void
     {
-        $this->openRegistration();
+        $this->makePublic();
+        $this->assertSame(RegistrationMode::Invitation, Registration::mode());
+
         $this->openPanel();
-        Livewire::test(Overview::class)->assertActionHidden('openRegistration')->callAction('pauseRegistration');
-        $this->assertFalse(Registration::isOpenToEveryone());
+        Livewire::test(Overview::class)->callAction('registration', ['mode' => RegistrationMode::Closed->value])->assertHasNoActionErrors();
+        $this->assertSame(RegistrationMode::Closed, Registration::mode());
 
         auth()->logout();
-        $this->get('/')->assertOk()->assertSee('New accounts are paused')->assertDontSee('href="'.route('register').'"', false);
-        $this->get('/login')->assertOk()->assertDontSee(route('register'));
+        $this->get('/')->assertOk()->assertSee('New accounts are paused')->assertDontSee('href="'.route('register').'"', false)->assertDontSee(route('invitation-request'));
+        $this->get('/login')->assertOk()->assertDontSee(route('register'))->assertDontSee(route('invitation-request'));
         $this->get('/register')->assertRedirect('/login');
         $this->post('/register', ['household' => 'New', 'name' => 'New', 'email' => 'new@example.com', 'adults' => 1, 'children' => 0]);
         $this->assertSame(1, Household::query()->count());
 
         $this->openPanel();
-        Livewire::test(Overview::class)->assertActionHidden('pauseRegistration')->callAction('openRegistration');
+        Livewire::test(Overview::class)->callAction('registration', ['mode' => RegistrationMode::Open->value]);
         auth()->logout();
         $this->get('/register')->assertOk();
     }
 
-    public function test_the_switch_cannot_override_the_environment(): void
+    public function test_the_choice_cannot_override_the_environment(): void
     {
         $this->openPanel();
 
-        Livewire::test(Overview::class)->assertActionHidden('openRegistration')->assertActionHidden('pauseRegistration');
+        Livewire::test(Overview::class)->assertActionHidden('registration');
         $this->get('/verwaltung')->assertSee('Turned off in the server settings');
     }
 

@@ -2,14 +2,16 @@
 
 namespace App\Filament\Admin\Pages;
 
+use App\Enums\RegistrationMode;
 use App\Filament\Admin\Support\AdminLog;
 use App\Support\Registration;
 use Filament\Actions\Action;
+use Filament\Forms\Components\Radio;
 use Filament\Notifications\Notification;
 use Filament\Pages\Dashboard;
 use Filament\Support\Icons\Heroicon;
 
-/** Start page of the admin area: numbers and the switch for registration. */
+/** Start page of the admin area: numbers and who can register. */
 class Overview extends Dashboard
 {
     public static function getNavigationLabel(): string
@@ -25,34 +27,26 @@ class Overview extends Dashboard
     protected function getHeaderActions(): array
     {
         return [
-            Action::make('pauseRegistration')
-                ->label(__('Pause registration'))
-                ->icon(Heroicon::OutlinedPause)
-                ->visible(fn (): bool => Registration::isOpenToEveryone())
-                ->requiresConfirmation()
-                ->modalDescription(__('Nobody new can create a household until you open registration again. Existing households keep working and can still invite people.'))
-                ->action(function (): void {
-                    Registration::pause();
-                    $this->done('registration paused');
-                }),
-            Action::make('openRegistration')
-                ->label(__('Open registration'))
-                ->icon(Heroicon::OutlinedPlay)
-                ->visible(fn (): bool => Registration::isPublic() && Registration::isPaused())
-                ->requiresConfirmation()
-                ->modalDescription(__('Anyone can create an account and a household.'))
-                ->action(function (): void {
-                    Registration::resume();
-                    $this->done('registration opened');
+            Action::make('registration')
+                ->label(__('Change registration'))
+                ->icon(Heroicon::OutlinedAdjustmentsHorizontal)
+                ->visible(fn (): bool => Registration::isPublic())
+                ->modalDescription(__('Existing households keep working and can still invite people. Invitations you have already sent stay valid.'))
+                ->modalSubmitActionLabel(__('Save'))
+                ->fillForm(fn (): array => ['mode' => Registration::mode()])
+                ->schema([
+                    Radio::make('mode')
+                        ->label(__('Who can create a household?'))
+                        ->options(RegistrationMode::class)
+                        ->required(),
+                ])
+                ->action(function (array $data): void {
+                    Registration::setMode($data['mode']);
+                    AdminLog::write("registration: {$data['mode']->value}");
+                    Notification::make()->title(__('Saved.'))->success()->send();
+                    // The numbers below are a separate component; reload so they match.
+                    $this->redirect(static::getUrl());
                 }),
         ];
-    }
-
-    private function done(string $what): void
-    {
-        AdminLog::write($what);
-        Notification::make()->title(__('Saved.'))->success()->send();
-        // The numbers below are a separate component; reload so they match.
-        $this->redirect(static::getUrl());
     }
 }

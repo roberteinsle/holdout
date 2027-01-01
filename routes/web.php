@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DiscoveryController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\InvitationRequestController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\PrintoutController;
 use App\Http\Middleware\SetLocale;
@@ -41,6 +42,19 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [RegisterController::class, 'store'])
         ->middleware('throttle:register')
         ->name('register.store');
+    Route::get('/register/{token}', [RegisterController::class, 'showInvited'])
+        ->where('token', '[A-Za-z0-9]{64}')
+        ->name('register.invited');
+    Route::post('/register/{token}', [RegisterController::class, 'storeInvited'])
+        ->where('token', '[A-Za-z0-9]{64}')
+        ->middleware('throttle:token')
+        ->name('register.invited.store');
+
+    Route::get('/invitation-request', [InvitationRequestController::class, 'show'])->name('invitation-request');
+    Route::post('/invitation-request', [InvitationRequestController::class, 'store'])
+        ->middleware('throttle:invitation-request')
+        ->name('invitation-request.store');
+    Route::get('/invitation-request/sent', [InvitationRequestController::class, 'sent'])->name('invitation-request.sent');
 
     Route::get('/invitations/{token}', [InvitationController::class, 'show'])
         ->where('token', '[A-Za-z0-9]{64}')

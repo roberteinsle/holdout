@@ -1,6 +1,6 @@
 # Administration
 
-The admin area at `/verwaltung` is for the person who runs an installation with [open registration](Installation.md#open-registration). It manages households and accounts. It does not show any household's supply, equipment, printout or history.
+The admin area at `/verwaltung` is for the person who runs an installation for others ([public installation](Installation.md#public-installation)). It answers requests for an invitation and manages households and accounts. It does not show any household's supply, equipment, printout or history.
 
 ## Access
 
@@ -15,8 +15,31 @@ This has nothing to do with the owner role: owners manage their own household on
 ## Overview
 
 - Number of households and accounts, how many are blocked and how many addresses are not confirmed yet.
-- **Pause registration** stops new households right away. Existing households keep working and can still invite people. The landing page stays online and says that new accounts are paused. **Open registration** ends the pause.
+- **Change registration** decides who can create a household. Existing households keep working and can still invite people, whatever you choose:
+
+| Choice | Effect |
+|---|---|
+| **Open to everyone** | Anyone can create an account and a household. |
+| **By invitation only** | The default. Visitors request an invitation, and you decide. |
+| **Closed** | Nobody new can create a household. The landing page stays online and says that new accounts are paused. Invitations you have already sent stay valid. |
+
 - If registration is shown as **Off**, `HOLDOUT_OPEN_REGISTRATION` is `false` or the operator's details are missing.
+
+## Requests for an invitation
+
+With **By invitation only**, the landing page and the sign-in page lead to a form at `/invitation-request`: first name, last name, email address, phone number (optional) and how the person knows you. The form uses the operator's name from the [Legal](#legal) page. Nobody gets an account by sending it.
+
+Every address in `HOLDOUT_ADMIN_EMAIL` gets an email with the person's name and a link to **Requests**. Everything else is only shown in the admin area. The number in the navigation counts new requests.
+
+| Action | Effect |
+|---|---|
+| **Send invitation** | The person gets a link by email, in the language they used. It is valid for 7 days and works once. With it they create their account and household. |
+| **Resend** | Sends a new link for another 7 days. The old one stops working. |
+| **Decline** | The person is not told. A link that was already sent stops working. Until the request is deleted, you can still change your mind. |
+
+- A request disappears as soon as the account exists. Declined requests, and invitations nobody used, are deleted after 30 days.
+- Asking again with the same address changes nothing while the first request is waiting, invited or declined. Someone who already has an account gets a sign-in link instead. The page always gives the same answer.
+- Requests are limited to 5 per minute and 10 per day per IP address, 5 per hour and 10 per day per email address and 30 per hour in total. A hidden form field catches simple bots.
 
 ## Legal
 
@@ -28,7 +51,7 @@ The **Legal** page fills the legal notice (`/legal-notice`), the terms of use (`
 
 Changes are online as soon as you save. The form starts with the values from the environment (`HOLDOUT_OPERATOR_*` and so on). After the first save, only what is saved here counts and the variables have no effect any more.
 
-The standard texts describe what the app does and cannot be edited here, so that they stay correct when the app changes. They are templates, not legal advice; the [Installation](Installation.md#open-registration) page lists what they promise.
+The standard texts describe what the app does and cannot be edited here, so that they stay correct when the app changes. They are templates, not legal advice; the [Installation](Installation.md#public-installation) page lists what they promise.
 
 ## Households and accounts
 

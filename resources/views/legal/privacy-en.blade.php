@@ -3,6 +3,7 @@
     use App\Models\Invitation;
     use App\Models\LoginToken;
     use App\Support\Operator;
+    use App\Support\Registration;
 @endphp
 <x-legal-layout title="Privacy policy">
     {{ Operator::text('privacy', 'intro') }}
@@ -22,9 +23,12 @@
         <li><strong>Household and supply:</strong> name and size of the household, products, photos, best-before dates, storage locations, equipment, notes and the history with the name of the person who changed something. This is the content of the app. Everyone in your household sees this data and the names and email addresses of the others.</li>
         <li><strong>Administration:</strong> to run the service and stop abuse, we see the names and email addresses of the accounts, the name of the household and when it was created. We can block or delete accounts. The administration does not show your supply.</li>
         <li><strong>Invitations:</strong> email address and, if given, the name of the invited person. We use them to send the invitation.</li>
+        @if (Registration::isPublic())
+            <li><strong>Request for an invitation:</strong> first name, last name, email address, your answer to how you know us, the language and, if you give it, your phone number. We use them to decide whether we send you an invitation and to get back to you with questions.</li>
+        @endif
         <li><strong>Technical data:</strong> IP address, browser identification and time of access, in your session and, when an error occurs, in the server's error log. We need them to deliver the app, find errors and prevent abuse such as mass registrations.</li>
     </ul>
-    <p>The legal basis for account, household and supply is the use of the app that you agree on with us (Art. 6(1)(b) GDPR). For administration, invitations and technical data it is our legitimate interest in letting families plan together and in running the app securely (Art. 6(1)(f) GDPR).</p>
+    <p>The legal basis for account, household and supply is the use of the app that you agree on with us (Art. 6(1)(b) GDPR).@if (Registration::isPublic()) This also covers your request for an invitation, which is the first step towards it.@endif For administration, invitations and technical data it is our legitimate interest in letting families plan together and in running the app securely (Art. 6(1)(f) GDPR).</p>
     <p>Please do not enter details about illnesses or other particularly sensitive matters in notes or the home pharmacy. The app does not need them.</p>
 
     <h2>Cookies and storage on your device</h2>
@@ -53,6 +57,9 @@
         <li>Accounts whose email address was not confirmed: {{ Cleanup::UNCONFIRMED_DAYS }} days.</li>
         <li>Sign-in links: valid for {{ LoginToken::LIFETIME_MINUTES }} minutes, then deleted by the next day at the latest.</li>
         <li>Invitations: valid for {{ Invitation::LIFETIME_DAYS }} days, deleted {{ Cleanup::INVITATION_DAYS }} days after they expire.</li>
+        @if (Registration::isPublic())
+            <li>Requests for an invitation: until we have decided. We delete declined requests after {{ Cleanup::REQUEST_DAYS }} days, accepted ones as soon as your account exists, and unused ones {{ Cleanup::REQUEST_DAYS }} days after the invitation expired.</li>
+        @endif
         <li>Sessions: until shortly after they expire.</li>
         <li>Server logs: we do not log visits with IP addresses. Error messages can contain an IP address. They are overwritten once the log reaches its maximum size and deleted with every update of the app.</li>
         <li>Database backups: {{ Operator::get('backup_days') }} days. Deleted data can still be contained in them for that long.</li>

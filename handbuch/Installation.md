@@ -32,9 +32,9 @@ Product photos are stored on the `app-storage` volume. The database is not part 
 | `APP_URL` | yes | Public URL with `https://`, exactly as users open it |
 | `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | yes | PostgreSQL connection. In Coolify, `DB_HOST` is the internal hostname of the database resource. |
 | `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS` | yes | SMTP account. Without working email nobody can sign in for the first time. |
-| `HOLDOUT_OPEN_REGISTRATION` | no | `true` lets anyone register and create their own household (default `false`), see [Open registration](#open-registration) |
-| `HOLDOUT_ADMIN_EMAIL` | no | Email address of the account that may open the [admin area](Administration.md); several separated by commas |
-| `HOLDOUT_SOURCE_URL` | no | Link to your copy of the source code; shown on the landing page and added to the identification Holdout sends to Open Food Facts |
+| `HOLDOUT_OPEN_REGISTRATION` | no | `true` makes this a public installation with a landing page and many households (default `false`), see [Public installation](#public-installation) |
+| `HOLDOUT_ADMIN_EMAIL` | no | Email address of the account that may open the [admin area](Administration.md) and gets the requests for an invitation; several separated by commas. Needed for a public installation. |
+| `HOLDOUT_SOURCE_URL` | no | Link to your copy of the source code; shown on the landing page (**Host it yourself**, with the installation guide) and added to the identification Holdout sends to Open Food Facts |
 
 Optional setting for [filling in from photos](Photo-assistant.md): `OPENROUTER_ENABLED=false` turns it off for everyone. The installation needs no key; every person uses their own.
 
@@ -57,17 +57,26 @@ On a fresh installation, every page leads to **Set up your household**: househol
 
 Register immediately after the first deploy: until then, anyone who opens the URL could create the household.
 
-## Open registration
+## Public installation
 
-By default, registration closes after the first household. With `HOLDOUT_OPEN_REGISTRATION=true`, anyone who opens the URL can create their own household, on an installation you run for others. Households never see each other's data.
+By default, registration closes after the first household. With `HOLDOUT_OPEN_REGISTRATION=true`, you run the installation for others: it has a landing page and holds many households, which never see each other's data. You choose in the [admin area](Administration.md#overview) who can create a household: everyone, people with an invitation from you (the default), or nobody new. Despite its name, the variable alone does not open registration to everyone.
+
+1. Set `HOLDOUT_ADMIN_EMAIL` to your address. Without it, nobody can answer requests, so the page does not offer them.
+2. Deploy with `HOLDOUT_OPEN_REGISTRATION=false` first, create your own household and add a passkey.
+3. Fill in the operator's details (below), set `HOLDOUT_OPEN_REGISTRATION=true` and deploy again.
+4. Open the [admin area](Administration.md) and choose who can register.
+
+If you choose **Open to everyone**:
 
 - The address must be confirmed through the emailed link before anyone gets in.
 - Registration is limited to 5 attempts per minute and 20 per day per IP address, 5 per hour and 10 per day per email address and 100 per hour in total. A hidden form field catches simple bots.
-- The limits rely on the visitor's IP address. Cloudflare's proxy is recognised automatically. If any other proxy or CDN sits in front of Coolify's proxy, make sure it passes on the real address.
 
+In every case:
+
+- The limits rely on the visitor's IP address. Cloudflare's proxy is recognised automatically. If any other proxy or CDN sits in front of Coolify's proxy, make sure it passes on the real address.
 - Visitors see a landing page at `/` instead of the sign-in page. It follows the browser's language; `/de`, `/en`, `/es`, `/pt` and `/fr` are fixed.
 
-Running a service for others comes with legal duties. Holdout therefore only opens registration when it knows who runs it. Enter these details in the [admin area](Administration.md#legal) or set the variables below; what is saved in the admin area wins. They fill the legal notice (`/legal-notice`), the terms of use (`/terms`) and the privacy policy (`/privacy`), which are linked on every page:
+Running a service for others comes with legal duties. Holdout therefore only becomes public when it knows who runs it. Enter these details in the [admin area](Administration.md#legal) or set the variables below; what is saved in the admin area wins. They fill the legal notice (`/legal-notice`), the terms of use (`/terms`) and the privacy policy (`/privacy`), which are linked on every page:
 
 | Variable | Description |
 |---|---|
@@ -79,7 +88,7 @@ Running a service for others comes with legal duties. Holdout therefore only ope
 | `HOLDOUT_MAIL_PROVIDER` | Name and location of the provider that sends the emails |
 | `HOLDOUT_BACKUP_DAYS` | How long you keep database backups (default 30); must match your backup settings |
 
-The legal texts (German and English, `resources/views/legal/`) are templates for operators in Germany, not legal advice. Check that they match your setup before you open registration. In particular, they say that:
+The legal texts (German and English, `resources/views/legal/`) are templates for operators in Germany, not legal advice. Check that they match your setup before you go public. In particular, they say that:
 
 - the hosting and mail providers process data on your behalf: conclude a data processing agreement (Art. 28 GDPR) with both.
 - data leaves the EU only with an adequacy decision or standard contractual clauses: check this for both providers.
@@ -88,7 +97,7 @@ The legal texts (German and English, `resources/views/legal/`) are templates for
 - the service is free of charge, German law applies, and you announce a shutdown by email at least 30 days ahead (terms of use).
 - people must be at least 16 years old. The age is `Registration::MINIMUM_AGE` in the code. The registration and invitation pages state it above the button; Holdout does not ask for a date of birth.
 
-To pause registration for a while without touching the environment, use the [admin area](Administration.md). To have your own account ready before anyone else can register, deploy with `HOLDOUT_OPEN_REGISTRATION=false`, create your household, then set it to `true` and deploy again.
+If you updated from a version where this variable opened registration to everyone: it is now by invitation only until you choose **Open to everyone** in the admin area. A paused registration stays closed.
 
 ## Scheduled tasks
 
