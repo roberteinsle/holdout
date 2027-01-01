@@ -36,7 +36,7 @@ Owners see pending invitations under **Invitations**, with their expiry date, an
 
 ## Removing a member
 
-Owners can remove a member on the **Family** page. The member's account, passkeys and authenticator-app setup are deleted; their entries in the history stay, without the name.
+Owners can remove a member on the **Family** page. The member's account, passkeys and authenticator-app setup are deleted; their entries in the history stay, without the name. The dialog says so before you confirm.
 
 ## Profile and language
 

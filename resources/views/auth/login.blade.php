@@ -14,7 +14,7 @@
     <form method="POST" action="{{ route('login.send') }}" class="space-y-4">
         @csrf
         <x-field name="email" type="email" :label="__('Email')" autocomplete="email webauthn" required maxlength="255" />
-        <button type="submit" class="w-full rounded-lg border-2 border-primary px-4 py-3 text-base font-semibold text-primary hover:bg-primary/10 focus:ring-2 focus:ring-primary/50 focus:outline-none">
+        <button type="submit" data-busy="{{ __('Sending …') }}" class="w-full rounded-lg border-2 border-primary px-4 py-3 text-base font-semibold text-primary hover:bg-primary/10 focus:ring-2 focus:ring-primary/50 focus:outline-none aria-disabled:opacity-50">
             {{ __('Email me a sign-in link') }}
         </button>
     </form>

@@ -10,6 +10,7 @@ use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
+use Filament\Pages\Concerns\HasUnsavedDataChangesAlert;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\EmbeddedSchema;
@@ -27,6 +28,8 @@ use Illuminate\Support\Facades\DB;
  */
 class HouseholdSettings extends Page
 {
+    use HasUnsavedDataChangesAlert;
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHomeModern;
 
     protected static ?int $navigationSort = 70;
@@ -167,6 +170,7 @@ class HouseholdSettings extends Page
             $household->setMemberCount(MemberType::Child, (int) $data['children']);
         });
 
+        $this->rememberData();
         Notification::make()->title(__('Saved.'))->success()->send();
     }
 

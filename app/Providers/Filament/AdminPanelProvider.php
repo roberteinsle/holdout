@@ -40,6 +40,9 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogoHeight('2rem')
             ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => view('partials.head-icons')->render())
             ->renderHook(PanelsRenderHook::FOOTER, fn (): string => view('partials.legal-links')->render())
+            // Warn before unsaved entries are lost: Filament on reload and close, our dialog on links (iPhones only know the latter).
+            ->unsavedChangesAlerts()
+            ->renderHook(PanelsRenderHook::BODY_END, fn (): string => auth()->check() ? view('partials.unsaved-changes')->render() : '')
             ->viteTheme('resources/css/filament/app/theme.css')
             ->colors(Palette::filament())
             ->defaultAvatarProvider(InitialsAvatarProvider::class)

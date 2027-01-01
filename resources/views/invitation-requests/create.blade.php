@@ -23,7 +23,7 @@
 
         <p class="text-sm text-fg-muted">{!! __('How we handle your data is explained in the :link.', ['link' => '<a class="font-medium text-primary underline" href="'.e(route('legal.privacy')).'">'.e(__('Privacy policy')).'</a>']) !!}</p>
 
-        <x-primary-button>{{ __('Send request') }}</x-primary-button>
+        <x-primary-button :busy="__('Sending …')">{{ __('Send request') }}</x-primary-button>
     </form>
 
     <a href="{{ route('login') }}" class="mt-5 block text-center text-sm font-medium text-primary underline">{{ __('Already have an account? Sign in') }}</a>

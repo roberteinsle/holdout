@@ -20,6 +20,8 @@ To record the packages at the same time, switch on **Put into stock right away**
 
 After **Save product**, the product's page opens with its batches. **Save and add another** keeps the form open for the next product instead.
 
+Leaving any form in Holdout with unsaved entries asks first, so nothing typed is lost by accident. On iPhones this works for links, the tab bar and signing out, but not for the back gesture or closing the app, because Safari does not allow it there.
+
 ## Looking up a barcode
 
 Enter the barcode first. When you leave the field, Holdout looks the product up in [Open Food Facts](https://world.openfoodfacts.org), the free product database, and fills in name, brand, package size and, where it can tell, the category. It only fills fields that are still empty; the magnifier button next to the field looks the code up again and replaces what is there. Always check the result.

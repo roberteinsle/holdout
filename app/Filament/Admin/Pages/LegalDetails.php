@@ -11,6 +11,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
+use Filament\Pages\Concerns\HasUnsavedDataChangesAlert;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\EmbeddedSchema;
@@ -22,6 +23,8 @@ use Filament\Support\Icons\Heroicon;
 /** Everything the legal notice, the terms of use and the privacy policy need to know about the operator. */
 class LegalDetails extends Page
 {
+    use HasUnsavedDataChangesAlert;
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedScale;
 
     protected static ?int $navigationSort = 30;
@@ -150,6 +153,7 @@ class LegalDetails extends Page
         Operator::save($this->form->getState());
         AdminLog::write('legal details changed');
 
+        $this->rememberData();
         Notification::make()->title(__('Saved.'))->success()->send();
     }
 }

@@ -12,6 +12,7 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\FileUpload;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Contracts\View\View;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 /**
@@ -43,6 +44,7 @@ class ReadPhotosAction
             ->modalHeading(__('Fill in from photos'))
             ->modalDescription($photoHint)
             ->modalSubmitActionLabel(__('Read photos'))
+            ->modalContentFooter(fn (): View => view('inventory::reading-photos'))
             ->schema([
                 FileUpload::make('photos')
                     ->label(__('Photos'))

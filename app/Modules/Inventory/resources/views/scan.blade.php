@@ -111,9 +111,10 @@
 
         <x-filament::section>
             <x-slot name="heading">{{ __('Type the barcode') }}</x-slot>
+            <label for="scan-code" class="mb-1 block text-sm font-medium">{{ __('Number under the barcode') }}</label>
             <form wire:submit="scanned" class="flex flex-col gap-3 sm:flex-row">
                 <x-filament::input.wrapper class="flex-1">
-                    <x-filament::input type="text" wire:model="code" inputmode="numeric" autocomplete="off" maxlength="20" required :placeholder="__('e.g. 4006381333931')" />
+                    <x-filament::input id="scan-code" type="text" wire:model="code" inputmode="numeric" autocomplete="off" maxlength="20" required :placeholder="__('e.g. 4006381333931')" />
                 </x-filament::input.wrapper>
                 <x-filament::button type="submit" icon="heroicon-o-magnifying-glass">{{ __('Search') }}</x-filament::button>
             </form>
