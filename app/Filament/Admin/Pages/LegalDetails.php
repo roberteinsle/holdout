@@ -83,6 +83,13 @@ class LegalDetails extends Page
                             ->integer()->required()->minValue(1)->maxValue(3650)
                             ->suffix(__('days')),
                     ]),
+                Section::make(__('Landing page'))
+                    ->schema([
+                        TextInput::make('server_guide_url')
+                            ->label(__('Guide for setting up a server (optional)'))
+                            ->helperText(__('A web address, shown on the landing page under "Host it yourself".'))
+                            ->rule('url:https')->maxLength(255),
+                    ]),
                 $this->ownText('notice', __('Your own text in the legal notice')),
                 $this->ownText('terms', __('Your own text in the terms of use')),
                 $this->ownText('privacy', __('Your own text in the privacy policy')),

@@ -47,6 +47,7 @@ The **Legal** page fills the legal notice (`/legal-notice`), the terms of use (`
 
 - **Operator:** name, postal address, email address and, optionally, a phone number.
 - **Providers:** hosting and sending emails, with company name and address. The **Cloudflare** switch adds a paragraph to the privacy policy; use it when the domain runs through the Cloudflare proxy. The number of days for database backups must match your backup settings.
+- **Landing page:** optionally, the address of a guide for setting up a server. The landing page then links it under **Host it yourself**.
 - **Your own text** before and after the standard text of each page, in German and English, with simple formatting. HTML is not allowed. If only one language is filled in, everyone sees that one.
 
 Changes are online as soon as you save. The form starts with the values from the environment (`HOLDOUT_OPERATOR_*` and so on). After the first save, only what is saved here counts and the variables have no effect any more.

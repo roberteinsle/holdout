@@ -4,6 +4,8 @@ Holdout runs as a Docker image on a server. GitHub Actions builds the image and 
 
 > **In an emergency, Holdout works offline.** The live app is for managing the supply in normal times. When the power or the internet is gone, the [paper printout](Printout.md) in your emergency folder and the [offline copy](Offline.md) on every phone are what count. Keep both up to date.
 
+**No server yet?** The step-by-step guide [Apps selbst hosten](https://www.einsle.com/selbst-hosten) (in German) covers renting and securing a server, installing Coolify, connecting a domain and backups. For its step 6, install the app, use [Setup in Coolify](#setup-in-coolify) below.
+
 ## Requirements
 
 - A PostgreSQL database (in Coolify: a separate PostgreSQL resource)

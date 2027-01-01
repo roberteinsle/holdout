@@ -100,6 +100,19 @@ class LegalDetailsTest extends TestCase
         $this->get('/privacy', ['Accept-Language' => 'de'])->assertSee('Alle Zugriffe laufen über das Netz von Cloudflare');
     }
 
+    public function test_the_landing_page_links_the_operators_server_guide(): void
+    {
+        $this->openRegistration();
+        config(['holdout.source_url' => 'https://git.example.com/holdout']);
+        $this->get('/en')->assertDontSee('Set up a server');
+
+        $this->save(['server_guide_url' => 'javascript:alert(1)'])->assertHasFormErrors(['server_guide_url']);
+        $this->save(['server_guide_url' => 'https://guide.example.com/server'])->assertHasNoFormErrors();
+        $this->asGuest();
+
+        $this->get('/en')->assertSee('href="https://guide.example.com/server"', false)->assertSee('Set up a server');
+    }
+
     public function test_the_terms_take_the_operators_own_text_too(): void
     {
         $this->openRegistration();
