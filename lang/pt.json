@@ -890,5 +890,9 @@
     "Send request": "Enviar pedido",
     "You already have an account": "Já tens uma conta",
     "Sign in with your email address. You do not need this invitation any more.": "Inicia sessão com o teu e-mail. Já não precisas deste convite.",
-    "Phone": "Telefone"
+    "Phone": "Telefone",
+    "Landing page": "Página inicial",
+    "Guide for setting up a server (optional)": "Guia para configurar um servidor (opcional)",
+    "A web address, shown on the landing page under \"Host it yourself\".": "Um endereço web. Aparece na página inicial em «Alojar por conta própria».",
+    "Set up a server": "Configurar um servidor"
 }

@@ -274,6 +274,9 @@
                         <p class="body-3 mt-2 mb-6 text-pretty text-fg-muted">{{ __('Holdout is free software. Run it on your own server, for your household or for others.') }}</p>
                         <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2">
                             <a href="{{ $source }}/blob/main/handbuch/Installation.md" class="{{ $button }} border-2 border-primary text-primary hover:bg-primary/10">{{ __('Installation guide') }}</a>
+                            @if (Operator::get('server_guide_url'))
+                                <a href="{{ Operator::get('server_guide_url') }}" class="{{ $link }} inline-flex min-h-11 items-center">{{ __('Set up a server') }}</a>
+                            @endif
                             <a href="{{ $source }}" class="{{ $link }} inline-flex min-h-11 items-center">{{ __('Source code') }}</a>
                         </div>
                     </div>

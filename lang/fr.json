@@ -890,5 +890,9 @@
     "Send request": "Envoyer la demande",
     "You already have an account": "Tu as déjà un compte",
     "Sign in with your email address. You do not need this invitation any more.": "Connecte-toi avec ton adresse e-mail. Tu n’as plus besoin de cette invitation.",
-    "Phone": "Téléphone"
+    "Phone": "Téléphone",
+    "Landing page": "Page d’accueil",
+    "Guide for setting up a server (optional)": "Guide pour installer un serveur (facultatif)",
+    "A web address, shown on the landing page under \"Host it yourself\".": "Une adresse web, affichée sur la page d’accueil sous « L’héberger toi-même ».",
+    "Set up a server": "Installer un serveur"
 }
