@@ -14,7 +14,7 @@ Each phone keeps its own copy, so open Holdout once on every phone of the family
 
 ## Checking the copy
 
-The **Emergency copy** page (menu) shows under **Offline copy on this device** whether this phone has a copy and when it was saved. **Update now** saves a fresh one right away.
+The **Emergency copy** page (menu) shows under **Offline copy on this device** whether this phone has a copy and when it was saved. **Update now** saves a fresh one right away. If that fails, the page says so, the copy saved before stays, and the button offers **Try again**.
 
 If it says **Not available here**, the page was opened over plain HTTP: browsers allow offline copies (service workers) only on HTTPS pages. Use the HTTPS address, or rely on the paper printout.
 

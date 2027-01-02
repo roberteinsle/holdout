@@ -84,7 +84,7 @@ Mobile-first Laravel 13 + Filament 5 app for a family emergency food & water sup
   `X-Holdout-Printout`), network first for pages, serves the copy with its banner when the server is unreachable.
 - Landing page: `resources/views/landing/` in the app, only on a public installation. Hero = own rendered photo (`public/landing/`, wide + tall via the `tall:` variant), fixed colours `sand`/`ink` in both colour schemes. SEO/GEO: JSON-LD (FAQPage comes
   from the visible FAQ), `/robots.txt`, `/sitemap.xml` and `/llms.txt` (`DiscoveryController`).
-- Forms: own Filament pages with a form use `HasUnsavedDataChangesAlert` and call `rememberData()` after saving; `unsaved-changes.js` asks the same on links (iPhones ignore `beforeunload`). Guest forms: `submit-once.js`, busy text in `data-busy`.
+- Forms: own Filament pages with a form use `HasUnsavedDataChangesAlert` and call `rememberData()` after saving; `unsaved-changes.js` asks the same on links (iPhones ignore `beforeunload`). Guest forms: `submit-once.js`, busy text in `data-busy`. Waiting (handbuch/Design.md): `page-loading.js` shows "Loading …" on slow page changes; links to downloads need `data-download`, own `wire:submit` buttons `wire:target`.
 - Validate every input server-side, use `$request->validated()`, give every external call a rate limit,
   and never put API keys in the frontend (no secrets in `VITE_*`).
 - Languages: English (main, fallback), German, Spanish, Portuguese, French (`App\Support\Locales`). Every

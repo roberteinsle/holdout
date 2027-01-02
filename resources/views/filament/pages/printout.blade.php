@@ -14,7 +14,9 @@
             x-data="{
                 state: 'checking',
                 savedAt: null,
+                copyTime: null,
                 busy: false,
+                failed: false,
                 ask(message) {
                     return new Promise((resolve) => {
                         const channel = new MessageChannel();
@@ -25,6 +27,7 @@
                     });
                 },
                 show(savedAt) {
+                    this.copyTime = savedAt;
                     this.savedAt = savedAt ? new Date(savedAt).toLocaleString(document.documentElement.lang, { dateStyle: 'short', timeStyle: 'short' }) : null;
                     this.state = savedAt ? 'saved' : 'missing';
                 },
@@ -34,8 +37,12 @@
                     this.show(await this.ask('refresh'));
                 },
                 async update() {
+                    const started = Date.now();
                     this.busy = true;
+                    this.failed = false;
                     this.show(await this.ask('refresh-now'));
+                    // Without an answer from the server the service worker keeps the old copy.
+                    this.failed = ! this.copyTime || this.copyTime < started;
                     this.busy = false;
                 },
             }"
@@ -57,8 +64,19 @@
                 <span>{{ __('Not available here: the offline copy needs the HTTPS address of Holdout. Use the printout instead.') }}</span>
             </p>
 
+            <p role="status">
+                <span x-show="failed" x-cloak class="hd-level-missing flex items-start gap-1.5 font-medium">
+                    <x-filament::icon icon="heroicon-o-x-circle" class="hd-level-text h-5 w-5 shrink-0" />
+                    <span>{{ __('The copy could not be updated. Check the connection and try again.') }}</span>
+                </span>
+            </p>
+
             <div x-show="state === 'saved' || state === 'missing'" x-cloak>
-                <x-filament::button color="gray" icon="heroicon-o-arrow-path" x-on:click="update()" x-bind:disabled="busy">{{ __('Update now') }}</x-filament::button>
+                <x-filament::button color="gray" icon="heroicon-o-arrow-path" x-on:click="update()" x-bind:disabled="busy">
+                    <span x-show="! busy && ! failed">{{ __('Update now') }}</span>
+                    <span x-show="busy" x-cloak>{{ __('Updating …') }}</span>
+                    <span x-show="! busy && failed" x-cloak>{{ __('Try again') }}</span>
+                </x-filament::button>
             </div>
 
             <ul class="list-disc space-y-1 ps-5 text-gray-600 dark:text-gray-300">

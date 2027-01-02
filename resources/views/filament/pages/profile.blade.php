@@ -10,7 +10,7 @@
     <x-filament::section>
         <form wire:submit="save" class="space-y-4">
             {{ $this->form }}
-            <x-filament::button type="submit">{{ __('Save') }}</x-filament::button>
+            <x-filament::button type="submit" wire:target="save">{{ __('Save') }}</x-filament::button>
         </form>
     </x-filament::section>
 
@@ -67,7 +67,8 @@
                 />
             </x-filament::input.wrapper>
             <x-filament::button type="submit" icon="heroicon-o-finger-print" x-bind:disabled="busy || !name">
-                {{ __('Add passkey') }}
+                <span x-show="! busy">{{ __('Add passkey') }}</span>
+                <span x-show="busy" x-cloak>{{ __('One moment …') }}</span>
             </x-filament::button>
         </form>
         <p x-show="error" x-text="error" x-cloak class="mt-3 text-sm text-danger-600 dark:text-danger-400"></p>
@@ -153,7 +154,7 @@
                         <p class="mt-2 text-sm text-danger-600 dark:text-danger-400">{{ $message }}</p>
                     @enderror
                 </div>
-                <x-filament::button type="submit">{{ __('Confirm') }}</x-filament::button>
+                <x-filament::button type="submit" wire:target="confirmTotpSetup">{{ __('Confirm') }}</x-filament::button>
                 <x-filament::button color="gray" wire:click="cancelTotpSetup">{{ __('Cancel') }}</x-filament::button>
             </form>
         @else
@@ -185,7 +186,7 @@
         <x-slot name="heading">{{ __('Your data') }}</x-slot>
         <x-slot name="description">{{ __('Download everything Holdout stores about you and your household as a file (JSON, without the photos).') }}</x-slot>
 
-        <x-filament::button tag="a" :href="route('export')" color="gray" icon="heroicon-o-arrow-down-tray">
+        <x-filament::button tag="a" :href="route('export')" data-download color="gray" icon="heroicon-o-arrow-down-tray">
             {{ __('Download data') }}
         </x-filament::button>
     </x-filament::section>

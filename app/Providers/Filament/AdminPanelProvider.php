@@ -43,6 +43,8 @@ class AdminPanelProvider extends PanelProvider
             // Warn before unsaved entries are lost: Filament on reload and close, our dialog on links (iPhones only know the latter).
             ->unsavedChangesAlerts()
             ->renderHook(PanelsRenderHook::BODY_END, fn (): string => auth()->check() ? view('partials.unsaved-changes')->render() : '')
+            // Say that the next page is loading: an app on the home screen has no browser bar for it.
+            ->renderHook(PanelsRenderHook::BODY_END, fn (): string => view('partials.page-loading')->render())
             ->viteTheme('resources/css/filament/app/theme.css')
             ->colors(Palette::filament())
             ->defaultAvatarProvider(InitialsAvatarProvider::class)

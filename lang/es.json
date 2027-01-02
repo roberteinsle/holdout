@@ -917,5 +917,11 @@
     "Remove and delete account": "Eliminar persona y cuenta",
     "Name of the device": "Nombre del dispositivo",
     "e.g. 123456": "p. ej. 123456",
-    "Number under the barcode": "Número debajo del código de barras"
+    "Number under the barcode": "Número debajo del código de barras",
+    "Loading …": "Cargando …",
+    "Looking up …": "Buscando …",
+    "Camera is starting …": "Iniciando la cámara …",
+    "Updating …": "Actualizando …",
+    "Try again": "Intentar de nuevo",
+    "The copy could not be updated. Check the connection and try again.": "No se pudo actualizar la copia. Comprueba la conexión e inténtalo de nuevo."
 }
