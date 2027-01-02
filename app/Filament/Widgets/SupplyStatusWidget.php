@@ -17,6 +17,9 @@ class SupplyStatusWidget extends Widget
 {
     protected string $view = 'filament.widgets.supply-status';
 
+    /** The most important number comes with the page, without a placeholder first. */
+    protected static bool $isLazy = false;
+
     protected static ?int $sort = 10;
 
     protected int|string|array $columnSpan = 'full';

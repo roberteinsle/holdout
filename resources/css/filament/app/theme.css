@@ -86,6 +86,12 @@ html:not(.dark) .fi-ta-ctn {
     .fi-ta-cell .fi-ta-text:not(.fi-ta-text-has-badges) :is(.fi-ta-text-item, .fi-ta-text-description) { @apply whitespace-normal; }
 }
 
+/* "Loading …" while the next page is on its way (partials/page-loading): below the camera cut-out, never in the way of a tap. */
+.hd-page-loading-ctn { @apply pointer-events-none fixed inset-x-0 z-50 flex justify-center; top: calc(env(safe-area-inset-top, 0px) + 0.75rem); }
+.hd-page-loading:not([hidden]) { @apply flex items-center gap-2 rounded-full bg-gray-950 px-4 py-2 text-sm font-medium text-white shadow-lg dark:bg-white dark:text-gray-950; }
+
+@media print { .hd-page-loading-ctn { display: none; } }
+
 /* "Leave without saving?" (partials/unsaved-changes), looks like Filament's dialogs. */
 .hd-dialog {
     @apply m-auto w-[calc(100%-2rem)] max-w-md rounded-xl bg-white p-6 text-gray-950 shadow-xl ring-1 ring-gray-950/5 backdrop:bg-gray-950/50 dark:bg-gray-900 dark:text-white dark:ring-white/10 dark:backdrop:bg-gray-950/75;

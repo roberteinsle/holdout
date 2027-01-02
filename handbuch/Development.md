@@ -39,6 +39,7 @@ CI runs Pint in test mode and the test suite on every push and pull request.
 - All UI text is translatable: English source strings with `__()`, translations in `lang/{de,es,pt,fr}.json`. English is the main language and the fallback. `tests/Feature/LocaleTest.php` fails when a string (or a category name) is missing in one of the languages.
 - Laravel's own texts (validation messages etc.) come from [Laravel Lang](https://laravel-lang.com) (`laravel-lang/common`, dev dependency) and are committed in `lang/<locale>/`. Update them with `php artisan lang:update`; a new language with `php artisan lang:add <code>` plus an entry in `App\Support\Locales`.
 - Forms: every field has a visible label. Filament pages warn about unsaved entries (`unsavedChangesAlerts()`; own pages with a form use `HasUnsavedDataChangesAlert` and call `rememberData()` after saving), and `resources/js/unsaved-changes.js` asks the same on links, because iPhones never show the browser's warning. Guest forms are sent once (`resources/js/submit-once.js`, the button's `data-busy` text).
+- Waiting: see [Design](Design.md#waiting). `resources/js/page-loading.js` announces the next page through the browser's Navigation API (browsers without it just do not show the hint); a link that answers with a download needs `data-download`. Own submit buttons in a `wire:submit` form need `wire:target` for their spinner.
 - No personal data of the maintainer in the repository (code, docs, commits, issues).
 
 ## Architecture notes

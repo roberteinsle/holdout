@@ -27,6 +27,7 @@ use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
+use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\ImageColumn;
@@ -93,6 +94,7 @@ class ProductResource extends Resource
             TextInput::make('barcode')
                 ->label(__('Barcode'))
                 ->helperText(__('Optional. The number under the barcode (8 to 14 digits). Name, brand and size are looked up automatically.'))
+                ->afterLabel(View::make('inventory::looking-up'))
                 ->inputMode('numeric')
                 ->regex('/^\d{8,14}$/')
                 ->validationMessages(['regex' => __('Please enter 8 to 14 digits.')])

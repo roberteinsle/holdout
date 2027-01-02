@@ -40,6 +40,13 @@ The photo is a 3D rendering made for Holdout: a pantry shelf in lantern light, w
 - Buttons below a form take the full width and name what they do (**Save product**).
 - Placeholders keep 4.5:1 contrast: `gray-500` in light mode, `gray-300` in dark mode.
 
+## Waiting
+
+- Waiting is written out, with a spinner next to the words (**Looking up …**, **Camera is starting …**). A button that is working is locked.
+- **Loading …** appears at the top when the next page takes longer than 0.3 seconds (`partials/page-loading`): an app on the home screen has no browser bar that would show it.
+- No full-screen loader, and no percentages that are not measured. Grey placeholders only for the lists on the dashboard; the days of supply come with the page.
+- When something fails, the button offers **Try again**.
+
 ## Emails
 
 Emails use the light mode colours above: olive buttons with white text, dark text, a white card with a sand border on light sand `#F8F6F2`, and muted text in the footer. They contain no images, because most mail programs block them. The theme is `resources/views/vendor/mail/html/themes/default.css`; mail programs do not support CSS variables, so the hex values are written out there. When a colour changes in `Palette.php`, change it there too (`MailDesignTest` checks this).

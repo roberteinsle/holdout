@@ -95,7 +95,8 @@
             <video x-ref="video" class="h-full w-full object-cover" muted playsinline></video>
             {{-- Aiming guide --}}
             <div class="pointer-events-none absolute inset-x-8 top-1/2 h-24 -translate-y-1/2 rounded-lg border-2 border-white/80"></div>
-            <p class="absolute inset-x-0 bottom-3 text-center text-sm text-white" x-show="state === 'scanning'">{{ __('Hold the barcode inside the frame.') }}</p>
+            <p class="absolute inset-x-0 bottom-3 text-center text-sm text-white" x-show="state === 'starting'">{{ __('Camera is starting …') }}</p>
+            <p class="absolute inset-x-0 bottom-3 text-center text-sm text-white" x-show="state === 'scanning'" x-cloak>{{ __('Hold the barcode inside the frame.') }}</p>
             <p class="absolute inset-x-0 bottom-3 text-center text-sm text-white" x-show="state === 'found'" x-cloak>{{ __('Found, one moment …') }}</p>
         </div>
 
@@ -116,7 +117,7 @@
                 <x-filament::input.wrapper class="flex-1">
                     <x-filament::input id="scan-code" type="text" wire:model="code" inputmode="numeric" autocomplete="off" maxlength="20" required :placeholder="__('e.g. 4006381333931')" />
                 </x-filament::input.wrapper>
-                <x-filament::button type="submit" icon="heroicon-o-magnifying-glass">{{ __('Search') }}</x-filament::button>
+                <x-filament::button type="submit" wire:target="scanned" icon="heroicon-o-magnifying-glass">{{ __('Search') }}</x-filament::button>
             </form>
         </x-filament::section>
     </div>

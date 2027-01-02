@@ -57,6 +57,20 @@ window.holdoutPasskeys = {
     },
 };
 
+/** While the device asks for the fingerprint or PIN and the next page loads: locked, and the button says so (data-busy). */
+const setBusy = (button, busy) => {
+    button.dataset.label ??= button.textContent.trim();
+    button.textContent = busy ? button.dataset.busy : button.dataset.label;
+    button.disabled = busy;
+};
+
+// Coming back with the back button can restore the page as it was left.
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+        document.querySelectorAll('[data-passkey-confirm][data-label], [data-passkey-login][data-label]').forEach((button) => setBusy(button, false));
+    }
+});
+
 // Admin area: confirm with a passkey, then go on to the page that was asked for.
 document.addEventListener('DOMContentLoaded', () => {
     const button = document.querySelector('[data-passkey-confirm]');
@@ -75,14 +89,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     button.addEventListener('click', async () => {
         error.hidden = true;
-        button.disabled = true;
+        setBusy(button, true);
 
         try {
             const response = await window.holdoutPasskeys.confirm();
             window.location.href = response.redirect ?? '/verwaltung';
         } catch (e) {
             error.hidden = e.name === 'UserCancelledError';
-            button.disabled = false;
+            setBusy(button, false);
         }
     });
 });
@@ -104,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     button.addEventListener('click', async () => {
         error.hidden = true;
-        button.disabled = true;
+        setBusy(button, true);
 
         try {
             await window.holdoutPasskeys.login();
@@ -112,8 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.name !== 'UserCancelledError') {
                 error.hidden = false;
             }
-        } finally {
-            button.disabled = false;
+            setBusy(button, false);
         }
     });
 

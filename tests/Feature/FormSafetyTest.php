@@ -84,4 +84,23 @@ class FormSafetyTest extends TestCase
             ->assertSeeHtml('for="passkey-name"')->assertSeeHtml('id="passkey-name"')
             ->set('totpQrCode', 'data:,')->assertSeeHtml('for="totp-code"')->assertSeeHtml('id="totp-code"');
     }
+
+    public function test_waiting_is_written_out(): void
+    {
+        $this->get('/login')->assertSee('data-passkey-login data-busy="One moment …"', false);
+
+        $this->actingAs($this->owner);
+
+        $this->get('/')->assertOk()->assertSee('id="hd-page-loading"', false);
+        $this->get('/scan')->assertOk()->assertSee('Camera is starting …');
+        $this->get('/products/create')->assertOk()->assertSee('wire:target="data.barcode"', false)->assertSee('Looking up …');
+        $this->get('/print')->assertOk()->assertSee('Updating …')->assertSee('The copy could not be updated.');
+        // The export is a download: the page stays, so no "Loading …".
+        $this->get('/profile')->assertOk()->assertSee('data-download', false);
+    }
+
+    public function test_the_days_of_supply_come_with_the_page(): void
+    {
+        $this->actingAs($this->owner)->get('/')->assertOk()->assertSee('of '.$this->owner->household->target_days.' days');
+    }
 }

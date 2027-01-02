@@ -1,7 +1,7 @@
 <x-guest-layout :title="__('Sign in')">
     <h1 class="mb-4 text-lg font-semibold">{{ __('Sign in') }}</h1>
 
-    <button type="button" data-passkey-login
+    <button type="button" data-passkey-login data-busy="{{ __('One moment …') }}"
         class="mb-2 flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-base font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-50">
         {{ __('Sign in with passkey') }}
     </button>
